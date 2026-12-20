@@ -21,6 +21,7 @@ export const locationArt = {
   'Постоялый двор': 'inn.jpg',
   'У церкви святого Аллатара': 'church.jpg',
   '«Королевский Кабан»': 'tavern-interior.jpg',
+  'Келья Флавиуса': 'monk-cell.jpg',
   'Монастырский сад': 'garden.jpg',
   'Винный погреб': 'cellar.jpg',
   'У стен монастыря': 'monastery.jpg',
