@@ -19,7 +19,6 @@
  .card-content{padding:21px 21px 24px;background:#f1e6cf}
  /* Keep native controls available to assistive technology and keyboard users. */
  .actions{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- .actions:focus-within{position:relative;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:16px auto 0}
  .mobile-directions{max-width:400px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;color:#fff5df;text-shadow:0 2px 6px #17140f;font-size:11px;line-height:1.4}
  .mobile-directions div:last-child{text-align:right}
  .mobile-directions small{display:block;margin-bottom:5px;color:#f4d69f;font-size:9px;letter-spacing:.14em;font-weight:800}
@@ -31,3 +30,17 @@
 
 .mobile-hint{display:none}
 @media(max-width:650px){.desktop-hint{display:none}.mobile-hint{display:block}}
+
+/* Touch devices can report a wider viewport (for example in landscape). */
+@media (hover:none) and (pointer:coarse){
+ .actions{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .mobile-directions{max-width:460px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;color:#fff5df;text-shadow:0 2px 6px #17140f;font-size:11px;line-height:1.4}
+ .mobile-directions div:last-child{text-align:right}
+ .mobile-directions small{display:block;margin-bottom:5px;color:#f4d69f;font-size:9px;letter-spacing:.14em;font-weight:800}
+ .mobile-directions span{font-weight:700}
+ .desktop-hint{display:none}.mobile-hint{display:block}
+}
+/* On a small keyboard-operated desktop, reveal controls when tabbing to them. */
+@media (max-width:650px) and (pointer:fine){
+ .actions:focus-within{position:relative;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:16px auto 0}
+}

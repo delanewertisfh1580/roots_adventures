@@ -18,3 +18,9 @@ export const locationArt = {
   'Тайный ход': 'secret-passage.jpg',
   'Городская канализация': 'sewers.jpg',
 };
+
+// Resolve against this module rather than a stylesheet or the site root, so GitHub
+// Pages project sites and local development both load the same images.
+export function locationArtUrl(place, moduleUrl = import.meta.url) {
+  return new URL(`../assets/${locationArt[place] || 'tavern.png'}`, moduleUrl).href;
+}
