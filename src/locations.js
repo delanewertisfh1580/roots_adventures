@@ -1,6 +1,21 @@
 // Locations are keyed by the stable Russian story label, not the selected UI language.
 // Nearby aliases refer to the same physical location.
 export const locationArt = {
+  'Зал герцога': 'duke-hall.jpg',
+  'Городская тюрьма': 'prison.jpg',
+  'Дорога в Феден': 'village.jpg',
+  'Мельница Федена': 'mill.jpg',
+  'Кладбище Федена': 'cemetery.jpg',
+  'Сад имения в Федене': 'feden-estate.jpg',
+  'Подвал имения в Федене': 'feden-cellar.jpg',
+  'Обряд в имении': 'initiation.jpg',
+  'Катакомбы Непогребателей': 'final-catacombs.jpg',
+  'Рынок Бартеймера': 'market.jpg',
+  'Дом Мири': 'miri-house.jpg',
+  'Улицы Бартеймера': 'dawn-street.jpg',
+  'Катакомбы Бартеймера': 'underground.jpg',
+  'Имение Лайво': 'estate.jpg',
+  'Двор у церкви': 'courtyard.jpg',
   'У ворот Бартеймера': 'gates.jpg',
   'У городских ворот': 'gates.jpg',
   'Постоялый двор': 'inn.jpg',
