@@ -1,4 +1,4 @@
-import { story, checkpoints } from './story.js?v=4';
+import { story, checkpoints } from './story.js?v=5';
 import { locationArtUrl } from './locations.js?v=4';
 
 const labels = {
