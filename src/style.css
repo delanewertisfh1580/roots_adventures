@@ -19,3 +19,6 @@ body[data-view="home"] .global-header{background:linear-gradient(180deg,#100a07a
 .ledger-book:before{z-index:0}.ledger-page{z-index:1}.scene-heading-kicker{max-width:42vw;color:#d9bd87;font:7px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 body[data-view="book"] .book-back{top:78px}body[data-view="game"] .brand-mark,body[data-view="game"] .brand-copy{display:none}body[data-view="game"] .scene-heading{top:16px;left:50%;right:auto;width:min(48vw,580px);transform:translateX(-50%);justify-content:center}body[data-view="game"] .back-menu{top:17px;left:clamp(17px,4vw,58px)}
 @media(max-width:760px){body[data-view="book"] .book-back{top:67px}body[data-view="game"] .scene-heading{top:60px;left:12px;right:12px;width:auto;transform:none;justify-content:center}body[data-view="game"] .back-menu{top:14px;left:12px}}
+/* The book is the published entry menu; keep saved-session and ledger actions legible on narrow leaves. */
+.resume-bookmark{white-space:nowrap}
+@media(max-width:760px){.book-leaf-footer{left:8px;right:8px;justify-content:center;gap:4px}.book-leaf-footer>span{display:none}.book-leaf-footer .leaf-bookmark{gap:3px;padding:5px 4px;font-size:5px}}

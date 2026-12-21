@@ -136,6 +136,7 @@ function renderHome() {
 }
 
 function createBookMarkup() {
+  const savedProgress = progressNow();
   app.innerHTML = `
     <section class="chapter-book-screen is-arriving" aria-labelledby="book-heading">
       <div class="book-dim" aria-hidden="true"></div>
@@ -150,7 +151,7 @@ function createBookMarkup() {
             <p class="book-intro">${L().bookIntro}</p>
             <div class="chapter-count"><span>${L().index}</span><i></i><b id="checkpoint-count"></b></div>
             <nav id="checkpoint-tabs" class="checkpoint-tabs" aria-label="${L().index}"></nav>
-            <div class="book-leaf-footer"><span>${L().rights}</span><button id="open-ledger" class="leaf-bookmark" type="button"><span aria-hidden="true">✦</span> ${L().ledger} <span aria-hidden="true">→</span></button></div>
+            <div class="book-leaf-footer"><span>${L().rights}</span>${savedProgress ? `<button id="resume-story" class="leaf-bookmark resume-bookmark" type="button"><span aria-hidden="true">↻</span> ${L().continue}</button>` : ''}<button id="open-ledger" class="leaf-bookmark" type="button"><span aria-hidden="true">✦</span> ${L().ledger} <span aria-hidden="true">→</span></button></div>
           </article>
           <article id="checkpoint-page" class="book-leaf checkpoint-leaf">
             <span class="leaf-corner leaf-corner-b" aria-hidden="true">✧</span>
@@ -174,6 +175,10 @@ function createBookMarkup() {
   const book = document.querySelector('.chapter-book-screen');
   document.querySelector('#book-back').addEventListener('click', (event) => { event.preventDefault(); renderHome(); });
   document.querySelector('#open-ledger').addEventListener('click', openLedger);
+  document.querySelector('#resume-story')?.addEventListener('click', () => {
+    const saved = progressNow();
+    if (saved) enterGame(saved.lastScene, { fromMenu: true });
+  });
   document.querySelector('#launch-chapter').addEventListener('click', launchSelectedChapter);
   window.setTimeout(() => {
     if (!book.isConnected) return;
@@ -802,4 +807,4 @@ window.addEventListener('pagehide', () => {
   if (audioContext?.state !== 'closed') void audioContext?.close();
 });
 setHeader();
-renderHome();
+openChapterBook(progressNow()?.checkpoint || checkpoints[0], true);
