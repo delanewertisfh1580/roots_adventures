@@ -1027,7 +1027,7 @@ body[data-skin="archive"] .choice-note {
 }
 
 body[data-skin="archive"] .choice-note strong {
-  font: 700 11px/1.35 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font: 700 12px/1.35 ui-monospace, 'SFMono-Regular', Menlo, monospace;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: #eaf9ff;
@@ -1053,11 +1053,51 @@ body[data-skin="archive"] .page-objective {
 }
 
 @media (max-width: 760px) {
-  body[data-skin="archive"] .choice-note strong { font-size: 9px; letter-spacing: .04em; }
+  body[data-skin="archive"] .choice-note strong { font-size: 11px; letter-spacing: .04em; }
   body[data-skin="archive"] .choice-note { padding: 6px 7px; }
   body[data-skin="archive"] .choice-left,
-  body[data-skin="archive"] .choice-right { max-height: 100%; max-width: 26px; }
+  body[data-skin="archive"] .choice-right { max-height: 100%; max-width: 28px; }
   body[data-skin="archive"] .page-objective { font-size: 8px; letter-spacing: .1em; }
+}
+
+/* The dossier is the page: a caption strip above it would only repeat the card. */
+body[data-skin="archive"] .scene-heading { display: none; }
+
+/* Card first: a wide sheet with the choice notes hugging its edges. */
+@media (min-width: 761px) {
+  body[data-skin="archive"] .book-composition {
+    grid-template-columns: clamp(52px, 8vw, 120px) minmax(0, 1fr) clamp(52px, 8vw, 120px);
+    gap: clamp(10px, 1.4vw, 20px);
+    width: min(1440px, calc(100vw - 18px));
+    height: min(920px, calc(100svh - 84px));
+  }
+  body[data-skin="archive"] .book-stage { width: 100%; max-width: 880px; justify-self: center; }
+  body[data-skin="archive"] .page-illustration { flex-basis: 24%; min-height: 132px; }
+  body[data-skin="archive"] .story-title { font-size: clamp(28px, 2.4vw, 40px); }
+}
+
+/* The prose takes every free line of the sheet instead of a fixed slice of it. */
+body[data-skin="archive"] .story-text {
+  flex: 1 1 auto;
+  max-height: none;
+  overflow-y: auto;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.62;
+}
+
+body[data-skin="archive"] .choice-left strong,
+body[data-skin="archive"] .choice-right strong { font-size: 14px; letter-spacing: .08em; }
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .book-composition {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100vw - 10px);
+    height: calc(100svh - 92px);
+  }
+  body[data-skin="archive"] .book-stage { grid-column: 1; grid-row: 1; width: 100%; max-width: none; }
+  body[data-skin="archive"] .page-illustration { flex-basis: 30%; min-height: 116px; }
+  body[data-skin="archive"] .story-text { font-size: 15px; line-height: 1.55; }
+  body[data-skin="archive"] .page-objective { margin-top: 10px; }
 }
 
 /* Never leave a blank screen when a scene cannot be built. */

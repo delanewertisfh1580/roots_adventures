@@ -58,9 +58,9 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
 
 /* Card first: wider stage, tighter frame, choices placed on the swipe sides. */
 .book-composition{
-  grid-template-columns:minmax(150px,1fr) minmax(520px,780px) minmax(150px,1fr);
-  gap:clamp(8px,1.5vw,22px);
-  width:min(1320px,calc(100vw - 40px));
+  grid-template-columns:minmax(145px,1fr) minmax(500px,640px) minmax(145px,1fr);
+  gap:clamp(19px,3vw,44px);
+  width:min(1210px,calc(100vw - 52px));
 }
 .page-objective{
   margin:auto 0 0;
@@ -101,7 +101,7 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   cursor:pointer;
   box-shadow:0 3px 14px #00000059;
 }
-.choice-note strong{font:600 12px/1.35 var(--sans);letter-spacing:.04em}
+.choice-note strong{font:600 13px/1.35 var(--sans);letter-spacing:.04em}
 .choice-note:hover,.choice-note:focus-visible{border-color:#d9b87b;color:#fff8e9;background:#241910}
 .choice-note.is-unavailable{opacity:.55;cursor:default;border-style:dashed}
 .choice-note::before{
@@ -116,10 +116,10 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   writing-mode:vertical-rl;
   align-self:center;
   max-height:100%;
-  max-width:34px;
+  max-width:40px;
 }
-.choice-left{grid-area:left;justify-self:start;transform:rotate(180deg);border-left:0}
-.choice-right{grid-area:right;justify-self:end;border-right:0}
+.choice-left{grid-area:left;justify-self:end;transform:rotate(180deg);border-left:0}
+.choice-right{grid-area:right;justify-self:start;border-right:0}
 .choice-left::before,.choice-right::before{display:none}
 .choice-up{grid-area:top;justify-self:center;align-self:start}
 .choice-down{grid-area:bottom;justify-self:center;align-self:end}
@@ -143,7 +143,7 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
 .book-composition.has-options{padding:16px 0}
 .book-composition.has-options .book-stage{height:calc(100% - 96px);align-self:center}
 @media(max-width:760px){
-  .book-composition.has-options{padding:28px 16px}
+  .book-composition.has-options{padding:26px 24px}
   .book-composition.has-options .book-stage{height:calc(100% - 64px)}
   .choice-note{max-width:min(80%,300px)}
   .choice-left,.choice-right{max-height:100%;padding:7px 6px}
