@@ -15,9 +15,46 @@ const L = () => labels[lang];
 const txt = x => x[lang];
 function getSave(){ try { const save=JSON.parse(localStorage.getItem(storageKey)); return save && checkpoints.includes(save.checkpoint) ? save : null; } catch {return null;} }
 function saveCheckpoint(id){ try {localStorage.setItem(storageKey,JSON.stringify({checkpoint:id}));} catch { const warning=document.querySelector('#warning'); if(warning) warning.textContent=L().error; } }
-function globals(){ document.documentElement.lang=lang; document.querySelector('.top-title').innerHTML=`${L().brand} <small>${L().tag}</small>`; document.querySelector('footer span').textContent=L().footer; langBtn.innerHTML=`${lang.toUpperCase()} <span>⌄</span>`; langBtn.setAttribute('aria-label',L().switch); soundBtn.innerHTML=`♪ <span>${sound?'ON':'OFF'}</span>`; soundBtn.setAttribute('aria-pressed',String(sound)); soundBtn.setAttribute('aria-label',sound?L().soundOn:L().soundOff); soundBtn.title=sound?L().soundOn:L().soundOff; }
-function home(){ screen='home';current=null; processing=false; globals(); const save=getSave(); app.innerHTML=`<section class="home"><div class="hero-art" role="img" aria-label="${L().alt}"></div><div class="hero-shade"></div><div class="home-content"><div class="eyebrow"><span></span>${L().eyebrow}</div><h1>${L().hero}<br><em>${L().name}</em><i>✦</i></h1><p class="hero-description">${L().intro}</p><div class="home-buttons">${save?`<button class="primary" id="resume">${L().resume}<b>→</b></button>`:''}<button class="${save?'secondary':'primary'}" id="start">${L().start}<b>→</b></button></div><p class="music-hint">♪ &nbsp; ${L().musicHint}</p></div><div class="hero-bottom"><span>${L().note}</span><span class="age">${L().age}</span></div></section>`;
- document.querySelector('#start').onclick=()=>{if(save && !window.confirm(L().confirm)) return; go('c01');}; document.querySelector('#resume')?.addEventListener('click',()=>go(save.checkpoint)); }
+function globals(){ document.body.classList.toggle('is-home',screen==='home'); document.documentElement.lang=lang; document.querySelector('.top-title').innerHTML=`${L().brand} <small>${L().tag}</small>`; document.querySelector('footer span').textContent=L().footer; langBtn.innerHTML=`${lang.toUpperCase()} <span>⌄</span>`; langBtn.setAttribute('aria-label',L().switch); soundBtn.innerHTML=`♪ <span>${sound?'ON':'OFF'}</span>`; soundBtn.setAttribute('aria-pressed',String(sound)); soundBtn.setAttribute('aria-label',sound?L().soundOn:L().soundOff); soundBtn.title=sound?L().soundOn:L().soundOff; }
+function home(){
+ screen='home';current=null;processing=false;globals();
+ const save=getSave();
+ const saveNode=save && story[save.checkpoint];
+ const copy=lang==='ru'
+  ? {edition:'КАРТОЧНОЕ ПРИКЛЮЧЕНИЕ', subtitle:'Говорят, вино развязывает язык. А иногда — целую цепочку неприятностей.', begin:'Новая игра', continue:'Продолжить', save:'ВАША ИСТОРИЯ', noSave:'НОВАЯ ИСТОРИЯ', noSaveDetail:'Бартеймер ждёт', footer:'ИСТОРИЯ, В КОТОРОЙ ВСЁ ПОШЛО НЕ ТАК', sound:'МУЗЫКА И ЯЗЫК — ВВЕРХУ СПРАВА'}
+  : {edition:'A CARD-BASED ADVENTURE', subtitle:'They say wine loosens tongues. Sometimes, it unleashes a whole chain of trouble.', begin:'New game', continue:'Continue', save:'YOUR STORY', noSave:'A NEW STORY', noSaveDetail:'Bartheimer awaits', footer:'A STORY IN WHICH EVERYTHING WENT WRONG', sound:'MUSIC AND LANGUAGE — TOP RIGHT'};
+ app.innerHTML=`<section class="home game-menu" aria-label="${L().brand}">
+  <div class="hero-art" role="img" aria-label="${L().alt}"></div><div class="hero-shade"></div><div class="menu-ambience" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="menu-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="menu-content">
+   <div class="menu-kicker"><span>✦</span> ${copy.edition} <span>✦</span></div>
+   <h1 class="menu-title"><span>${L().hero}</span><em>${L().name}</em></h1>
+   <div class="menu-title-rule" aria-hidden="true"><i></i><span>✧</span><i></i></div>
+   <p class="menu-subtitle">${copy.subtitle}</p>
+   <div class="menu-actions">
+    ${save?`<button class="menu-button menu-button-main" id="resume"><span class="menu-button-icon" aria-hidden="true">❖</span><span class="menu-button-copy"><strong>${copy.continue}</strong><small>${txt(saveNode.title)}</small></span><span class="menu-button-arrow" aria-hidden="true">›</span></button>`:''}
+    <button class="menu-button menu-page" id="start"><span class="menu-page-mark" aria-hidden="true">❧</span><span class="menu-button-copy"><strong>${copy.begin}</strong><small>${save?copy.noSave:copy.noSaveDetail}</small></span><span class="menu-button-arrow" aria-hidden="true">›</span></button>
+   </div>
+   <div class="menu-save"><span aria-hidden="true">${save?'❧':'✧'}</span> ${save?copy.save:copy.noSave} <i></i> ${save?txt(saveNode.chapter):copy.noSaveDetail}</div>
+  </div>
+  <div class="menu-footer"><span>${copy.footer}</span><span class="menu-age">18+</span></div>
+  <div class="book-transition" aria-hidden="true"><div class="book-camera"><div class="opening-book"><div class="book-cover"></div><div class="book-left"><span>✧</span><i></i><i></i><i></i><i></i></div><div class="book-right"><span>✦</span><i></i><i></i><i></i><i></i></div><div class="book-turn"><div class="book-turn-front"><span>❧</span><i></i><i></i><i></i></div><div class="book-turn-back"><span>✧</span><i></i><i></i><i></i></div></div><div class="book-spine"></div></div></div><div class="book-fade"></div></div>
+ </section>`;
+ document.querySelector('#start').onclick=()=>{if(processing)return;if(save && !window.confirm(L().confirm))return;startNewGame();};
+ document.querySelector('#resume')?.addEventListener('click',()=>go(save.checkpoint));
+}
+function startNewGame(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){go('c01');return;}
+ const menu=document.querySelector('.game-menu');
+ if(!menu){go('c01');return;}
+ processing=true;
+ // Prevent a language change, another start or a resume from racing the animation.
+ const controls=[...document.querySelectorAll('#start,#resume,#language,#sound')];
+ controls.forEach(button=>{button.disabled=true;});
+ menu.classList.add('opening-story');
+ window.setTimeout(()=>{controls.forEach(button=>{button.disabled=false;});go('c01');},2600);
+}
+
 function go(id){ const node=story[id]; if(!node){home();return;} current=id; processing=false; if(node.checkpoint) saveCheckpoint(id); if(!node.place){ending(id,node);return;} screen='story'; globals(); const decision=!!node.left;
  const artUrl=locationArtUrl(node.place.ru);
  app.innerHTML=`<section class="play" style="--scene-art: url('${artUrl}')"><div class="play-heading"><button id="home" class="back">← <span>${L().home}</span></button><div class="play-progress"><span>${L().progress}</span><i></i><b>✦</b></div><div class="play-count">${txt(node.chapter)}</div></div><div class="card-wrap"><article class="card" id="card" tabindex="0" aria-label="${txt(node.title)}"><div class="card-art" role="img" aria-label="${txt(node.place)}" style="--location-art: url('${artUrl}')"><div class="card-art-shade"></div><div class="card-location">✦ &nbsp; ${txt(node.place)}</div><div class="card-number">${decision?'✦':'❧'}</div></div><div class="card-content"><div class="card-chapter">${txt(node.chapter)}</div><h2>${txt(node.title)}</h2><div class="ornament"><i></i><span>✦</span><i></i></div><p>${txt(node.text)}</p></div></article><div class="swipe-label swipe-left">${L().left}</div><div class="swipe-label swipe-right">${L().right}</div></div>${decision?`<div class="actions"><button class="choice" id="left"><span class="arrow">←</span><span><small>${L().left}</small><strong>${txt(node.left.text)}</strong></span></button><div class="choice-divider">✦</div><button class="choice right" id="right"><span><small>${L().right}</small><strong>${txt(node.right.text)}</strong></span><span class="arrow">→</span></button></div><div class="mobile-directions" aria-hidden="true"><div><small>← ${L().left}</small><span>${txt(node.left.text)}</span></div><div><small>${L().right} →</small><span>${txt(node.right.text)}</span></div></div><p class="hint desktop-hint">${L().hint}</p><p class="hint mobile-hint">${L().mobileHint}</p>`:`<div class="narrative-actions"><button class="primary next" id="next">${L().next}<b>→</b></button><p class="hint">${L().narrative}</p></div>`}<div id="warning" class="warning" role="status"></div></section>`;

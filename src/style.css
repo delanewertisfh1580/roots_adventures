@@ -44,3 +44,87 @@
 @media (max-width:650px) and (pointer:fine){
  .actions:focus-within{position:relative;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:16px auto 0}
 }
+
+/* The opening is a game title screen, not the site chrome used in play. */
+body.is-home{background:#211d15}
+.is-home .app-shell{max-width:none;position:relative;background:#211d15}
+.is-home .topbar{position:absolute;top:0;right:0;z-index:5;width:auto;height:auto;padding:24px 3.4%;border:0;background:transparent}
+.is-home .brand,.is-home .top-title,.is-home footer{display:none}
+.is-home .top-actions{gap:8px}
+.is-home .icon-button,.is-home .language{min-width:52px;height:42px;margin:0;padding:0 12px;border:1px solid #ddc08b89;background:#211d19b8;color:#f7e8c9;box-shadow:0 3px 12px #150e0a45}
+.is-home .icon-button span{color:#e5cfab}
+.is-home .language span{color:#e5c38a}
+.is-home .audio-warning{position:absolute;top:75px;right:3%;z-index:6;max-width:300px;box-shadow:0 4px 20px #0007}
+.game-menu.home{min-height:100vh;min-height:100svh;align-items:center;isolation:isolate}
+.game-menu .hero-art{z-index:-3;background-image:url('../assets/menu-scene.jpg');background-position:center center;filter:saturate(.98)}
+.game-menu .hero-shade{z-index:-2;background:linear-gradient(90deg,#1d1b17d9 0%,#211b13c4 29%,#231b1252 56%,#241a1010 80%),linear-gradient(0deg,#1b17129c,transparent 25%)}
+.menu-frame{position:absolute;inset:15px;border:1px solid #e3c08665;pointer-events:none;z-index:1}
+.menu-frame:after{content:'';position:absolute;inset:5px;border:1px solid #e9d1a62c}
+.menu-frame span{position:absolute;width:25px;height:25px;border-color:#e7c78a;border-style:solid}
+.menu-frame span:nth-child(1){top:-1px;left:-1px;border-width:2px 0 0 2px}.menu-frame span:nth-child(2){top:-1px;right:-1px;border-width:2px 2px 0 0}.menu-frame span:nth-child(3){bottom:-1px;left:-1px;border-width:0 0 2px 2px}.menu-frame span:nth-child(4){bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.menu-content{position:relative;width:min(570px,48vw);margin:18px 0 40px 7.3%;padding:32px 32px 30px;text-align:center;color:#fff1d2;background:linear-gradient(145deg,#211c16bb,#241d17a3);border:1px solid #d3b2775c;box-shadow:0 18px 55px #140e0a6b,inset 0 0 45px #24170d55;backdrop-filter:blur(2px)}
+.menu-content:before,.menu-content:after{content:'✧';position:absolute;top:10px;color:#d9b778;font-size:15px}.menu-content:before{left:13px}.menu-content:after{right:13px}
+.menu-kicker{color:#ddc18d;letter-spacing:.2em;font-size:9px;font-weight:800}.menu-kicker span{color:#e0ba7d;margin:0 9px;font-size:9px}
+.game-menu .menu-title{margin:26px 0 10px;font-family:var(--serif);line-height:.82;letter-spacing:-.035em;text-shadow:0 3px 3px #1b110bbb,0 8px 30px #1b110b}
+.menu-title span{display:block;font-size:clamp(46px,5vw,72px);font-weight:600}.menu-title em{display:block;margin-top:12px;font-size:clamp(78px,8.3vw,124px);font-weight:700;color:#f3d39d;font-style:normal}
+.menu-title-rule{display:flex;justify-content:center;align-items:center;gap:10px;color:#d7b87f;font-size:20px}.menu-title-rule i{width:70px;height:1px;background:linear-gradient(90deg,transparent,#d7b87f)}.menu-title-rule i:last-child{transform:rotate(180deg)}
+.menu-subtitle{margin:7px 0 25px;font:italic 18px/1.3 var(--serif);color:#ead7b5}
+.menu-actions{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.menu-button{width:100%;min-height:66px;display:flex;align-items:center;gap:15px;text-align:left;padding:11px 16px;border:1px solid #dfbf84;background:linear-gradient(180deg,#e4c48b,#bd8d4e);color:#302014;box-shadow:inset 0 0 0 3px #fbe2b32d,0 5px 14px #100c0a76;transition:transform .18s,border-color .18s,filter .18s}
+.menu-button:hover{transform:translateY(-2px);filter:brightness(1.1)}.menu-button:active{transform:translateY(0)}
+.menu-button-secondary{background:linear-gradient(180deg,#43372bdc,#30271fe8);color:#f6e6c8;border-color:#bc9a68}
+.menu-button-icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;transform:rotate(45deg);font-size:14px;opacity:.8}.menu-button-icon::first-letter{transform:rotate(-45deg)}
+.menu-button-copy{display:flex;flex-direction:column;gap:4px;flex:1}.menu-button-copy strong{font:700 23px/1 var(--serif);letter-spacing:.02em}.menu-button-copy small{font:700 9px/1.3 var(--sans);letter-spacing:.08em;opacity:.77}.menu-button-arrow{font:30px/1 var(--serif)}
+.menu-save{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;color:#dcc5a1;font-size:8px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.5}.menu-save i{width:17px;height:1px;background:#cfb58a}.menu-save span{font-size:15px;color:#e5c88f}
+.menu-footer{position:absolute;left:4%;right:4%;bottom:28px;display:flex;align-items:end;justify-content:space-between;color:#f7e7c8;font-size:9px;font-weight:700;letter-spacing:.16em;text-shadow:0 2px 8px #000}.menu-age{display:grid;place-items:center;width:33px;height:33px;border:1px solid #e4c18ba3;font-size:10px;letter-spacing:0;background:#271d17a8}
+@media(max-width:700px){
+ .is-home .topbar{top:0;right:0;padding:25px 26px}.is-home .top-actions{gap:6px}.is-home .icon-button,.is-home .language{min-width:45px;height:39px;padding:0 9px}
+ .game-menu.home{align-items:center;padding:85px 22px 68px}.game-menu .hero-art{background-position:59% center}.game-menu .hero-shade{background:linear-gradient(0deg,#1d1712c9,#21191074 40%,#20191154),linear-gradient(90deg,#251b1380,transparent)}
+ .menu-frame{inset:10px}.menu-content{width:min(100%,440px);margin:auto;padding:27px 20px 24px;background:linear-gradient(145deg,#241d17d9,#2a2119be)}
+ .menu-kicker{font-size:8px;letter-spacing:.14em}.game-menu .menu-title{margin:25px 0 9px}.menu-title span{font-size:clamp(43px,11vw,62px)}.menu-title em{font-size:clamp(76px,20vw,104px);margin-top:10px}.menu-subtitle{font-size:16px;margin-bottom:20px}.menu-button{min-height:62px}.menu-footer{left:25px;right:25px;bottom:22px;font-size:7px;letter-spacing:.1em}.menu-save{font-size:7px;flex-wrap:wrap}
+}
+@media(max-height:650px) and (min-width:701px){.game-menu.home{min-height:650px}.menu-content{margin-top:55px}.menu-footer{bottom:20px}}
+@media(max-height:700px) and (max-width:700px){.game-menu.home{min-height:700px}}
+/* The English title is longer than the Russian one. */
+:lang(en) .menu-title span{font-size:clamp(35px,4.1vw,59px)}
+@media(max-width:700px){:lang(en) .menu-title span{font-size:clamp(33px,8.5vw,49px)}}
+
+/* The new-game control is a page of the adventurer's journal. */
+.menu-page{position:relative;overflow:hidden;min-height:76px;color:#51331c;border:1px solid #e5c997;border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,#a2784b 0 7px,#ead1a0 8px,#f5e1b6 50%,#d9b987 100%);box-shadow:inset 0 0 0 3px #fff1d34a,inset 11px 0 15px #64421d30,0 6px 18px #120b09a6}
+.menu-page:before{content:'';position:absolute;inset:5px 7px 5px 14px;border:1px solid #a67c4e70;pointer-events:none}
+.menu-page:after{content:'';position:absolute;right:0;bottom:0;width:18px;height:18px;background:linear-gradient(135deg,transparent 49%,#bb905b 50%,#f6dfb3 78%);box-shadow:-2px -2px 3px #684a2633}
+.menu-page-mark{display:grid;place-items:center;flex:none;width:33px;height:40px;margin-left:5px;border-right:1px solid #aa8052;color:#8a5a2f;font:26px/1 var(--serif)}
+.menu-page .menu-button-copy,.menu-page .menu-button-arrow{position:relative;z-index:1}.menu-page .menu-button-copy strong{font-size:25px}.menu-page .menu-button-copy small{color:#805934}
+.menu-page:hover{filter:brightness(1.07);transform:translateY(-3px) rotate(-.4deg)}
+/* Quiet firelight and drifting motes make the illustrated scene feel alive. */
+.menu-ambience{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.menu-ambience:before{content:'';position:absolute;left:46%;top:24%;width:24%;height:40%;background:radial-gradient(ellipse,#efb95c30,transparent 68%);filter:blur(20px);animation:tavern-glow 4s ease-in-out infinite alternate}
+.menu-ambience i{position:absolute;bottom:13%;left:56%;width:3px;height:3px;border-radius:50%;background:#f7d896;box-shadow:0 0 9px 3px #efb95b80;opacity:0;animation:menu-mote 8s linear infinite}
+.menu-ambience i:nth-child(2){left:69%;bottom:21%;animation-delay:-2s;animation-duration:10s}.menu-ambience i:nth-child(3){left:80%;bottom:10%;animation-delay:-5s;animation-duration:9s}.menu-ambience i:nth-child(4){left:52%;bottom:29%;animation-delay:-6s;animation-duration:11s}.menu-ambience i:nth-child(5){left:91%;bottom:24%;animation-delay:-3s;animation-duration:12s}
+@keyframes tavern-glow{0%,100%{opacity:.48;transform:scale(.96)}45%{opacity:.8}70%{opacity:.54}85%{opacity:1;transform:scale(1.06)}}
+@keyframes menu-mote{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.75}75%{opacity:.5}100%{opacity:0;transform:translate(18px,-150px) scale(1.2)}}
+/* On starting: approach the journal, turn one page, then reveal the story. */
+.book-transition{position:fixed;inset:0;z-index:20;pointer-events:none;visibility:hidden;overflow:hidden;perspective:1100px}
+.book-camera{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#79583fc2,#20140ff5 75%);opacity:0;transform:scale(.72)}
+.opening-book{width:min(76vw,660px);height:min(47vw,400px);max-height:55vh;position:relative;transform:rotateX(14deg) rotate(-3deg);transform-style:preserve-3d;filter:drop-shadow(0 25px 22px #120907a6)}
+.book-cover{position:absolute;inset:-12px -15px -17px;background:#5e3424;border:4px solid #b38b52;border-radius:8px 14px 14px 8px;box-shadow:inset 0 0 0 4px #321b13,0 10px 0 #341c14}
+.book-left,.book-right,.book-turn-front,.book-turn-back{position:absolute;top:0;width:50%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12%;background:radial-gradient(ellipse at center,#fff2cd,#e0bd88 95%);border:1px solid #a77f50;color:#a17645;backface-visibility:hidden}
+.book-left{left:0;border-radius:60% 4% 4% 12% / 8% 2% 2% 5%;box-shadow:inset -14px 0 17px #72441a42}.book-right{right:0;border-radius:4% 60% 12% 4% / 2% 8% 5% 2%;box-shadow:inset 14px 0 17px #72441a42}
+.book-left span,.book-right span,.book-turn span{font:clamp(20px,4vw,36px) var(--serif);margin-bottom:7px}.book-left i,.book-right i,.book-turn i{display:block;width:100%;height:1px;background:#b9996b90}.book-left i:nth-last-child(1),.book-right i:nth-last-child(1),.book-turn i:nth-last-child(1){width:60%}
+.book-spine{position:absolute;top:0;bottom:0;left:49%;width:2%;background:linear-gradient(90deg,transparent,#8a5d34a8,transparent);z-index:3}
+.book-turn{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:4}
+.book-turn-front,.book-turn-back{width:100%;left:0;padding:24%;border-radius:4% 60% 12% 4% / 2% 8% 5% 2%}.book-turn-back{transform:rotateY(180deg);border-radius:60% 4% 4% 12% / 8% 2% 2% 5%}
+.book-fade{position:absolute;inset:0;background:#f2dfba;opacity:0}
+.opening-story .hero-art{animation:menu-approach 2.6s ease-in forwards}
+.opening-story .menu-content,.opening-story .menu-frame,.opening-story .menu-footer,.is-home:has(.opening-story) .topbar{animation:menu-vanish .55s ease-in forwards}
+.opening-story .book-transition{visibility:visible}
+.opening-story .book-camera{animation:book-approach 2.35s cubic-bezier(.22,.61,.36,1) forwards}
+.opening-story .book-turn{animation:turn-page 1.05s ease-in-out .85s forwards}
+.opening-story .book-fade{animation:page-wash .45s ease-in 2.15s forwards}
+@keyframes menu-approach{to{transform:scale(1.35);transform-origin:65% 85%;filter:brightness(.6)}}
+@keyframes menu-vanish{to{opacity:0;transform:translateY(-10px)}}
+@keyframes book-approach{0%{opacity:0;transform:scale(.72)}22%{opacity:1}75%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1.34)}}
+@keyframes turn-page{0%{transform:rotateY(0)}50%{transform:rotateY(-85deg)}100%{transform:rotateY(-175deg)}}
+@keyframes page-wash{to{opacity:1}}
+@media(max-width:700px){.opening-book{width:88vw;height:55vw;max-height:50vh}.menu-ambience:before{left:36%;width:50%}}
+@media(prefers-reduced-motion:reduce){.menu-ambience:before,.menu-ambience i{animation:none}.menu-button:hover,.menu-page:hover{transform:none}}
