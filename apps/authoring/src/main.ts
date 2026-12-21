@@ -1,10 +1,11 @@
 import './style.css';
 
-type Choice = { text: Record<string, string>; to: string };
+type Choice = { id?: string; text: Record<string, string>; to: string };
 type Scene = {
   title: Record<string, string>; text: Record<string, string>; chapter?: Record<string, string>;
   place?: Record<string, string>; imageAsset?: string; checkpoint?: boolean; keyChoice?: boolean;
-  left?: Choice; right?: Choice; next?: string; endingKind?: string;
+  left?: Choice; right?: Choice; choices?: Choice[]; variants?: unknown[]; musicTheme?: string;
+  next?: string; endingKind?: string;
 };
 type Game = { manifest: any; content: Record<string, Record<string, Scene>>; gameRoot: string };
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -58,7 +59,7 @@ function renderGraph() {
 
   for (const [id, scene] of Object.entries(scenes())) {
     const from = positions.get(id)!;
-    for (const target of [scene.next, scene.left?.to, scene.right?.to].filter((value): value is string => Boolean(value))) {
+    for (const target of [...(scene.choices ?? []).map((choice) => choice.to), scene.next, scene.left?.to, scene.right?.to].filter((value): value is string => Boolean(value))) {
       const to = positions.get(target);
       if (!to) continue;
       const line = document.createElementNS(svgNS, 'path');
@@ -120,6 +121,73 @@ function renderChoice(direction: 'left' | 'right', scene: Scene) {
   targetLabel.append(select); panel.append(targetLabel);
   return panel;
 }
+function renderMultiChoice(scene: Scene) {
+  const panel = el('section', 'choice-editor');
+  panel.append(el('h3', '', 'Multi-choice options (2–4)'));
+  const options = scene.choices;
+  if (!options) {
+    const enable = el('button', 'text-button', 'Create options from current branches');
+    enable.type = 'button';
+    enable.disabled = !(scene.left && scene.right);
+    enable.addEventListener('click', () => {
+      if (!scene.left || !scene.right) return;
+      const targets = [scene.left.to, scene.right.to];
+      const labels = [scene.left.text, scene.right.text];
+      scene.choices = targets.map((to, index) => ({ id: `option-${index + 1}`, to, text: { ...labels[index] } }));
+      delete scene.left;
+      delete scene.right;
+      render();
+    });
+    panel.append(enable, el('p', 'field-note', 'Variant overrides (state-dependent text) are preserved on save but are not editable here yet.'));
+    return panel;
+  }
+  options.forEach((choice, index) => {
+    const row = el('div', 'option-row');
+    row.append(el('span', 'field-label', `#${index + 1} · ${choice.id ?? 'missing id'}`));
+    for (const locale of ['ru', 'en'] as const) {
+      row.append(localizedField('Option label', locale, choice.text?.[locale] || '', false, (value) => {
+        choice.text = fillLocalized(choice.text, locale, value);
+      }));
+    }
+    const targetLabel = el('label', 'field');
+    targetLabel.append(el('span', 'field-label', 'Target scene'));
+    const select = el('select');
+    for (const id of Object.keys(scenes())) {
+      const option = el('option', '', `${id} · ${scenes()[id].title?.en || scenes()[id].title?.ru || ''}`);
+      option.value = id;
+      option.selected = id === choice.to;
+      select.append(option);
+    }
+    select.addEventListener('change', () => { choice.to = select.value; renderGraphOnly(); });
+    targetLabel.append(select);
+    row.append(targetLabel);
+    if (options.length > 2) {
+      const remove = el('button', 'text-button', 'Remove option');
+      remove.type = 'button';
+      remove.addEventListener('click', () => {
+        scene.choices = options.filter((entry) => entry !== choice);
+        if ((scene.choices?.length ?? 0) < 2) scene.keyChoice = false;
+        render();
+      });
+      row.append(remove);
+    }
+    panel.append(row);
+  });
+  if (options.length < 4) {
+    const add = el('button', 'secondary-button', '+ Add option');
+    add.type = 'button';
+    add.addEventListener('click', () => {
+      const taken = new Set(options.map((choice) => choice.id));
+      let index = options.length + 1;
+      while (taken.has(`option-${index}`)) index += 1;
+      options.push({ id: `option-${index}`, text: { ru: '', en: '' }, to: state!.manifest.entryPoint });
+      render();
+    });
+    panel.append(add);
+  }
+  panel.append(el('p', 'field-note', 'Variant overrides (state-dependent text) are preserved on save but are not editable here yet.'));
+  return panel;
+}
 function renderGraphOnly() {
   const host = document.querySelector('.graph-host');
   if (host) host.replaceChildren(renderGraph());
@@ -132,6 +200,7 @@ function renameScene(oldId: string, newId: string) {
     if (scene.next === oldId) scene.next = newId;
     if (scene.left?.to === oldId) scene.left.to = newId;
     if (scene.right?.to === oldId) scene.right.to = newId;
+    for (const choice of scene.choices ?? []) if (choice.to === oldId) choice.to = newId;
   }
   state.manifest.entryPoint = state.manifest.entryPoint === oldId ? newId : state.manifest.entryPoint;
   state.manifest.checkpoints = state.manifest.checkpoints.map((id: string) => id === oldId ? newId : id);
@@ -172,10 +241,10 @@ function editorPanel() {
   });
   checkpoint.append(checkpointInput, el('span', '', 'Checkpoint')); panel.append(checkpoint);
   const keyChoice = el('label', 'check-row');
-  const keyInput = el('input'); keyInput.type = 'checkbox'; keyInput.checked = Boolean(scene.keyChoice); keyInput.disabled = !(scene.left && scene.right);
+  const keyInput = el('input'); keyInput.type = 'checkbox'; keyInput.checked = Boolean(scene.keyChoice); keyInput.disabled = !((scene.left && scene.right) || (scene.choices && scene.choices.length >= 2));
   keyInput.addEventListener('change', () => { scene.keyChoice = keyInput.checked; renderGraphOnly(); });
   keyChoice.append(keyInput, el('span', '', 'Record this decision in the play history')); panel.append(keyChoice);
-  panel.append(renderChoice('left', scene), renderChoice('right', scene));
+  panel.append(renderChoice('left', scene), renderChoice('right', scene), renderMultiChoice(scene));
   const nextPanel = el('section', 'choice-editor'); nextPanel.append(el('h3', '', 'Continue to scene (optional)'));
   const next = el('select');
   const none = el('option', '', 'No direct continuation'); none.value = ''; next.append(none);

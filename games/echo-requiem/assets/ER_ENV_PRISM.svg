@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Призма">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.55" stop-color="#070d12"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#b39dff" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#b39dff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#b39dff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eafffb" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g fill="none" stroke="#b39dff" stroke-opacity="0.55" stroke-width="2">
+    <path d="M300 700 L300 300 L360 240 L420 300 L420 700" stroke-opacity="0.4"/>
+    <path d="M560 700 L560 220 L620 160 L680 220 L680 700" stroke-opacity="0.5"/>
+    <path d="M820 700 L820 340 L880 280 L940 340 L940 700" stroke-opacity="0.4"/>
+    <circle cx="620" cy="120" r="10" stroke-opacity="0.9"/>
+    <path d="M120 700 L1080 700" stroke-opacity="0.6"/>
+  </g>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfe9e4">
+    <text x="52" y="86" font-size="15" letter-spacing="5" opacity="0.85">ER_ENV_PRISM</text>
+    <text x="52" y="120" font-size="30" letter-spacing="1">Призма</text>
+    <text x="52" y="152" font-size="15" opacity="0.6">Prism · upper tier</text>
+    <text x="1100" y="756" font-size="12" text-anchor="end" opacity="0.45">TEMP ART · ER-00 §5 · replace at art stage</text>
+  </g>
+</svg>

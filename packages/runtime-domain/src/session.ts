@@ -1,8 +1,26 @@
-import type { ChoiceCondition, ChoiceDirection, GameDefinition, GameSession, InitialState, SceneChoice, SessionState, StateEffect, StoryScene } from '@roots/contracts';
+import type {
+  ChoiceCondition,
+  ChoiceDirection,
+  GameDefinition,
+  GameSession,
+  InitialState,
+  SceneChoice,
+  SceneVariant,
+  SessionState,
+  StateEffect,
+  StoryScene,
+} from '@roots/contracts';
 
 export type TransitionResult =
   | { ok: true; session: GameSession }
   | { ok: false; reason: 'no-scene' | 'no-transition' | 'unavailable-choice' | 'completed' };
+
+/** One selectable option of a scene, independent of how the content declared it. */
+export interface SceneOption {
+  id: string;
+  direction?: ChoiceDirection;
+  choice: SceneChoice;
+}
 
 export function initialSessionState(initial: InitialState = {}, entryPoint: string): SessionState {
   return {
@@ -27,6 +45,24 @@ export function createSession(game: GameDefinition, sessionId: string, entryScen
     history: [],
     status: 'active',
   };
+}
+
+/**
+ * Normalises the two supported content shapes into one option list.
+ * Legacy scenes expose `left`/`right`; new scenes expose `choices` with stable ids.
+ */
+export function sceneOptions(scene: StoryScene): SceneOption[] {
+  if (scene.choices?.length) {
+    return scene.choices.map((choice, index) => ({ id: choice.id ?? `option-${index + 1}`, choice }));
+  }
+  const options: SceneOption[] = [];
+  if (scene.left) options.push({ id: 'left', direction: 'left', choice: scene.left });
+  if (scene.right) options.push({ id: 'right', direction: 'right', choice: scene.right });
+  return options;
+}
+
+export function findSceneOption(scene: StoryScene, choiceId: string): SceneOption | null {
+  return sceneOptions(scene).find((option) => option.id === choiceId) ?? null;
 }
 
 export function conditionHolds(condition: ChoiceCondition, state: SessionState): boolean {
@@ -56,11 +92,20 @@ export function applyEffects(state: SessionState, effects: StateEffect[] = []): 
   return next;
 }
 
-function commitTransition(game: GameDefinition, session: GameSession, scene: StoryScene, target: string, effects: StateEffect[] = [], direction?: ChoiceDirection): TransitionResult {
+/** First variant whose conditions all hold wins; the scene itself stays the fallback. */
+export function resolveSceneVariant(scene: StoryScene, state?: SessionState): SceneVariant | null {
+  if (!state || !scene.variants?.length) return null;
+  for (const variant of scene.variants) {
+    if ((variant.when ?? []).every((condition) => conditionHolds(condition, state))) return variant;
+  }
+  return null;
+}
+
+function commitTransition(game: GameDefinition, session: GameSession, scene: StoryScene, target: string, effects: StateEffect[] = [], choiceId?: string): TransitionResult {
   const state = applyEffects(session.state, effects);
   if (!state.visited.includes(session.sceneId)) state.visited.push(session.sceneId);
   if (!state.visited.includes(target)) state.visited.push(target);
-  const history = direction && scene.keyChoice ? [...session.history, { sceneId: session.sceneId, choiceId: direction }] : session.history;
+  const history = choiceId && scene.keyChoice ? [...session.history, { sceneId: session.sceneId, choiceId }] : session.history;
   const targetScene = game.scenes[target];
   return {
     ok: true,
@@ -75,14 +120,14 @@ function commitTransition(game: GameDefinition, session: GameSession, scene: Sto
   };
 }
 
-export function selectChoice(game: GameDefinition, session: GameSession, direction: ChoiceDirection): TransitionResult {
+export function selectChoice(game: GameDefinition, session: GameSession, choiceId: string): TransitionResult {
   if (session.status === 'completed') return { ok: false, reason: 'completed' };
   const scene = game.scenes[session.sceneId];
   if (!scene) return { ok: false, reason: 'no-scene' };
-  const choice = scene[direction];
-  if (!choice) return { ok: false, reason: 'no-transition' };
-  if (!isChoiceAvailable(choice, session.state)) return { ok: false, reason: 'unavailable-choice' };
-  return commitTransition(game, session, scene, choice.to, choice.effects, direction);
+  const option = findSceneOption(scene, choiceId);
+  if (!option) return { ok: false, reason: 'no-transition' };
+  if (!isChoiceAvailable(option.choice, session.state)) return { ok: false, reason: 'unavailable-choice' };
+  return commitTransition(game, session, scene, option.choice.to, option.choice.effects, option.id);
 }
 
 export function continueScene(game: GameDefinition, session: GameSession): TransitionResult {
@@ -98,24 +143,38 @@ export function buildSceneView(game: GameDefinition, sceneId: string, locale: st
   if (!scene) return null;
   const fallback = game.manifest.fallbackLocale;
   const localized = (value: any): string => typeof value === 'string' ? value : value?.[locale] || value?.[fallback] || '';
-  const choices = (['left', 'right'] as const).flatMap((direction) => {
-    const choice = scene[direction];
-    if (!choice) return [];
-    return [{ direction, text: localized(choice.text), to: choice.to, available: sessionState ? isChoiceAvailable(choice, sessionState) : true }];
-  });
+  const variant = resolveSceneVariant(scene, sessionState);
+  const options = sceneOptions(scene);
+  const choices = options.map((option) => ({
+    id: option.id,
+    direction: option.direction ?? null,
+    text: localized(option.choice.text),
+    to: option.choice.to,
+    available: sessionState ? isChoiceAvailable(option.choice, sessionState) : true,
+  }));
+  const legacy = (direction: ChoiceDirection) => {
+    const option = options.find((entry) => entry.direction === direction);
+    return option ? { text: localized(option.choice.text), to: option.choice.to, available: sessionState ? isChoiceAvailable(option.choice, sessionState) : true } : null;
+  };
   return {
     sceneId,
-    title: localized(scene.title),
-    text: localized(scene.text),
+    title: variant?.title ? localized(variant.title) : localized(scene.title),
+    text: variant?.text ? localized(variant.text) : localized(scene.text),
     chapter: localized(scene.chapter),
-    place: localized(scene.place),
-    imageAsset: scene.imageAsset ?? game.manifest.cover,
+    place: variant?.place ? localized(variant.place) : localized(scene.place),
+    imageAsset: variant?.imageAsset ?? scene.imageAsset ?? game.manifest.cover,
+    musicTheme: variant?.musicTheme ?? scene.musicTheme ?? game.manifest.musicTheme ?? null,
     checkpoint: Boolean(scene.checkpoint),
     endingKind: scene.endingKind ?? null,
     choices,
-    left: scene.left ? { text: localized(scene.left.text), to: scene.left.to, available: sessionState ? isChoiceAvailable(scene.left, sessionState) : true } : null,
-    right: scene.right ? { text: localized(scene.right.text), to: scene.right.to, available: sessionState ? isChoiceAvailable(scene.right, sessionState) : true } : null,
+    left: legacy('left'),
+    right: legacy('right'),
     keyChoice: Boolean(scene.keyChoice),
     next: scene.next ?? null,
+    skin: game.manifest.skin ?? 'book',
+    glitch: Boolean(game.manifest.glitch),
+    ledgerLabel: game.manifest.ledgerLabel ? localized(game.manifest.ledgerLabel) : null,
+    genre: game.manifest.genre ? localized(game.manifest.genre) : null,
+    variantApplied: Boolean(variant),
   };
 }

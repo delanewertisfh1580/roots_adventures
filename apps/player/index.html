@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#17100b" />
     <meta name="description" content="Интерактивные истории в книжном формате." />
     <title>Истории · интерактивный каталог</title>
-    <link rel="stylesheet" href="./src/style.css?v=6" />
+    <link rel="stylesheet" href="./src/style.css?v=7" />
   </head>
   <body>
     <div class="app-shell">
@@ -14,6 +14,7 @@
         <a class="brand-mark" id="brand-home" href="#home" aria-label="В главное меню">R<span>✦</span></a>
         <div class="brand-copy"><strong id="brand-title">ПРИКЛЮЧЕНИЯ РУТСА</strong><small id="brand-tag">интерактивная история</small></div>
         <div class="global-actions">
+          <button id="glitch-toggle" class="utility-action glitch-action" type="button" aria-pressed="false" aria-label="Глитч" hidden><span aria-hidden="true">▚</span><small>ON</small></button>
           <button id="sound-toggle" class="utility-action sound-action" type="button" aria-pressed="false" aria-label="Включить музыку"><span aria-hidden="true">♪</span><small>OFF</small></button>
           <button id="language-toggle" class="utility-action language-action" type="button" aria-label="Switch language">RU <span aria-hidden="true">⌄</span></button>
         </div>
@@ -22,6 +23,6 @@
       <div id="screen-reader-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       <div id="audio-warning" class="audio-warning" role="status" aria-live="polite"></div>
     </div>
-    <script type="module" src="./src/app.js?v=5"></script>
+    <script type="module" src="./src/app.js?v=6"></script>
   </body>
 </html>

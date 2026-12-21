@@ -17,7 +17,7 @@ export class StaticGameRegistry {
   async getGame(gameId: string): Promise<GameDefinition | null> { return this.games.get(gameId) ?? null; }
   async listGames(): Promise<GameDefinition[]> { return [...this.games.values()]; }
   listStoryCards() {
-    return [...this.games.values()].map(({ manifest }) => ({
+    return [...this.games.values()].filter(({ manifest }) => !manifest.draft).map(({ manifest }) => ({
       gameId: manifest.id,
       title: manifest.title,
       summary: manifest.summary,
@@ -27,6 +27,10 @@ export class StaticGameRegistry {
       locales: [...manifest.locales],
       entryPoint: manifest.entryPoint,
       status: 'available',
+      ageRating: manifest.ageRating,
+      genre: manifest.genre,
+      skin: manifest.skin ?? 'book',
+      glitch: Boolean(manifest.glitch),
     }));
   }
 }

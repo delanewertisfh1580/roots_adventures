@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Распад">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.55" stop-color="#070d12"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#b6f26a" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#b6f26a" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#b6f26a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eafffb" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g fill="none" stroke="#b6f26a" stroke-opacity="0.55" stroke-width="2">
+    <path d="M150 230 L430 400 L250 540 L380 700" stroke-opacity="0.6"/>
+    <path d="M1050 230 L820 380 L960 520 L880 700" stroke-opacity="0.6"/>
+    <path d="M600 700 L560 520 L640 380 L600 260" stroke-opacity="0.4"/>
+    <path d="M420 300 L760 340 L520 560 L900 600" stroke-opacity="0.35"/>
+  </g>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfe9e4">
+    <text x="52" y="86" font-size="15" letter-spacing="5" opacity="0.85">ER_ENV_WHITE_ROOM_COLLAPSE</text>
+    <text x="52" y="120" font-size="30" letter-spacing="1">Распад</text>
+    <text x="52" y="152" font-size="15" opacity="0.6">Collapse · glitch</text>
+    <text x="1100" y="756" font-size="12" text-anchor="end" opacity="0.45">TEMP ART · ER-00 §5 · replace at art stage</text>
+  </g>
+</svg>

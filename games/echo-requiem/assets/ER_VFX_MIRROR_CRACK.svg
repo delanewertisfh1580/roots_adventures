@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Трещина">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.55" stop-color="#070d12"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#a7e4ff" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#a7e4ff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#a7e4ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eafffb" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g fill="none" stroke="#a7e4ff" stroke-opacity="0.55" stroke-width="2">
+    <path d="M600 160 L560 360 L640 470 L540 650" stroke-opacity="0.85"/>
+    <path d="M600 360 L430 300 M600 360 L790 320 M640 470 L830 540 M640 470 L470 560" stroke-opacity="0.5"/>
+    <circle cx="600" cy="400" r="220" stroke-opacity="0.2"/>
+  </g>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfe9e4">
+    <text x="52" y="86" font-size="15" letter-spacing="5" opacity="0.85">ER_VFX_MIRROR_CRACK</text>
+    <text x="52" y="120" font-size="30" letter-spacing="1">Трещина</text>
+    <text x="52" y="152" font-size="15" opacity="0.6">Crack · VFX</text>
+    <text x="1100" y="756" font-size="12" text-anchor="end" opacity="0.45">TEMP ART · ER-00 §5 · replace at art stage</text>
+  </g>
+</svg>
