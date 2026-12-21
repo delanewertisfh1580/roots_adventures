@@ -1,0 +1,27 @@
+{
+  "name": "@roots/immersive-menu-preview",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:pixi": "VITE_RENDERER=pixi vite --host 0.0.0.0 --port 4173 --strictPort",
+    "dev:phaser": "VITE_RENDERER=phaser vite --host 0.0.0.0 --port 4174 --strictPort",
+    "dev:dom": "VITE_RENDERER=dom vite --host 0.0.0.0 --port 4175 --strictPort",
+    "dev:gameplay": "vite --host 0.0.0.0 --port 4176 --strictPort",
+    "dev:full": "vite --host 0.0.0.0 --port 4177 --strictPort",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0",
+    "pixi.js": "^8.24.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

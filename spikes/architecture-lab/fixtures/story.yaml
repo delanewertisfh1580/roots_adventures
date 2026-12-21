@@ -1,0 +1,31 @@
+id: roots-menu-spike
+locale: ru
+entry: arrival
+scenes:
+  - id: arrival
+    title: Бартеймер на рассвете
+    text: Рутс прошёл городские ворота, пока над крышами поднималось солнце.
+    next: tavern
+    layout:
+      x: 115
+      y: 126
+  - id: tavern
+    title: Королевский Кабан
+    text: За дверью таверны ждёт первая встреча и цепочка неприятностей.
+    choices:
+      - id: greet
+        label: Поздороваться с сокурсниками
+        next: meeting
+      - id: observe
+        label: Осмотреться сначала
+        next: meeting
+    layout:
+      x: 430
+      y: 126
+  - id: meeting
+    title: Неожиданная встреча
+    text: Лайво и Крышик узнают Рутса — и приключение начинается.
+    ending: false
+    layout:
+      x: 760
+      y: 126

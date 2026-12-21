@@ -1,0 +1,806 @@
+import { story, checkpoints } from './story.js';
+import { locationArtUrl } from './locations.js';
+import { GAME_ID, readProgress, writeProgress, readChoiceHistory, clearChoiceHistory, recordKeyChoice } from './persistence.js';
+import './style.css';
+
+const copy = {
+  ru: {
+    title: 'ПРИКЛЮЧЕНИЯ РУТСА', tag: 'интерактивная история', homeEyebrow: 'ИСТОРИЯ ОДНОГО НЕУДАЧНОГО БОЧОНКА', homeTitle: 'Приключения', homeName: 'Рутса', intro: 'Говорят, вино развязывает язык. А иногда — целую цепочку неприятностей.', newStory: 'Начать историю', continue: 'Продолжить', currentStory: 'ВАША ИСТОРИЯ', savedAt: 'Последняя страница', bookIntro: 'Шестнадцать закладок ведут через историю Рутса. Выберите, с какой главы начать.', bookTitle: 'Книга истории', index: 'ЗАКЛАДКИ', selected: 'ВЫБРАННАЯ ГЛАВА', launch: 'НАЧАТЬ ГЛАВУ', ledger: 'ЛЕТОПИСЬ', ledgerTitle: 'История решений', ledgerIntro: 'Здесь сохраняются только ключевые решения этой истории.', keyChoices: 'КЛЮЧЕВЫХ РЕШЕНИЙ', emptyLedger: 'Ключевые решения появятся здесь по ходу истории.', closeLedger: 'Вернуться к книге', startOverConfirm: 'Начать новую историю с этой главы? Текущий прогресс и история ключевых решений будут заменены.', menu: 'В МЕНЮ', page: 'СТРАНИЦА', continueSwipe: 'ЛИСТАЙТЕ СТРАНИЦУ, ЧТОБЫ ПРОДОЛЖИТЬ', pageHint: 'СВАЙПНИТЕ СТРАНИЦУ В СТОРОНУ ВЫБОРА', left: 'ВЛЕВО / ВВЕРХ', right: 'ВПРАВО / ВНИЗ', keyboard: 'СТРЕЛКИ НА КЛАВИАТУРЕ — ТОЖЕ ВЫБОР', finish: 'ИСТОРИЯ РУТСА', ending: 'АЛЬТЕРНАТИВНЫЙ ФИНАЛ', openEnding: 'ОТКРЫТЫЙ ФИНАЛ', contentEnd: 'КОНЕЦ ДОСТУПНОЙ ЧАСТИ', checkpoint: 'К контрольной точке', beginAgain: 'Начать сначала', home: 'В главное меню', audioOn: 'Выключить музыку', audioOff: 'Включить музыку', language: 'Switch to English', saveError: 'Не удалось сохранить прогресс. Продолжайте игру; проверьте доступность хранилища браузера.', alt: 'Иллюстрация места действия', rights: 'ИСТОРИЯ, В КОТОРОЙ ВСЁ ПОШЛО НЕ ТАК', age: '18+', resumeAt: 'Продолжить с этой страницы', noSave: 'Бартеймер ждёт', switchHint: 'ЯЗЫК И ЗВУК', soundError: 'Не удалось включить музыку в этом браузере.',
+  },
+  en: {
+    title: 'THE ADVENTURES OF ROOTS', tag: 'an interactive story', homeEyebrow: 'THE STORY OF ONE UNFORTUNATE CASK', homeTitle: 'The Adventures', homeName: 'of Roots', intro: 'They say wine loosens tongues. Sometimes, it unleashes a whole chain of trouble.', newStory: 'Begin the story', continue: 'Continue', currentStory: 'YOUR STORY', savedAt: 'Last page', bookIntro: 'Sixteen bookmarks lead through Roots’ story. Choose where to begin.', bookTitle: 'The Storybook', index: 'BOOKMARKS', selected: 'SELECTED CHAPTER', launch: 'BEGIN CHAPTER', ledger: 'CHRONICLE', ledgerTitle: 'Choice history', ledgerIntro: 'Only pivotal decisions in this story are recorded here.', keyChoices: 'KEY DECISIONS', emptyLedger: 'Key decisions will appear here as you play.', closeLedger: 'Return to the book', startOverConfirm: 'Begin a new story from this chapter? Current progress and key decision history will be replaced.', menu: 'TO MENU', page: 'PAGE', continueSwipe: 'SWIPE THE PAGE TO CONTINUE', pageHint: 'SWIPE THE PAGE TOWARDS A CHOICE', left: 'LEFT / UP', right: 'RIGHT / DOWN', keyboard: 'ARROW KEYS ALSO MAKE THE CHOICE', finish: 'THE ADVENTURES OF ROOTS', ending: 'ALTERNATIVE ENDING', openEnding: 'OPEN ENDING', contentEnd: 'END OF AVAILABLE CONTENT', checkpoint: 'Return to checkpoint', beginAgain: 'Start from the beginning', home: 'Main menu', audioOn: 'Turn music off', audioOff: 'Turn music on', language: 'Переключить на русский', saveError: 'Progress could not be saved. You can keep playing; check browser storage availability.', alt: 'Illustration of the story location', rights: 'A STORY IN WHICH EVERYTHING WENT WRONG', age: '18+', resumeAt: 'Continue from this page', noSave: 'Bartheimer awaits', switchHint: 'LANGUAGE AND SOUND', soundError: 'Music could not be enabled in this browser.',
+  },
+};
+
+const app = document.querySelector('#app');
+const status = document.querySelector('#screen-reader-status');
+const audioWarning = document.querySelector('#audio-warning');
+const languageButton = document.querySelector('#language-toggle');
+const soundButton = document.querySelector('#sound-toggle');
+const brandTitle = document.querySelector('#brand-title');
+const brandTag = document.querySelector('#brand-tag');
+const storage = (() => { try { return window.localStorage; } catch { return null; } })();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const imageCache = new Map();
+
+let language = 'ru';
+let view = 'home';
+let selectedCheckpoint = checkpoints[0];
+let currentScene = null;
+let pageHistory = [];
+let frontPage = null;
+let underPage = null;
+let isTurning = false;
+let pointerSession = null;
+let atmosphereFrame = 0;
+let atmosphereLastPaint = 0;
+let sceneImage = null;
+let incomingSceneImage = null;
+let sceneImageMix = 1;
+let canvasSize = { width: 0, height: 0, ratio: 1 };
+let pointerPosition = { x: 0, y: 0 };
+let audioContext = null;
+let audioGain = null;
+let audioTimer = 0;
+let audioStep = 0;
+let soundEnabled = false;
+let launchLocked = false;
+let launchTimer = 0;
+let ledgerCloseTimer = 0;
+
+try { language = storage?.getItem('roots-language') === 'en' ? 'en' : 'ru'; } catch { language = 'ru'; }
+const L = () => copy[language];
+const local = (value) => typeof value === 'string' ? value : value?.[language] ?? '';
+const progressNow = () => storage ? readProgress(storage, story, checkpoints, GAME_ID) : null;
+const artFor = (node) => locationArtUrl(node?.place?.ru || '', import.meta.url);
+
+function setHeader() {
+  document.documentElement.lang = language;
+  brandTitle.textContent = L().title;
+  brandTag.textContent = L().tag;
+  document.title = L().title;
+  document.querySelector('.global-header').setAttribute('aria-label', L().switchHint);
+  document.querySelector('#brand-home').setAttribute('aria-label', L().home);
+  languageButton.innerHTML = `${language.toUpperCase()} <span aria-hidden="true">⌄</span>`;
+  languageButton.setAttribute('aria-label', L().language);
+  soundButton.querySelector('small').textContent = soundEnabled ? 'ON' : 'OFF';
+  soundButton.setAttribute('aria-label', soundEnabled ? L().audioOn : L().audioOff);
+  soundButton.setAttribute('aria-pressed', String(soundEnabled));
+  soundButton.title = soundEnabled ? L().audioOn : L().audioOff;
+}
+
+function setView(next) {
+  view = next;
+  document.body.dataset.view = next;
+  app.dataset.view = next;
+}
+
+function saveCurrentScene(id, checkpoint = null) {
+  if (!storage) return false;
+  const previous = progressNow();
+  const nextCheckpoint = checkpoint || (checkpoints.includes(id) ? id : previous?.checkpoint || checkpoints[0]);
+  const saved = writeProgress(storage, { gameId: GAME_ID, version: 1, checkpoint: nextCheckpoint, lastScene: id }, checkpoints, GAME_ID);
+  if (!saved) announce(L().saveError);
+  return saved;
+}
+
+function announce(message) {
+  status.textContent = '';
+  requestAnimationFrame(() => { status.textContent = message; });
+}
+
+function clearAtmosphere() {
+  if (atmosphereFrame) cancelAnimationFrame(atmosphereFrame);
+  atmosphereFrame = 0;
+  atmosphereLastPaint = 0;
+  sceneImage = null;
+  incomingSceneImage = null;
+  sceneImageMix = 1;
+}
+
+function renderHome() {
+  clearAtmosphere();
+  if (launchTimer) window.clearTimeout(launchTimer);
+  launchTimer = 0;
+  launchLocked = false;
+  isTurning = false;
+  pointerSession = null;
+  pageHistory = [];
+  setView('home');
+  const progress = progressNow();
+  const lastNode = progress && story[progress.lastScene];
+  app.innerHTML = `
+    <section class="home-view" aria-labelledby="home-heading">
+      <div class="home-art" aria-hidden="true"></div><div class="home-grade" aria-hidden="true"></div>
+      <div class="home-fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="home-ornament" aria-hidden="true"><span>❧</span><i></i><i></i><i></i><i></i></div>
+      <div class="home-content">
+        <p class="home-eyebrow"><i></i>${L().homeEyebrow}<i></i></p>
+        <h1 id="home-heading"><span>${L().homeTitle}</span><em>${L().homeName}</em></h1>
+        <div class="home-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+        <p class="home-intro">${L().intro}</p>
+        <div class="home-actions">
+          <button class="home-action home-action-primary" id="open-book" type="button"><span class="action-mark" aria-hidden="true">❧</span><span class="action-copy"><strong>${L().newStory}</strong><small>${L().noSave}</small></span><span class="action-arrow" aria-hidden="true">›</span></button>
+          ${progress && lastNode ? `<button class="home-action home-action-resume" id="resume-story" type="button"><span class="action-mark" aria-hidden="true">✦</span><span class="action-copy"><strong>${L().continue}</strong><small>${L().savedAt}: ${local(lastNode.title)}</small></span><span class="action-arrow" aria-hidden="true">›</span></button>` : ''}
+        </div>
+        <p class="home-settings-note">${L().switchHint}</p>
+      </div>
+      <footer class="home-footer"><span>${L().rights}</span><span class="age-mark">${L().age}</span></footer>
+    </section>`;
+
+  document.querySelector('#open-book').addEventListener('click', () => openChapterBook(checkpoints[0], true));
+  document.querySelector('#resume-story')?.addEventListener('click', () => {
+    const saved = progressNow();
+    if (saved) enterGame(saved.lastScene, { fromMenu: true });
+    else openChapterBook(checkpoints[0], true);
+  });
+}
+
+function createBookMarkup() {
+  app.innerHTML = `
+    <section class="chapter-book-screen is-arriving" aria-labelledby="book-heading">
+      <div class="book-dim" aria-hidden="true"></div>
+      <a class="book-back" href="#home" id="book-back"><span aria-hidden="true">←</span> ${L().menu}</a>
+      <div class="book-camera">
+        <div class="chapter-book">
+          <div class="book-cover-underlay" aria-hidden="true"></div>
+          <article class="book-leaf index-leaf">
+            <span class="leaf-corner leaf-corner-a" aria-hidden="true">❧</span>
+            <p class="leaf-kicker">${L().finish}</p>
+            <h1 id="book-heading">${L().bookTitle}</h1>
+            <p class="book-intro">${L().bookIntro}</p>
+            <div class="chapter-count"><span>${L().index}</span><i></i><b id="checkpoint-count"></b></div>
+            <nav id="checkpoint-tabs" class="checkpoint-tabs" aria-label="${L().index}"></nav>
+            <div class="book-leaf-footer"><span>${L().rights}</span><button id="open-ledger" class="leaf-bookmark" type="button"><span aria-hidden="true">✦</span> ${L().ledger} <span aria-hidden="true">→</span></button></div>
+          </article>
+          <article id="checkpoint-page" class="book-leaf checkpoint-leaf">
+            <span class="leaf-corner leaf-corner-b" aria-hidden="true">✧</span>
+            <div id="checkpoint-art" class="checkpoint-art"><span id="checkpoint-caption"></span></div>
+            <p id="checkpoint-chapter" class="leaf-kicker"></p>
+            <h2 id="checkpoint-title"></h2>
+            <div class="leaf-rule" aria-hidden="true"><i></i><span>❧</span><i></i></div>
+            <p id="checkpoint-excerpt" class="checkpoint-excerpt"></p>
+            <span id="checkpoint-folio" class="checkpoint-folio"></span>
+            <button id="launch-chapter" class="leaf-bookmark launch-chapter" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 2.5C11.2 3.4 6.2 7.7 4.5 14.8c2.6-.9 4.6-2.6 6.2-5C12.4 7.3 14.3 4.6 17 2.5Z"/><path d="M3 17 11.2 8.8M3 17l3.8-.9L4 13.4"/></svg><span>${L().launch}</span></button>
+          </article>
+          <div class="chapter-turn" aria-hidden="true"><div class="chapter-turn-front"><span>✧</span><i></i><i></i><i></i></div><div class="chapter-turn-back"><span>❧</span><i></i><i></i><i></i></div></div>
+          <div class="book-spine" aria-hidden="true"></div>
+        </div>
+      </div>
+      <section id="ledger-overlay" class="ledger-overlay" role="dialog" aria-modal="true" aria-labelledby="ledger-heading" hidden></section>
+    </section>`;
+  renderCheckpointTabs();
+  selectCheckpoint(selectedCheckpoint, false);
+
+  const book = document.querySelector('.chapter-book-screen');
+  document.querySelector('#book-back').addEventListener('click', (event) => { event.preventDefault(); renderHome(); });
+  document.querySelector('#open-ledger').addEventListener('click', openLedger);
+  document.querySelector('#launch-chapter').addEventListener('click', launchSelectedChapter);
+  window.setTimeout(() => {
+    if (!book.isConnected) return;
+    book.classList.add('is-ready');
+    book.classList.remove('is-arriving');
+    document.querySelector('.page-tab.is-current')?.focus({ preventScroll: true });
+  }, reducedMotion.matches ? 0 : 1800);
+}
+
+function openChapterBook(id = checkpoints[0], animate = true) {
+  selectedCheckpoint = checkpoints.includes(id) ? id : checkpoints[0];
+  setView('book');
+  createBookMarkup();
+  if (!animate || reducedMotion.matches) {
+    const book = document.querySelector('.chapter-book-screen');
+    book.classList.remove('is-arriving');
+    book.classList.add('is-ready');
+  }
+}
+
+function renderCheckpointTabs() {
+  const nav = document.querySelector('#checkpoint-tabs');
+  nav.replaceChildren();
+  checkpoints.forEach((id, index) => {
+    const node = story[id];
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'page-tab';
+    tab.dataset.scene = id;
+    tab.setAttribute('aria-pressed', String(id === selectedCheckpoint));
+    tab.setAttribute('aria-label', `${local(node.chapter)} — ${local(node.title)}`);
+    const number = document.createElement('span');
+    number.className = 'tab-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const ornament = document.createElement('span');
+    ornament.className = 'tab-ornament';
+    ornament.setAttribute('aria-hidden', 'true');
+    ornament.textContent = '✧';
+    tab.append(ornament, number);
+    tab.addEventListener('click', () => selectCheckpoint(id));
+    nav.append(tab);
+  });
+  document.querySelector('#checkpoint-count').textContent = String(checkpoints.length).padStart(2, '0');
+}
+
+function selectCheckpoint(id, animate = true) {
+  if (!checkpoints.includes(id)) return;
+  selectedCheckpoint = id;
+  const node = story[id];
+  document.querySelectorAll('.page-tab').forEach((tab) => {
+    const selected = tab.dataset.scene === id;
+    tab.classList.toggle('is-current', selected);
+    tab.setAttribute('aria-pressed', String(selected));
+  });
+  const page = document.querySelector('#checkpoint-page');
+  page.classList.remove('is-changing');
+  if (animate && !reducedMotion.matches) void page.offsetWidth;
+  page.classList.toggle('is-changing', animate && !reducedMotion.matches);
+  page.querySelector('#checkpoint-art')?.style.setProperty('--checkpoint-art', `url("${artFor(node)}")`);
+  page.querySelector('#checkpoint-caption').textContent = local(node.place);
+  page.querySelector('#checkpoint-chapter').textContent = local(node.chapter);
+  page.querySelector('#checkpoint-title').textContent = local(node.title);
+  page.querySelector('#checkpoint-excerpt').textContent = local(node.text);
+  page.querySelector('#checkpoint-folio').textContent = `${L().page} · ${String(checkpoints.indexOf(id) + 1).padStart(2, '0')} / ${String(checkpoints.length).padStart(2, '0')}`;
+  const launch = document.querySelector('#launch-chapter');
+  launch.disabled = launchLocked;
+}
+
+function launchSelectedChapter() {
+  if (launchLocked) return;
+  const saved = progressNow();
+  if (saved && !window.confirm(L().startOverConfirm)) return;
+  const book = document.querySelector('.chapter-book-screen');
+  const page = document.querySelector('#checkpoint-page');
+  if (!book || !page) return;
+  launchLocked = true;
+  const launchButton = document.querySelector('#launch-chapter');
+  launchButton.disabled = true;
+  book.classList.add('is-launching');
+  launchTimer = window.setTimeout(() => {
+    launchTimer = 0;
+    launchLocked = false;
+    enterGame(selectedCheckpoint, { fromMenu: true, newSession: true });
+  }, reducedMotion.matches ? 0 : 720);
+}
+
+function buildPage(id) {
+  const node = story[id];
+  const article = document.createElement('article');
+  article.className = 'story-leaf';
+  article.tabIndex = -1;
+  article.inert = true;
+  article.setAttribute('aria-hidden', 'true');
+  const paper = document.createElement('div');
+  paper.className = 'story-paper';
+  const illustration = document.createElement('div');
+  illustration.className = 'page-illustration';
+  illustration.setAttribute('role', 'img');
+  illustration.setAttribute('aria-label', local(node.place));
+  illustration.style.setProperty('--page-art', `url("${artFor(node)}")`);
+  const caption = document.createElement('span');
+  caption.className = 'illustration-caption';
+  caption.textContent = local(node.place);
+  illustration.append(caption);
+  const topOrnament = document.createElement('div');
+  topOrnament.className = 'page-top-ornament';
+  topOrnament.setAttribute('aria-hidden', 'true');
+  topOrnament.innerHTML = '<i></i><span>✦</span><i></i>';
+  const body = document.createElement('div');
+  body.className = 'page-body';
+  const chapter = document.createElement('p');
+  chapter.className = 'story-chapter';
+  chapter.textContent = local(node.chapter);
+  const heading = document.createElement('h1');
+  heading.className = 'story-title';
+  heading.textContent = local(node.title);
+  const separator = document.createElement('div');
+  separator.className = 'page-rule';
+  separator.setAttribute('aria-hidden', 'true');
+  separator.innerHTML = '<i></i><span>❧</span><i></i>';
+  const text = document.createElement('p');
+  text.className = 'story-text';
+  text.textContent = local(node.text);
+  const folio = document.createElement('div');
+  folio.className = 'page-folio';
+  const work = document.createElement('span');
+  work.textContent = L().finish;
+  const number = document.createElement('span');
+  number.textContent = String(Object.keys(story).indexOf(id) + 1).padStart(2, '0');
+  folio.append(work, number);
+  body.append(chapter, heading, separator, text, folio);
+  const cornerA = document.createElement('span');
+  cornerA.className = 'page-corner page-corner-top';
+  cornerA.setAttribute('aria-hidden', 'true');
+  cornerA.textContent = '❦';
+  const cornerB = document.createElement('span');
+  cornerB.className = 'page-corner page-corner-bottom';
+  cornerB.setAttribute('aria-hidden', 'true');
+  cornerB.textContent = '❦';
+  paper.append(topOrnament, illustration, body, cornerA, cornerB);
+  article.append(paper);
+  article.setAttribute('aria-label', `${local(node.title)}. ${local(node.text)}`);
+  article.setAttribute('aria-description', node.left && node.right
+    ? `${L().left}: ${local(node.left.text)}. ${L().right}: ${local(node.right.text)}.`
+    : L().continueSwipe);
+  return article;
+}
+
+function renderGameShell(initialScene, entering) {
+  clearAtmosphere();
+  isTurning = false;
+  pointerSession = null;
+  setView('game');
+  app.innerHTML = `
+    <section id="gameplay" class="gameplay${entering ? ' is-entering' : ''}" aria-label="${L().finish}">
+      <canvas id="scene-canvas" aria-hidden="true"></canvas>
+      <div class="scene-grade" aria-hidden="true"></div><div class="scene-grain" aria-hidden="true"></div>
+      <a id="back-menu" class="back-menu" href="#menu" aria-label="${L().menu}"><span aria-hidden="true">←</span> ${L().menu}</a>
+      <header class="scene-heading" aria-hidden="true"><span class="scene-heading-kicker" id="scene-chapter"></span><i></i><strong id="scene-place"></strong><span id="scene-number" class="scene-number"></span></header>
+      <div id="book-composition" class="book-composition">
+        <aside id="decision-left" class="decision-note decision-left" aria-label="${L().left}"><span class="decision-gesture">← / ↑</span><strong id="decision-left-text"></strong></aside>
+        <div id="book-stage" class="book-stage"><div class="book-cover-shadow" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div><div id="leaf-viewport" class="leaf-viewport" role="group" aria-label="${L().pageHint}"></div></div>
+        <aside id="decision-right" class="decision-note decision-right" aria-label="${L().right}"><span class="decision-gesture">→ / ↓</span><strong id="decision-right-text"></strong></aside>
+        <p id="swipe-note" class="swipe-note" aria-hidden="true"></p>
+      </div>
+      <p class="keyboard-note" aria-hidden="true">${L().keyboard}</p>
+    </section>`;
+
+  const stage = document.querySelector('#gameplay');
+  const leafViewport = document.querySelector('#leaf-viewport');
+  frontPage = buildPage(initialScene);
+  frontPage.classList.add('is-front');
+  frontPage.inert = false;
+  frontPage.tabIndex = 0;
+  frontPage.setAttribute('aria-hidden', 'false');
+  underPage = buildPage(initialScene);
+  underPage.classList.add('is-under');
+  underPage.inert = true;
+  leafViewport.append(underPage, frontPage);
+  bindPageGestures(stage, leafViewport);
+  document.querySelector('#back-menu').addEventListener('click', (event) => { event.preventDefault(); renderHome(); });
+  resizeAtmosphere();
+  setSceneLabels(initialScene);
+  updateSceneAtmosphere(initialScene);
+  setTimeout(() => {
+    if (!stage.isConnected) return;
+    stage.classList.remove('is-entering');
+  }, reducedMotion.matches ? 40 : 800);
+  frontPage.addEventListener('animationend', (event) => {
+    if (event.animationName === 'page-arrives') stage.classList.remove('is-entering');
+  });
+}
+
+function enterGame(id, { fromMenu = false, newSession = false } = {}) {
+  const validId = story[id] ? id : checkpoints[0];
+  if (newSession) {
+    pageHistory = [];
+    if (storage) clearChoiceHistory(storage, GAME_ID);
+  }
+  currentScene = validId;
+  if (newSession) {
+    saveCurrentScene(validId, validId);
+  } else {
+    saveCurrentScene(validId);
+  }
+  renderGameShell(validId, fromMenu);
+  paintScene(performance.now());
+  announce(`${local(story[validId].title)} — ${local(story[validId].text)}`);
+  frontPage.focus({ preventScroll: true });
+}
+
+function setSceneLabels(id) {
+  const node = story[id];
+  document.querySelector('#scene-chapter').textContent = local(node.chapter);
+  document.querySelector('#scene-place').textContent = local(node.place);
+  document.querySelector('#scene-number').textContent = `${L().page} · ${String(Object.keys(story).indexOf(id) + 1).padStart(2, '0')}`;
+  const hasChoices = Boolean(node.left && node.right);
+  const left = document.querySelector('#decision-left');
+  const right = document.querySelector('#decision-right');
+  left.hidden = !hasChoices;
+  right.hidden = !hasChoices;
+  document.querySelector('#book-composition').classList.toggle('has-decisions', hasChoices);
+  document.querySelector('#decision-left-text').textContent = hasChoices ? local(node.left.text) : '';
+  document.querySelector('#decision-right-text').textContent = hasChoices ? local(node.right.text) : '';
+  left.setAttribute('aria-label', `${L().left}: ${hasChoices ? local(node.left.text) : ''}`);
+  right.setAttribute('aria-label', `${L().right}: ${hasChoices ? local(node.right.text) : ''}`);
+  const swipeNote = document.querySelector('#swipe-note');
+  swipeNote.textContent = hasChoices ? L().pageHint : node.next ? L().continueSwipe : L().contentEnd;
+  document.title = `${local(node.title)} · ${L().title}`;
+}
+
+function preparePage(page, id) {
+  const fresh = buildPage(id);
+  page.replaceChildren(...fresh.children);
+  page.setAttribute('aria-label', fresh.getAttribute('aria-label'));
+  page.setAttribute('aria-description', fresh.getAttribute('aria-description'));
+}
+
+function turnTo(destination, direction, record = null) {
+  if (isTurning || !story[destination]) return;
+  isTurning = true;
+  const node = story[currentScene];
+  if (record && node.keyChoice && storage) recordKeyChoice(storage, story, currentScene, record, GAME_ID);
+  preparePage(underPage, destination);
+  underPage.className = 'story-leaf is-under is-ready';
+  underPage.inert = true;
+  underPage.tabIndex = -1;
+  underPage.setAttribute('aria-hidden', 'false');
+  const outgoing = frontPage;
+  outgoing.style.setProperty('--drag-x', outgoing.style.getPropertyValue('--drag-x') || '0px');
+  outgoing.style.setProperty('--drag-y', outgoing.style.getPropertyValue('--drag-y') || '0px');
+  outgoing.classList.remove('is-dragging');
+  outgoing.classList.add(`slide-${direction}`);
+  underPage.classList.add('enter-up');
+  const duration = reducedMotion.matches ? 0 : 380;
+  window.setTimeout(() => {
+    if (!outgoing.isConnected || !underPage.isConnected) return;
+    outgoing.className = 'story-leaf is-under';
+    outgoing.inert = true;
+    outgoing.tabIndex = -1;
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.removeAttribute('style');
+    underPage.className = 'story-leaf is-front';
+    underPage.inert = false;
+    underPage.tabIndex = 0;
+    underPage.setAttribute('aria-hidden', 'false');
+    frontPage = underPage;
+    underPage = outgoing;
+    currentScene = destination;
+    isTurning = false;
+    saveCurrentScene(destination);
+    setSceneLabels(destination);
+    updateSceneAtmosphere(destination);
+    frontPage.focus({ preventScroll: true });
+    announce(`${local(story[destination].title)} — ${local(story[destination].text)}`);
+  }, duration);
+}
+
+function directionFor(dx, dy) {
+  return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+}
+
+function chooseByDirection(direction) {
+  if (isTurning) return;
+  const node = story[currentScene];
+  if (!node) return;
+  if (node.left && node.right) {
+    const choiceId = direction === 'left' || direction === 'up' ? 'left' : 'right';
+    const destination = node[choiceId].to;
+    if (!story[destination]) return;
+    pageHistory.push(currentScene);
+    turnTo(destination, direction, choiceId);
+    return;
+  }
+  if (node.next && story[node.next]) {
+    pageHistory.push(currentScene);
+    turnTo(node.next, direction);
+    return;
+  }
+  if (!node.place) renderEnding(currentScene);
+}
+
+function bindPageGestures(stage, viewport) {
+  stage.addEventListener('pointerdown', (event) => {
+    if (isTurning || stage.classList.contains('is-entering') || !(event.target instanceof Element) || event.target.closest('.book-cover-shadow,.book-spine')) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    pointerSession = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dy: 0, page: frontPage, dragging: false };
+    try { frontPage.setPointerCapture(event.pointerId); } catch {}
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!pointerSession || pointerSession.pointerId !== event.pointerId) return;
+    pointerSession.dx = event.clientX - pointerSession.x;
+    pointerSession.dy = event.clientY - pointerSession.y;
+    if (Math.hypot(pointerSession.dx, pointerSession.dy) > 7) pointerSession.dragging = true;
+    if (!pointerSession.dragging) return;
+    const page = pointerSession.page;
+    page.classList.add('is-dragging');
+    page.style.setProperty('--drag-x', `${pointerSession.dx}px`);
+    page.style.setProperty('--drag-y', `${pointerSession.dy}px`);
+    page.style.transform = `translate3d(${pointerSession.dx}px,${pointerSession.dy}px,0)`;
+    stage.classList.toggle('dragging-left', pointerSession.dx < -22);
+    stage.classList.toggle('dragging-right', pointerSession.dx > 22);
+  });
+  const release = (event, cancelled = false) => {
+    if (!pointerSession || pointerSession.pointerId !== event.pointerId) return;
+    const session = pointerSession;
+    pointerSession = null;
+    stage.classList.remove('dragging-left', 'dragging-right');
+    if (!cancelled && session.dragging && Math.hypot(session.dx, session.dy) >= 54) chooseByDirection(directionFor(session.dx, session.dy));
+    else {
+      session.page.classList.remove('is-dragging');
+      session.page.style.transform = '';
+      session.page.style.removeProperty('--drag-x');
+      session.page.style.removeProperty('--drag-y');
+    }
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', (event) => release(event, true));
+  stage.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[event.key];
+    if (direction) { event.preventDefault(); chooseByDirection(direction); }
+  });
+  viewport.addEventListener('click', (event) => {
+    if (event.target === viewport) frontPage.focus({ preventScroll: true });
+  });
+}
+
+function renderEnding(id) {
+  clearAtmosphere();
+  const node = story[id];
+  const progress = progressNow();
+  setView('ending');
+  app.innerHTML = `<section class="ending-view"><div class="ending-art" aria-hidden="true"></div><div class="ending-wash" aria-hidden="true"></div><article class="ending-leaf"><span class="ending-mark" aria-hidden="true">✦</span><p id="ending-type" class="ending-kicker"></p><h1 id="ending-title"></h1><div class="leaf-rule" aria-hidden="true"><i></i><span>❧</span><i></i></div><p id="ending-copy" class="ending-copy"></p><div class="ending-actions"><button id="ending-checkpoint" class="ending-button" type="button"></button><button id="ending-restart" class="ending-link" type="button"></button><button id="ending-menu" class="ending-link" type="button"></button></div></article></section>`;
+  document.querySelector('#ending-type').textContent = node.endingKind === 'open' ? L().openEnding : id.startsWith('p') ? L().contentEnd : L().ending;
+  document.querySelector('#ending-title').textContent = local(node.title);
+  document.querySelector('#ending-copy').textContent = local(node.text);
+  document.querySelector('#ending-checkpoint').textContent = L().checkpoint;
+  document.querySelector('#ending-restart').textContent = L().beginAgain;
+  document.querySelector('#ending-menu').textContent = L().home;
+  document.querySelector('#ending-checkpoint').hidden = !progress;
+  document.querySelector('#ending-checkpoint').addEventListener('click', () => openChapterBook(progress?.checkpoint || checkpoints[0], true));
+  document.querySelector('#ending-restart').addEventListener('click', () => openChapterBook(checkpoints[0], true));
+  document.querySelector('#ending-menu').addEventListener('click', renderHome);
+}
+
+function openLedger() {
+  if (ledgerCloseTimer) window.clearTimeout(ledgerCloseTimer);
+  ledgerCloseTimer = 0;
+  const panel = document.querySelector('#ledger-overlay');
+  const history = (storage ? readChoiceHistory(storage, GAME_ID) : []).filter((entry) => {
+    const node = story[entry.sceneId];
+    return Boolean(node?.keyChoice && node[entry.choiceId]);
+  });
+  panel.innerHTML = `
+    <div class="ledger-book">
+      <article class="ledger-page ledger-preface">
+        <p class="ledger-kicker">${L().ledger}</p><h2>${L().finish}</h2><div class="ledger-flourish" aria-hidden="true">❧</div>
+        <p>${L().ledgerIntro}</p><button id="ledger-back" class="leaf-bookmark ledger-back" type="button">${L().closeLedger}</button>
+      </article>
+      <article class="ledger-page ledger-entries-page">
+        <button id="ledger-close" class="ledger-close" type="button" aria-label="${L().closeLedger}">×</button>
+        <p class="ledger-kicker">${L().keyChoices} · ${String(history.length).padStart(2, '0')}</p><h2 id="ledger-heading">${L().ledgerTitle}</h2>
+        <ol id="ledger-entries" class="ledger-entries"></ol><p id="ledger-empty" class="ledger-empty" hidden>${L().emptyLedger}</p><span class="ledger-folio" aria-hidden="true">✦</span>
+      </article>
+    </div>`;
+  const list = panel.querySelector('#ledger-entries');
+  panel.querySelector('#ledger-empty').hidden = history.length > 0;
+  history.forEach((entry, index) => {
+    const node = story[entry.sceneId];
+    if (!node?.[entry.choiceId]) return;
+    const item = document.createElement('li');
+    const number = document.createElement('span');
+    number.className = 'ledger-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const content = document.createElement('div');
+    const chapter = document.createElement('small');
+    chapter.className = 'ledger-chapter';
+    chapter.textContent = local(node.chapter);
+    const title = document.createElement('strong');
+    title.textContent = local(node.title);
+    const choice = document.createElement('p');
+    choice.textContent = local(node[entry.choiceId].text);
+    content.append(chapter, title, choice);
+    item.append(number, content);
+    list.append(item);
+  });
+  panel.hidden = false;
+  panel.classList.remove('is-closing');
+  void panel.offsetWidth;
+  panel.classList.add('is-open');
+  panel.querySelector('#ledger-back').addEventListener('click', closeLedger);
+  panel.querySelector('#ledger-close').addEventListener('click', closeLedger);
+  panel.focus?.();
+}
+
+function closeLedger() {
+  const panel = document.querySelector('#ledger-overlay');
+  if (!panel || panel.hidden) return;
+  panel.classList.remove('is-open');
+  panel.classList.add('is-closing');
+  ledgerCloseTimer = window.setTimeout(() => {
+    ledgerCloseTimer = 0;
+    panel.hidden = true;
+    panel.classList.remove('is-closing');
+  }, reducedMotion.matches ? 0 : 620);
+}
+
+function loadImage(url) {
+  if (!imageCache.has(url)) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = url;
+    imageCache.set(url, new Promise((resolve) => {
+      image.onload = () => resolve(image);
+      image.onerror = () => resolve(null);
+      if (image.complete && image.naturalWidth) resolve(image);
+    }));
+  }
+  return imageCache.get(url);
+}
+
+function updateSceneAtmosphere(id) {
+  const imageUrl = artFor(story[id]);
+  const image = loadImage(imageUrl);
+  image.then((loaded) => {
+    if (currentScene !== id || !loaded) return;
+    if (loaded === sceneImage) { incomingSceneImage = loaded; sceneImageMix = 1; return; }
+    incomingSceneImage = loaded;
+    sceneImageMix = 0;
+    if (reducedMotion.matches) {
+      sceneImage = loaded;
+      sceneImageMix = 1;
+      paintScene(performance.now());
+    }
+  });
+}
+
+function resizeAtmosphere() {
+  const canvas = document.querySelector('#scene-canvas');
+  if (!canvas) return;
+  const bounds = canvas.getBoundingClientRect();
+  canvasSize = { width: Math.max(1, bounds.width), height: Math.max(1, bounds.height), ratio: Math.min(window.devicePixelRatio || 1, 1.6) };
+  canvas.width = Math.round(canvasSize.width * canvasSize.ratio);
+  canvas.height = Math.round(canvasSize.height * canvasSize.ratio);
+  paintScene(performance.now());
+}
+
+function paintScene(time = performance.now()) {
+  const canvas = document.querySelector('#scene-canvas');
+  if (!canvas || !canvasSize.width) return;
+  const context = canvas.getContext('2d', { alpha: false });
+  if (!context) return;
+  const { width, height, ratio } = canvasSize;
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.fillStyle = '#19130e';
+  context.fillRect(0, 0, width, height);
+  const draw = (image, alpha = 1) => {
+    if (!image?.naturalWidth) return;
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight) * (1.07 + Math.sin(time * .00012) * .005);
+    const w = image.naturalWidth * scale;
+    const h = image.naturalHeight * scale;
+    context.save();
+    context.globalAlpha = alpha;
+    context.filter = 'blur(8px) saturate(.78) brightness(.66)';
+    context.drawImage(image, (width - w) / 2 + pointerPosition.x * 9, (height - h) / 2 + pointerPosition.y * 7, w, h);
+    context.restore();
+  };
+  draw(sceneImage);
+  if (incomingSceneImage && incomingSceneImage !== sceneImage) {
+    sceneImageMix = Math.min(1, sceneImageMix + .045);
+    draw(incomingSceneImage, sceneImageMix);
+    if (sceneImageMix >= 1) sceneImage = incomingSceneImage;
+  }
+  context.fillStyle = 'rgba(18,13,9,.28)';
+  context.fillRect(0, 0, width, height);
+  const wash = context.createRadialGradient(width * (.46 + pointerPosition.x * .04), height * .44, 10, width * .5, height * .46, Math.max(width, height) * .7);
+  wash.addColorStop(0, 'rgba(193,139,72,.03)');
+  wash.addColorStop(1, 'rgba(9,7,5,.5)');
+  context.fillStyle = wash;
+  context.fillRect(0, 0, width, height);
+  const particles = 13;
+  for (let index = 0; index < particles; index += 1) {
+    const phase = time * .00012 + index * 2.37;
+    const x = ((index * .173 + Math.sin(phase) * .045) % 1) * width;
+    const y = (1 - ((time * (.000018 + index % 4 * .000003) + index * .127) % 1)) * height;
+    context.beginPath();
+    context.fillStyle = `rgba(242,202,139,${.14 + (index % 3) * .07})`;
+    context.arc(x, y, index % 5 === 0 ? 1.7 : 1.1, 0, Math.PI * 2);
+    context.fill();
+  }
+  if (!reducedMotion.matches) {
+    atmosphereFrame = requestAnimationFrame((nextTime) => {
+      if (nextTime - atmosphereLastPaint >= 32) {
+        atmosphereLastPaint = nextTime;
+        paintScene(nextTime);
+      } else {
+        atmosphereFrame = requestAnimationFrame(() => paintScene(performance.now()));
+      }
+    });
+  }
+}
+
+function trackPointer(event) {
+  pointerPosition = { x: event.clientX / window.innerWidth - .5, y: event.clientY / window.innerHeight - .5 };
+}
+function redrawAtmosphere() {
+  if (!currentScene) return;
+  if (atmosphereFrame) cancelAnimationFrame(atmosphereFrame);
+  atmosphereFrame = 0;
+  paintScene(performance.now());
+}
+
+function toggleLanguage() {
+  language = language === 'ru' ? 'en' : 'ru';
+  try { storage?.setItem('roots-language', language); } catch {}
+  setHeader();
+  if (view === 'home') renderHome();
+  else if (view === 'book') {
+    const ledgerOpen = !document.querySelector('#ledger-overlay')?.hidden;
+    createBookMarkup();
+    if (ledgerOpen) openLedger();
+  } else if (view === 'game') {
+    renderGameShell(currentScene, false);
+    paintScene(performance.now());
+  } else if (view === 'ending') renderEnding(currentScene);
+}
+
+async function toggleSound() {
+  if (soundEnabled) {
+    soundEnabled = false;
+    if (audioTimer) clearInterval(audioTimer);
+    audioTimer = 0;
+    if (audioGain && audioContext) audioGain.gain.setTargetAtTime(0, audioContext.currentTime, .13);
+    setHeader();
+    return;
+  }
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) throw new Error('Web Audio is unavailable');
+    audioContext ||= new Context();
+    await audioContext.resume();
+    if (audioContext.state !== 'running') throw new Error('Audio context did not start');
+    audioGain = audioContext.createGain();
+    audioGain.gain.value = .0001;
+    audioGain.connect(audioContext.destination);
+    audioGain.gain.setTargetAtTime(.12, audioContext.currentTime, .18);
+    const notes = [220, 261.63, 329.63, 293.66, 261.63, 196, 220, 329.63];
+    const bass = [110, 146.83, 164.81, 130.81];
+    const playNote = (frequency, duration, volume, type) => {
+      const start = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(volume, start + .07);
+      envelope.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      oscillator.connect(envelope).connect(audioGain);
+      oscillator.start(start);
+      oscillator.stop(start + duration + .03);
+    };
+    const play = () => {
+      if (!soundEnabled || audioContext.state !== 'running') return;
+      playNote(notes[audioStep % notes.length], .8, .08, 'triangle');
+      if (audioStep % 2 === 0) playNote(bass[Math.floor(audioStep / 2) % bass.length], 1.15, .045, 'sine');
+      audioStep += 1;
+    };
+    soundEnabled = true;
+    play();
+    audioTimer = window.setInterval(play, 640);
+    if (audioWarning) audioWarning.textContent = '';
+    setHeader();
+  } catch {
+    soundEnabled = false;
+    setHeader();
+    if (audioWarning) audioWarning.textContent = L().soundError;
+  }
+}
+
+function handleGlobalKeys(event) {
+  if (event.key === 'Escape') {
+    const ledger = document.querySelector('#ledger-overlay');
+    if (ledger && !ledger.hidden) { closeLedger(); return; }
+    if (view === 'book') { renderHome(); return; }
+    if (view === 'game' && pageHistory.length) {
+      const previous = pageHistory.pop();
+      turnTo(previous, 'down');
+    }
+  }
+}
+
+document.querySelector('#brand-home').addEventListener('click', (event) => {
+  event.preventDefault();
+  if (view !== 'home') renderHome();
+});
+languageButton.addEventListener('click', toggleLanguage);
+soundButton.addEventListener('click', toggleSound);
+document.addEventListener('keydown', handleGlobalKeys);
+window.addEventListener('pointermove', trackPointer, { passive: true });
+window.addEventListener('resize', resizeAtmosphere, { passive: true });
+reducedMotion.addEventListener('change', redrawAtmosphere);
+window.addEventListener('pagehide', () => {
+  clearAtmosphere();
+  if (audioTimer) clearInterval(audioTimer);
+  if (audioContext?.state !== 'closed') void audioContext?.close();
+});
+setHeader();
+renderHome();

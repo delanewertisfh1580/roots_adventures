@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#17100b" />
+    <title>Приключения Рутса · страницы истории</title>
+  </head>
+  <body class="gameplay-body">
+    <main id="gameplay" class="gameplay" aria-label="Интерактивная книга Приключений Рутса">
+      <canvas id="scene-canvas" aria-hidden="true"></canvas>
+      <div class="scene-grade" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+      <header class="scene-masthead" aria-hidden="true">
+        <span class="story-seal">R<sup>✦</sup></span>
+        <span id="scene-chapter"></span><i></i><strong id="scene-place"></strong>
+        <span id="scene-number" class="scene-number"></span>
+      </header>
+      <a class="back-menu" href="/" aria-label="Вернуться в меню"><span aria-hidden="true">←</span> В МЕНЮ</a>
+      <div id="book-composition" class="book-composition">
+        <aside id="left-decision" class="decision-note decision-left" aria-label="Выбор: свайп влево или вверх">
+          <span id="left-gesture" class="decision-gesture">← / ↑</span>
+          <strong id="left-decision-text"></strong>
+        </aside>
+        <div id="book-stage" class="book-stage">
+          <div class="book-cover-shadow" aria-hidden="true"></div>
+          <div class="book-spine" aria-hidden="true"></div>
+          <div id="leaf-viewport" class="leaf-viewport" role="group" aria-label="Страница книги. Свайпните её в сторону выбора"></div>
+        </div>
+        <aside id="right-decision" class="decision-note decision-right" aria-label="Выбор: свайп вправо или вниз">
+          <span id="right-gesture" class="decision-gesture">→ / ↓</span>
+          <strong id="right-decision-text"></strong>
+        </aside>
+        <p id="swipe-note" class="swipe-note" aria-hidden="true">СВАЙПНИ СТРАНИЦУ В НАПРАВЛЕНИИ ВЫБОРА</p>
+      </div>
+      <template id="page-template">
+        <article class="story-page" tabindex="-1" aria-hidden="true" inert>
+          <div class="page-front">
+            <div class="page-ornament-top" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+            <div class="page-illustration" role="img"><div class="illustration-caption"></div></div>
+            <div class="page-body">
+              <div class="page-chapter"></div>
+              <h1 class="page-title"></h1>
+              <div class="page-rule" aria-hidden="true"><i></i><span>❧</span><i></i></div>
+              <p class="page-text"></p>
+              <div class="page-folio"><span>ПРИКЛЮЧЕНИЯ РУТСА</span><span class="folio-number"></span></div>
+            </div>
+            <span class="leaf-corner leaf-corner-top" aria-hidden="true">❦</span>
+            <span class="leaf-corner leaf-corner-bottom" aria-hidden="true">❦</span>
+          </div>
+        </article>
+      </template>
+      <p id="screen-reader-status" class="sr-only" aria-live="polite"></p>
+    </main>
+    <script type="module" src="/src/gameplay.js"></script>
+  </body>
+</html>
