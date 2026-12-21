@@ -48,3 +48,7 @@ body[data-view="home"] .global-header{background:linear-gradient(180deg,#100a07a
 @media(max-width:760px){.bookmark-list{top:23vh;left:4vw;bottom:8vh;width:min(92vw,460px);padding:8px 13px 14px 2px}.story-ribbon{min-height:112px;padding:12px 14px 12px 66px}.ribbon-shape{left:14px;width:35px;height:58px}.ribbon-copy strong{font-size:clamp(19px,5.5vw,25px)}.ribbon-chapter{font-size:7px}}
 @media(max-height:520px) and (orientation:landscape){.bookmark-list{top:22vh;bottom:5vh;left:5vw;width:min(46vw,460px)}.story-ribbon{min-height:102px}}
 @media(prefers-reduced-motion:reduce){.story-world-layer,.story-ribbon,.story-ribbon:after,.ribbon-art,.catalog-candlelight,.catalog-dust i{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Never mask the active chapter with the ornamental blank turning leaf. */
+.chapter-book-screen.is-arriving .checkpoint-leaf>*{visibility:visible;opacity:1}
+.chapter-book-screen .chapter-turn{display:none!important}

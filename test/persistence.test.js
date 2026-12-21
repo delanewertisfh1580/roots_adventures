@@ -84,6 +84,8 @@ test('published HTML and app retain the shell selectors and book gameplay contra
   assert.match(app, /button\.addEventListener\('click', \(\) => \{[\s\S]*?openChapterBook\(entry\.entryScene, true\)/);
   assert.match(css, /\.story-ribbon:hover/);
   assert.match(css, /\.story-world-layer\.is-visible/);
+  assert.match(css, /\.chapter-book-screen\.is-arriving \.checkpoint-leaf>\*\{visibility:visible;opacity:1\}/);
+  assert.match(css, /\.chapter-book-screen \.chapter-turn\{display:none!important\}/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(app, /tab\.addEventListener\('click', \(\) => selectCheckpoint\(id\)\)/);
   assert.match(app, /page\.querySelector\('#checkpoint-excerpt'\)\.textContent = local\(node\.text\)/);
