@@ -3,6 +3,7 @@ import { chapter10to19 } from './chapter10-19.js?v=7';
 import { finalChapters } from './final-chapters.js?v=7';
 import { expandBridges } from './bridge-chapters.js?v=12';
 import { expandLater } from './later-bridges.js?v=10';
+import { clarifyScenes } from './scene-clarity.js?v=13';
 // Each decision has two destinations. Short detours return to the same canonical node or end.
 const t = (ru, en) => ({ru, en});
 const choice = (ru,en,to) => ({text:t(ru,en),to});
@@ -47,4 +48,5 @@ Object.assign(story, laterStory, chapter10to19, finalChapters);
 story.m19.next = 'f20';
 expandBridges(story);
 expandLater(story);
+clarifyScenes(story);
 export const checkpoints = ['c01','c03','c06flight','c07','s04','s05','s07','m10','m12','m15','m18','m19','f20','f2jail','f2plan','f2wine'];
