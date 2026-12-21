@@ -40,7 +40,7 @@ for (const surface of ['book-leaf', 'chapter-book', 'story-paper', 'story-text',
     `archive skin does not restyle .${surface} (the paper look would leak through)`,
   );
 }
-assert.match(cssBundle, /option-chip/, 'multi-choice option rail styles were dropped from the release bundle');
+assert.match(cssBundle, /choice-note/, 'multi-choice note styles were dropped from the release bundle');
 assert.match(cssBundle, /--skin-archive:\s*1/, 'archive stylesheet sentinel is missing, so the runtime cannot detect a lost skin');
 const jsBundle = await readFile(files.find((file) => file.endsWith('.js')), 'utf8');
 assert.match(jsBundle, /puzzle-inventory-fixture/, 'fixture game is not statically registered in the player release');

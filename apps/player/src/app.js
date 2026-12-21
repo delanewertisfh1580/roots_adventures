@@ -520,7 +520,15 @@ function buildPage(id) {
   const number = document.createElement('span');
   number.textContent = String(sceneIds().indexOf(id) + 1).padStart(2, '0');
   folio.append(work, number);
-  body.append(chapter, heading, separator, text, folio);
+  body.append(chapter, heading, separator, text);
+  if (goalText) {
+    const goal = document.createElement('p');
+    goal.className = 'page-objective';
+    goal.setAttribute('aria-hidden', 'true');
+    goal.textContent = goalText;
+    body.append(goal);
+  }
+  body.append(folio);
   const cornerA = document.createElement('span');
   cornerA.className = 'page-corner page-corner-top';
   cornerA.setAttribute('aria-hidden', 'true');
@@ -554,13 +562,13 @@ function renderGameShell(initialScene, entering) {
       <canvas id="scene-canvas" aria-hidden="true"></canvas>
       <div class="scene-grade" aria-hidden="true"></div><div class="scene-grain" aria-hidden="true"></div>
       <a id="back-menu" class="back-menu" href="#menu" aria-label="${L().menu}"><span aria-hidden="true">←</span> ${L().menu}</a>
-      <header class="scene-heading" aria-hidden="true"><span class="scene-heading-kicker" id="scene-chapter"></span><i></i><strong id="scene-place"></strong><span id="scene-objective" class="scene-objective" hidden></span><span id="scene-number" class="scene-number"></span></header>
+      <header class="scene-heading" aria-hidden="true"><span class="scene-heading-kicker" id="scene-chapter"></span><i></i><strong id="scene-place"></strong><span id="scene-number" class="scene-number"></span></header>
       <div id="book-composition" class="book-composition">
         <aside id="decision-left" class="decision-note decision-left" aria-label="${L().left}"><span class="decision-gesture">← / ↑</span><strong id="decision-left-text"></strong></aside>
         <div id="book-stage" class="book-stage"><div class="book-cover-shadow" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div><div id="leaf-viewport" class="leaf-viewport" role="group" aria-label="${L().pageHint}"></div></div>
         <aside id="decision-right" class="decision-note decision-right" aria-label="${L().right}"><span class="decision-gesture">→ / ↓</span><strong id="decision-right-text"></strong></aside>
         <p id="swipe-note" class="swipe-note" aria-hidden="true"></p>
-        <div id="option-rail" class="option-rail" role="group" aria-label="${L().pageHint}"></div>
+        <div id="choice-ring" class="choice-ring" role="group" aria-label="${L().pageHint}"></div>
       </div>
       <p class="keyboard-note" aria-hidden="true">${L().keyboard}</p>
     </section>`;
@@ -617,50 +625,34 @@ function optionDirectionLabels(node) {
   return isLegacyPair ? ['← / ↑', '→ / ↓'] : ['←', '↑', '→', '↓'].slice(0, options.length);
 }
 
-function renderOptionRail(node) {
-  const rail = document.querySelector('#option-rail');
-  if (!rail) return;
+function renderChoiceNotes(node) {
+  const ring = document.querySelector('#choice-ring');
+  if (!ring) return;
   const options = node.choices || [];
   const isLegacyPair = options.length === 2 && options.every((option) => option.direction);
-  rail.replaceChildren();
-  rail.hidden = !options.length || isLegacyPair;
-  if (rail.hidden) return;
-  const gestures = optionDirectionLabels(node);
+  ring.replaceChildren();
+  ring.hidden = !options.length || isLegacyPair;
+  if (ring.hidden) return;
+  const positions = optionPositions(options.length);
   options.forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'option-chip';
+    button.className = `choice-note choice-${positions[index]}`;
     button.dataset.choiceId = option.id;
     button.setAttribute('aria-disabled', String(!option.available));
     if (!option.available) button.classList.add('is-unavailable');
-    const gesture = document.createElement('span');
-    gesture.className = 'option-gesture';
-    gesture.setAttribute('aria-hidden', 'true');
-    gesture.textContent = gestures[index] || '';
     const label = document.createElement('strong');
     label.textContent = option.text;
-    button.append(gesture, label);
-    if (option.hint) {
-      const hint = document.createElement('small');
-      hint.className = 'option-hint';
-      hint.textContent = option.hint;
-      button.append(hint);
-    }
-    button.setAttribute('aria-label', `${option.text}${option.hint ? `. ${option.hint}` : ''}${option.available ? '' : `, ${L().choiceUnavailable}`}`);
+    button.append(label);
+    button.setAttribute('aria-label', `${option.text}${option.available ? '' : `, ${L().choiceUnavailable}`}`);
     button.addEventListener('click', () => chooseOption(option.id));
-    rail.append(button);
+    ring.append(button);
   });
 }
 
 function setSceneLabels(id) {
   const node = sceneFor(id);
   if (node.objective) activeObjective = local(node.objective);
-  const objective = document.querySelector('#scene-objective');
-  if (objective) {
-    objective.textContent = activeObjective || '';
-    objective.dataset.label = `${L().goal} ·`;
-    objective.hidden = !activeObjective;
-  }
   document.querySelector('#scene-chapter').textContent = local(node.chapter);
   document.querySelector('#scene-place').textContent = local(node.place);
   document.querySelector('#scene-number').textContent = `${L().page} · ${String(sceneIds().indexOf(id) + 1).padStart(2, '0')}`;
@@ -682,7 +674,7 @@ function setSceneLabels(id) {
   right.setAttribute('aria-label', `${L().right}: ${legacyRight ? legacyRight.text : ''}${legacyRight && !legacyRight.available ? `, ${L().choiceUnavailable}` : ''}`);
   left.setAttribute('aria-disabled', String(Boolean(legacyLeft) && !legacyLeft.available));
   right.setAttribute('aria-disabled', String(Boolean(legacyRight) && !legacyRight.available));
-  renderOptionRail(node);
+  renderChoiceNotes(node);
   const swipeNote = document.querySelector('#swipe-note');
   swipeNote.textContent = hasChoices ? L().pageHint : node.next ? L().continueSwipe : node.endingKind ? L().endingSwipe : L().contentEnd;
   switchMusicTheme(node.musicTheme || game.manifest.musicTheme || 'ambient');
@@ -748,11 +740,23 @@ function directionFor(dx, dy) {
   return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
 }
 
+function optionPositions(count) {
+  if (count <= 1) return ['up'];
+  if (count === 2) return ['left', 'right'];
+  if (count === 3) return ['left', 'up', 'right'];
+  return ['left', 'up', 'right', 'down'];
+}
+
 function optionIndexForDirection(node, direction) {
   const options = node.choices || [];
   const isLegacyPair = options.length === 2 && options.every((option) => option.direction);
   if (isLegacyPair) return direction === 'left' || direction === 'up' ? 0 : 1;
-  return ['left', 'up', 'right', 'down'].indexOf(direction);
+  const positions = optionPositions(options.length);
+  const exact = positions.indexOf(direction);
+  if (exact >= 0) return exact;
+  if (direction === 'down') return positions.length - 1;
+  if (direction === 'up') return Math.min(1, positions.length - 1);
+  return 0;
 }
 
 function chooseOption(choiceId, direction = 'up') {

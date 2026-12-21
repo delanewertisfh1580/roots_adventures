@@ -65,4 +65,3 @@ body[data-view="home"] .global-header{background:linear-gradient(180deg,#100a07a
 
 /* Skin hooks: goal line and option explanations. Neutral here, neon in archive.css. */
 .scene-objective{font:700 8px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.option-hint{display:block;margin-top:2px;font-size:10px;line-height:1.35;opacity:.72}

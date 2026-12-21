@@ -55,3 +55,95 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
 @media(prefers-reduced-motion:reduce){.story-leaf{animation-duration:.01ms!important}.scene-heading,.story-paper{transition:none!important}}
 .back-menu{position:absolute;z-index:8;top:calc(clamp(17px,3.3vh,38px) + 40px);left:clamp(21px,5vw,74px);display:flex;align-items:center;gap:5px;color:rgba(240,221,188,.76);text-decoration:none;text-shadow:0 2px 8px #100905;font:7px ui-monospace,monospace;letter-spacing:.13em;transition:color .2s}.back-menu span{color:#e0be82;font:12px Georgia,serif}.back-menu:hover,.back-menu:focus-visible{color:#fff0d0;outline:none}.gameplay.is-entering{animation:gameplay-arrive .55s ease-out both}.gameplay.is-entering .story-leaf.is-front{animation:slide-in-up .72s cubic-bezier(.2,.68,.25,1) both}.gameplay.is-entering .scene-heading{animation:ink-appears .5s ease-out .22s both}@keyframes gameplay-arrive{from{opacity:.2}to{opacity:1}}@media(max-width:600px){.back-menu{top:47px;left:13px;font-size:6px}.back-menu span{font-size:11px}}
 @media(min-width:601px) and (max-width:900px){.book-composition{grid-template-columns:minmax(90px,1fr) minmax(360px,52vw) minmax(90px,1fr);gap:10px;width:calc(100vw - 22px)}.book-stage{grid-column:2;grid-row:1}.page-illustration{flex-basis:36%;min-height:155px}}
+
+/* Card first: wider stage, tighter frame, choices placed on the swipe sides. */
+.book-composition{
+  grid-template-columns:minmax(150px,1fr) minmax(520px,780px) minmax(150px,1fr);
+  gap:clamp(8px,1.5vw,22px);
+  width:min(1320px,calc(100vw - 40px));
+}
+.page-objective{
+  margin:auto 0 0;
+  padding-top:9px;
+  border-top:1px solid currentColor;
+  border-color:#8e683b3d;
+  color:inherit;
+  opacity:.78;
+  text-align:center;
+  font:italic clamp(11px,1vw,13px)/1.45 Georgia,serif;
+}
+.choice-ring{position:absolute;inset:0;z-index:6;pointer-events:none}
+.choice-ring[hidden]{display:none}
+.choice-note{
+  position:absolute;
+  z-index:1;
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:min(58%,560px);
+  padding:9px 12px;
+  border:1px solid #8b65398c;
+  background:#1a120c;
+  color:#f0dcb8;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 3px 14px #00000059;
+}
+.choice-note strong{font:600 12px/1.35 var(--sans);letter-spacing:.04em}
+.choice-note:hover,.choice-note:focus-visible{border-color:#d9b87b;color:#fff8e9;background:#241910}
+.choice-note.is-unavailable{opacity:.55;cursor:default;border-style:dashed}
+.choice-note::before{
+  content:"";
+  width:6px;height:6px;
+  border-top:1px solid currentColor;border-left:1px solid currentColor;
+  transform:rotate(45deg);
+  opacity:.6;
+  flex:0 0 auto;
+}
+.choice-left{
+  left:0;top:50%;
+  transform:translateY(-50%) rotate(180deg);
+  writing-mode:vertical-rl;
+  border-left:0;
+}
+.choice-right{
+  right:0;top:50%;
+  transform:translateY(-50%);
+  writing-mode:vertical-rl;
+  border-right:0;
+}
+.choice-left::before,.choice-right::before{display:none}
+.choice-up{left:50%;top:0;transform:translateX(-50%)}
+.choice-down{left:50%;bottom:0;transform:translateX(-50%)}
+.choice-up::before,.choice-down::before{transform:rotate(225deg)}
+.choice-down::before{transform:rotate(135deg)}
+
+@media(max-width:760px){
+  .book-composition{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    width:calc(100vw - 16px);
+    gap:6px 10px;
+  }
+  .choice-note{max-width:min(74%,320px);padding:7px 9px}
+  .choice-note strong{font-size:11px}
+  .choice-left,.choice-right{top:50%;max-height:38vh}
+  .choice-up{top:-2px}
+  .choice-down{bottom:-2px}
+  .page-objective{font-size:10px;margin-top:6px}
+}
+
+/* Room for the notes above and below the card; the card itself stays the focus. */
+.book-composition.has-options .book-stage{height:calc(100% - 72px);align-self:center}
+@media(max-width:760px){
+  .book-composition.has-options{padding:30px 22px}
+  .book-composition.has-options .book-stage{height:calc(100% - 64px)}
+  .choice-note{max-width:min(80%,300px)}
+  .choice-left,.choice-right{max-height:34vh;padding:7px 6px}
+  .choice-left strong,.choice-right strong{font-size:10px}
+  .choice-up,.choice-down{padding:5px 8px}
+  .choice-up strong,.choice-down strong{font-size:10px}
+  .keyboard-note{display:none}
+  .swipe-note{font-size:5px;bottom:-14px}
+}

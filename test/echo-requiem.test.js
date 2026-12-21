@@ -195,24 +195,32 @@ test('the player treats a declared ending as an ending, not only the legacy no-p
   assert.match(source, /if \(sceneFor\(validId\)\?\.endingKind\) renderEnding\(validId\);/, 'resuming a save that sits on an ending must open the ending screen');
 });
 
-test('every choice explains itself and every chapter states a goal', () => {
-  const nodes = Object.entries(game.scenes);
-  for (const [id, scene] of nodes) {
+test('explanations live in the prose, not as captions, and every chapter states a goal', () => {
+  for (const [id, scene] of Object.entries(game.scenes)) {
     if (!scene.choices) continue;
+    assert.ok(scene.text.ru.trim().length >= 140, `${id} needs enough prose to justify its options`);
+    assert.ok(scene.text.en.trim().length >= 140, `${id}.en needs enough prose to justify its options`);
     for (const option of scene.choices) {
-      assert.ok(option.hint?.ru && option.hint?.en, `${id}.${option.id} needs a localized hint`);
+      assert.equal(option.hint, undefined, `${id}.${option.id} must not carry a caption; the reason belongs to the scene text`);
     }
   }
   const chaptersWithGoal = new Set();
-  for (const [id, scene] of nodes) {
+  for (const [id, scene] of Object.entries(game.scenes)) {
     if (!scene.objective) continue;
     assert.ok(scene.objective.ru && scene.objective.en, `${id}.objective must be localized`);
     chaptersWithGoal.add(id.match(/CH(\d)_/)?.[1]);
   }
   assert.deepEqual([...chaptersWithGoal].sort(), ['0', '1', '2', '3'], 'each chapter states what she is trying to do');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'ru').objective, 'Найти в палате 404 то, что ведёт дальше');
+});
 
-  const view = buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'ru');
-  assert.equal(view.objective, 'Найти в палате 404 то, что ведёт дальше');
-  assert.ok(view.choices.every((choice) => choice.hint.length > 0), 'hints reach the player view');
-  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'en').choices[0].hint, 'Take the toy she almost remembers');
+test('choices sit on the side you swipe towards and the goal lives inside the card', async () => {
+  const source = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
+  assert.match(source, /function optionPositions\(count\)/, 'choice placement must be a named helper');
+  assert.match(source, /return \['left', 'up', 'right'\];/, 'three options go left, up and right');
+  assert.match(source, /return \['left', 'right'\];/, 'two options go left and right');
+  assert.doesNotMatch(source, /option-rail/, 'the caption rail must be gone');
+  assert.doesNotMatch(source, /option-hint/, 'per-choice captions must be gone');
+  assert.match(source, /className = `choice-note choice-\$\{positions\[index\]\}`/, 'each option renders as a note on its own side');
+  assert.match(source, /goal\.className = 'page-objective'/, 'the goal must be rendered inside the card');
 });
