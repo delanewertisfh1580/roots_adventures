@@ -96,7 +96,44 @@ function applyPresentation() {
     glitchToggle.setAttribute('aria-label', glitchEnabled ? L().glitchOff : L().glitchOn);
     glitchToggle.title = glitchEnabled ? L().glitchOff : L().glitchOn;
   }
+  ensureArchiveSkinLoaded(skin);
 }
+/* If archive.css is missing or stale (a second request, a cached copy, a broken
+   import), the screen would fall back to the paper look while the manifest still
+   says "archive". This built-in subset keeps the surfaces honest; archive.css
+   stays the source of truth and wins whenever it loads (it sets --skin-archive). */
+const archiveFallbackCss = `
+body[data-skin="archive"]{background:#05080d}
+body[data-skin="archive"] .chapter-book-screen,body[data-skin="archive"] .gameplay{background:radial-gradient(ellipse at 50% 30%,#0c2233,#050b12 55%,#03060a)!important}
+body[data-skin="archive"] .book-dim{background:radial-gradient(ellipse at 50% 12%,#0c2233,#050b12 46%,#03060a)!important}
+body[data-skin="archive"] .chapter-book{background:#071019!important;border:1px solid #1d4a63!important;border-radius:2px!important;box-shadow:0 0 44px #0d3d5a4d!important;transform:none!important}
+body[data-skin="archive"] .book-leaf,body[data-skin="archive"] .story-paper{background:linear-gradient(180deg,#08131d,#050a10 60%,#04070b)!important;border:1px solid #1d4a63!important;border-radius:0!important;box-shadow:inset 0 0 44px #04141d!important;color:#c7dbe6!important;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important}
+body[data-skin="archive"] .book-cover-underlay,body[data-skin="archive"] .book-spine,body[data-skin="archive"] .book-cover-shadow,body[data-skin="archive"] .chapter-turn,body[data-skin="archive"] .leaf-corner,body[data-skin="archive"] .leaf-rule,body[data-skin="archive"] .page-corner{display:none!important}
+body[data-skin="archive"] .leaf-kicker,body[data-skin="archive"] .story-chapter{color:#5aa9ff!important;text-align:left!important}
+body[data-skin="archive"] #book-heading,body[data-skin="archive"] #checkpoint-title,body[data-skin="archive"] .story-title,body[data-skin="archive"] #ending-title,body[data-skin="archive"] .ledger-page h2{color:#e8f7ff!important;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important;text-align:left!important;text-transform:uppercase!important}
+body[data-skin="archive"] .book-intro,body[data-skin="archive"] .checkpoint-excerpt,body[data-skin="archive"] .story-text,body[data-skin="archive"] #ending-copy{color:#b9cfdd!important;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important;text-align:left!important}
+body[data-skin="archive"] .checkpoint-tabs{display:flex!important;flex-direction:column!important;gap:6px!important;max-height:42%!important}
+body[data-skin="archive"] .page-tab{display:grid!important;grid-template-columns:28px minmax(0,1fr) 12px!important;align-items:center!important;padding:8px 10px!important;border:1px solid #16384b!important;background:#071119!important;text-align:left!important}
+body[data-skin="archive"] .page-tab::before,body[data-skin="archive"] .page-tab::after{display:none!important}
+body[data-skin="archive"] .page-tab[aria-pressed="true"]{border-color:#8bffcf!important;background:#07181a!important}
+body[data-skin="archive"] .page-tab .tab-label{display:block!important;color:#a9c2d0!important;font:500 10px/1.3 ui-monospace,'SFMono-Regular',Menlo,monospace!important;text-transform:uppercase!important}
+body[data-skin="archive"] .checkpoint-art,body[data-skin="archive"] .page-illustration{border:1px solid #1d4a63!important;box-shadow:inset 0 0 40px #02080d!important}
+body[data-skin="archive"] .ending-leaf{background:linear-gradient(180deg,#08131d,#050a10 62%,#04070b)!important;border:1px solid #1d4a63!important;border-radius:2px!important;color:#b9cfdd!important;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important}
+body[data-skin="archive"] .ending-wash{background:linear-gradient(180deg,#03070b70,#03070be6 62%,#03070b)!important}
+body[data-skin="archive"] .ledger-page{background:linear-gradient(180deg,#08131d,#050a10 70%,#04070b)!important;border:1px solid #143243!important;color:#b9cfdd!important;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important}
+`;
+let archiveFallbackApplied = false;
+function ensureArchiveSkinLoaded(skin) {
+  if (skin !== 'archive' || archiveFallbackApplied) return;
+  const sentinel = window.getComputedStyle(document.body).getPropertyValue('--skin-archive').trim();
+  if (sentinel === '1') return;
+  const style = document.createElement('style');
+  style.id = 'archive-critical';
+  style.textContent = archiveFallbackCss;
+  document.head.append(style);
+  archiveFallbackApplied = true;
+}
+
 const ledgerLabel = () => local(game.manifest.ledgerLabel) || L().ledger;
 
 const musicThemes = {

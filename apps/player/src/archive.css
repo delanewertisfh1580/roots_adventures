@@ -2,6 +2,8 @@
    The book skin stays untouched: every rule below is scoped to body[data-skin="archive"]. */
 
 body[data-skin="archive"] {
+  /* Sentinel read by the player: proves this stylesheet actually loaded. */
+  --skin-archive: 1;
   --night: #05070a;
   --paper: #0d1218;
   --gold: #7fe3d4;
