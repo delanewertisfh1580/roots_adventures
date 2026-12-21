@@ -214,6 +214,91 @@ test('explanations live in the prose, not as captions, and every chapter states 
   assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'ru').objective, 'Найти в палате 404 то, что ведёт дальше');
 });
 
+test('player code never reads a binding before it is initialised', async () => {
+  const raw = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
+  // Blank out string and template bodies so prose like "book-stage" is not mistaken for an identifier.
+  const source = raw.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g, (match) => match[0] + match[0].repeat(match.length - 2) + match[0]);
+  const lines = source.split('\n');
+  const starts = [];
+  lines.forEach((line, index) => {
+    if (/^(async\s+)?function\s+\w+\s*\(/.test(line)) starts.push(index);
+  });
+  const problems = [];
+  starts.forEach((start, i) => {
+    const end = i + 1 < starts.length ? starts[i + 1] : lines.length;
+    const body = lines.slice(start, end).join('\n');
+    // Only function-level bindings are checked: they are the ones the render path touches first.
+    for (const decl of body.matchAll(/^  const\s+([A-Za-z_$][\w$]*)\s*=/gm)) {
+      const name = decl[1];
+      const declaredAt = decl.index;
+      const earlierBindings = [...body.matchAll(new RegExp(`\\b(?:const|let|var|function)\\s+${name.replace(/\$/g, '\\$')}\\b`, 'g'))]
+        .filter((m) => m.index < declaredAt);
+      if (earlierBindings.length) continue;
+      const uses = [...body.matchAll(new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}(?![\\w$])`, 'g'))]
+        .map((m) => m.index)
+        .filter((index) => index < declaredAt);
+      if (uses.length) problems.push(`${lines[start].trim()} reads "${name}" before declaring it`);
+    }
+  });
+  assert.deepEqual(problems, [], 'a const is used before its declaration, which throws at render time');
+});
+
+// A tiny DOM shim lets the page builder run for real, so render-time crashes surface in tests
+// instead of on a blank screen in the browser.
+function fakeElement(tag) {
+  const element = {
+    tag,
+    className: '',
+    textContent: '',
+    children: [],
+    attributes: {},
+    style: { setProperty() {} },
+    dataset: {},
+    classList: { add() {}, remove() {}, toggle() {} },
+    append(...nodes) { element.children.push(...nodes); },
+    replaceChildren(...nodes) { element.children = [...nodes]; },
+    setAttribute(name, value) { element.attributes[name] = String(value); },
+    getAttribute(name) { return element.attributes[name] ?? null; },
+    addEventListener() {},
+    focus() {},
+  };
+  return element;
+}
+
+function extractFunction(source, name) {
+  const start = source.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `${name} is missing from the player`);
+  let depth = 0;
+  for (let index = source.indexOf('{', start); index < source.length; index += 1) {
+    if (source[index] === '{') depth += 1;
+    if (source[index] === '}') {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, index + 1);
+    }
+  }
+  throw new Error(`unbalanced braces in ${name}`);
+}
+
+test('every scene renders a page without throwing', async () => {
+  const source = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
+  const local = (value) => (value && typeof value === 'object' ? value.ru ?? value.en ?? '' : String(value ?? ''));
+  const labels = new Proxy({}, { get: () => '' });
+  const factory = new Function(
+    'document', 'sceneFor', 'sceneIds', 'local', 'L', 'artFor', 'activeObjective',
+    `${extractFunction(source, 'buildPage')}\nreturn buildPage;`,
+  );
+  const buildPage = factory({ createElement: fakeElement }, (id) => scenes[id], () => Object.keys(scenes), local, () => labels, () => '', '');
+  for (const [id, scene] of Object.entries(scenes)) {
+    const page = buildPage(id);
+    assert.equal(page.className, 'story-leaf', `${id} did not produce a leaf`);
+    const body = page.children[0].children.find((child) => child.className === 'page-body');
+    assert.ok(body, `${id} produced no page body`);
+    const goal = body.children.find((child) => child.className === 'page-objective');
+    if (scene.objective) assert.ok(goal, `${id} has an objective but no goal line in the card`);
+    else assert.equal(goal, undefined, `${id} shows a goal line without an objective`);
+  }
+});
+
 test('choices sit on the side you swipe towards and the goal lives inside the card', async () => {
   const source = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
   assert.match(source, /function optionPositions\(count\)/, 'choice placement must be a named helper');
