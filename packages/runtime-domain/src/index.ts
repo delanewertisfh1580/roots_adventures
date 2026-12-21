@@ -112,7 +112,7 @@ export function validateGame(game: GameDefinition): string[] {
     if (scene.checkpoint && !capabilitySet.has('narrative.checkpoints')) errors.push(`${id} uses a checkpoint without narrative.checkpoints`);
     if (scene.keyChoice && !capabilitySet.has('narrative.key-choice-history')) errors.push(`${id} uses keyChoice without narrative.key-choice-history`);
     if (scene.endingKind && !capabilitySet.has('narrative.endings')) errors.push(`${id} uses an ending without narrative.endings`);
-    for (const field of ['title', 'text', 'place', 'chapter'] as const) validateLocalized(id, field, scene[field], game, errors, field === 'title' || field === 'text');
+    for (const field of ['title', 'text', 'place', 'chapter', 'endingLabel'] as const) validateLocalized(id, field, scene[field], game, errors, field === 'title' || field === 'text');
 
     for (const direction of ['left', 'right'] as const) {
       const choice = scene[direction];

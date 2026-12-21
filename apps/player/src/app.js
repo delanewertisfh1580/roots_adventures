@@ -148,6 +148,8 @@ const musicThemes = {
   'mercy-3': { notes: [174.61, 196, 233.08, 207.65, 174.61, 155.56, 174.61, 196], bass: [43.65, 49, 58.27, 38.89] },
   cipher: { notes: [116.54, 123.47, 146.83, 123.47, 103.83, 116.54, 92.5, 103.83], bass: [29.14, 30.87, 36.71, 25.96] },
   prism: { notes: [220, 246.94, 293.66, 261.63, 220, 196, 220, 246.94], bass: [55, 61.74, 73.42, 49] },
+  asclepius: { notes: [174.61, 185, 174.61, 155.56, 138.59, 155.56, 174.61, 130.81], bass: [43.65, 46.25, 38.89, 32.7] },
+  sterilization: { notes: [311.13, 293.66, 311.13, 349.23, 311.13, 277.18, 311.13, 261.63], bass: [77.78, 73.42, 87.31, 65.41] },
 };
 function musicSequence(themeId) {
   const key = String(themeId || 'ambient');
@@ -815,7 +817,7 @@ function renderEnding(id) {
   const progress = progressNow();
   setView('ending');
   app.innerHTML = `<section class="ending-view"><div class="ending-art" aria-hidden="true"></div><div class="ending-wash" aria-hidden="true"></div><article class="ending-leaf"><span class="ending-mark" aria-hidden="true">✦</span><p id="ending-type" class="ending-kicker"></p><h1 id="ending-title"></h1><div class="leaf-rule" aria-hidden="true"><i></i><span>❧</span><i></i></div><p id="ending-copy" class="ending-copy"></p><div class="ending-actions"><button id="ending-checkpoint" class="ending-button" type="button"></button><button id="ending-restart" class="ending-link" type="button"></button><button id="ending-menu" class="ending-link" type="button"></button></div></article></section>`;
-  document.querySelector('#ending-type').textContent = node.endingKind === 'open' ? L().openEnding : node.endingKind === 'alternative' ? L().ending : L().finish;
+  document.querySelector('#ending-type').textContent = local(node.endingLabel) || (node.endingKind === 'open' ? L().openEnding : node.endingKind === 'alternative' ? L().ending : L().finish);
   document.querySelector('#ending-title').textContent = local(node.title);
   document.querySelector('#ending-copy').textContent = local(node.text);
   document.querySelector('#ending-checkpoint').textContent = L().checkpoint;

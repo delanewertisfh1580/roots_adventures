@@ -34,6 +34,10 @@ checkpoints:
   - ER_SCENE_ACT1_CH1_S1_DISSECTION
   - ER_SCENE_ACT1_CH1_S2_COLLECTOR
   - ER_SCENE_ACT1_CH1_S3_ZOLA
+  - ER_SCENE_ACT1_CH2_S1_ADMISSION
+  - ER_SCENE_ACT1_CH2_S3_OP
+  - ER_SCENE_ACT1_CH3_S1_TUNNELS
+  - ER_SCENE_ACT1_CH3_S3_STERILIZATION
 capabilities:
   - narrative.branching
   - narrative.checkpoints
@@ -54,6 +58,11 @@ initialState:
     ER_FLAG_STORY_SAFE_HACKED: false
     ER_FLAG_MORAL_WHISPERER_SPARED: false
     ER_FLAG_MORAL_WHISPERER_KILLED: false
+    ER_FLAG_ITEM_BUTTERFLY_LOST: false
+    ER_FLAG_ITEM_PHOTO_TAKEN: false
+    ER_FLAG_STORY_STABILIZER: false
+    ER_FLAG_STORY_SIGNAL_FOUND: false
+    ER_FLAG_TRUST_PHANTOM_BROKEN: false
 content:
   - content/scenes.yaml
 assets:
@@ -92,4 +101,28 @@ assets:
     mediaType: image/svg+xml
   - id: ER_ITEM_RABBIT
     path: assets/ER_ITEM_RABBIT.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_ADMISSION
+    path: assets/ER_ENV_ADMISSION.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_WARD_404
+    path: assets/ER_ENV_WARD_404.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_ASCLEPIUS
+    path: assets/ER_ENV_ASCLEPIUS.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_TUNNELS
+    path: assets/ER_ENV_TUNNELS.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_SERVER_HALL
+    path: assets/ER_ENV_SERVER_HALL.svg
+    mediaType: image/svg+xml
+  - id: ER_ENV_LIFT
+    path: assets/ER_ENV_LIFT.svg
+    mediaType: image/svg+xml
+  - id: ER_ITEM_AMBER
+    path: assets/ER_ITEM_AMBER.svg
+    mediaType: image/svg+xml
+  - id: ER_ITEM_STABILIZER
+    path: assets/ER_ITEM_STABILIZER.svg
     mediaType: image/svg+xml

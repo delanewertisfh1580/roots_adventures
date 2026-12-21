@@ -120,10 +120,32 @@ test('multi-choice, state variants and key-choice history work on the real graph
   const killed = choose({ ...atWhisperer, state: { ...atWhisperer.state, flags: { ...atWhisperer.state.flags, ER_FLAG_MORAL_WHISPERER_SPARED: false } } }, 'finish');
   assert.match(buildSceneView(game, 'ER_SCENE_ACT1_CH1_S2_AFTER', 'ru', killed.state).text, /Теперь ты — смерть/);
 
-  const ending = choose(walkTo(spared, 'ER_SCENE_ACT1_CH1_S3_SESSION'), 'blood');
-  assert.equal(ending.sceneId, 'ER_SCENE_ACT1_CH1_CONTENT_END');
-  assert.equal(ending.status, 'completed');
-  assert.equal(sceneOptions(scenes.ER_SCENE_ACT1_CH1_CONTENT_END).length, 0);
+  const atSessionOne = walkTo(spared, 'ER_SCENE_ACT1_CH1_S3_SESSION');
+  const atChapterTwo = choose(atSessionOne, 'blood');
+  assert.equal(atChapterTwo.sceneId, 'ER_SCENE_ACT1_CH2_S1_ADMISSION', 'chapter I hands over to chapter II');
+
+  const atWard = walkTo(atChapterTwo, 'ER_SCENE_ACT1_CH2_S2_WARD');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'ru', atWard.state).choices.length, 4);
+
+  const atTheatre = walkTo(atWard, 'ER_SCENE_ACT1_CH2_S3_OP');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S3_OP', 'ru', atTheatre.state).choices.length, 4);
+  const stabilised = walkTo(atTheatre, 'ER_SCENE_ACT1_CH2_S3_OP_END');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S3_OP_END', 'ru', stabilised.state).choices.length, 3);
+
+  const atServerHall = walkTo(stabilised, 'ER_SCENE_ACT1_CH3_S2_HEART');
+  assert.equal(atServerHall.state.flags.ER_FLAG_STORY_STABILIZER, true);
+  assert.match(buildSceneView(game, 'ER_SCENE_ACT1_CH3_S2_HEART', 'ru', atServerHall.state).text, /стабилизатор держит/);
+  assert.equal(atServerHall.state.flags.ER_FLAG_STORY_SIGNAL_FOUND, true, 'the container log is read on this path');
+
+  const atSterilisation = walkTo(atServerHall, 'ER_SCENE_ACT1_CH3_S3_STERILIZATION');
+  assert.equal(atSterilisation.state.flags.ER_FLAG_TRUST_PHANTOM_BROKEN, true);
+  assert.match(buildSceneView(game, 'ER_SCENE_ACT1_CH3_S3_STERILIZATION', 'ru', atSterilisation.state).text, /Фантом кричит/);
+
+  const actEnd = walkTo(atSterilisation, 'ER_SCENE_ACT1_CH3_END_ACT1');
+  assert.equal(actEnd.status, 'completed');
+  assert.equal(actEnd.state.flags.ER_FLAG_ITEM_BUTTERFLY_LOST, false, 'the amber box stayed closed on this path');
+  assert.deepEqual(sceneOptions(scenes[actEnd.sceneId]), []);
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH3_END_ACT1', 'ru', actEnd.state).endingLabel, 'КОНЕЦ АКТА I · ПРИЗМА');
 });
 
 test('the open ending is reachable from the session and the presentation fields are exposed', () => {
@@ -133,9 +155,11 @@ test('the open ending is reachable from the session and the presentation fields 
   assert.equal(view.ledgerLabel, 'Архив');
   assert.equal(view.genre, 'Интерактивная история · киберпанк');
   assert.equal(view.musicTheme, 'white-room');
-  const ending = scenes.ER_SCENE_ACT1_CH1_CONTENT_END;
+  const ending = scenes.ER_SCENE_ACT1_CH3_END_ACT1;
   assert.equal(ending.endingKind, 'open');
-  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH1_CONTENT_END', 'en').text.startsWith('Act I continues'), true);
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH3_END_ACT1', 'en').endingLabel, 'END OF ACT I · PRISM');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH3_END_ACT1', 'en').text.startsWith('She wakes in someone'), true);
+  assert.equal(view.endingLabel, undefined, 'the label belongs to the ending scene, not to every card');
 });
 
 test('drafts stay out of the public catalog while the package stays loadable', () => {
@@ -144,4 +168,20 @@ test('drafts stay out of the public catalog while the package stays loadable', (
   assert.deepEqual(cards.map((card) => card.gameId), ['roots-adventures']);
   assert.equal(cards[0].skin, 'book');
   assert.equal(cards[0].ageRating, '18+');
+});
+
+test('act I keeps its promised breadth: every chapter, enough refusals, one act ending', () => {
+  const scenes = Object.values(game.scenes);
+  const chapterOf = (id) => scenes.filter((scene) => scene === game.scenes[id])[0];
+  const chapters = new Set(Object.keys(game.scenes).map((id) => id.match(/CH(\d)_/)?.[1]).filter(Boolean));
+  assert.deepEqual([...chapters].sort(), ['0', '1', '2', '3'], 'all four chapters of act I exist');
+  const endings = scenes.filter((scene) => scene.endingKind);
+  const refusals = endings.filter((scene) => scene.endingKind !== 'open');
+  assert.ok(refusals.length >= 15, `act I needs at least 15 refusals, found ${refusals.length}`);
+  const actEnd = game.scenes.ER_SCENE_ACT1_CH3_END_ACT1;
+  assert.equal(actEnd.endingKind, 'open');
+  assert.ok(actEnd.endingLabel?.ru && actEnd.endingLabel?.en, 'the act ending carries a localized label');
+  assert.equal(manifest.checkpoints.length, 10);
+  for (const id of manifest.checkpoints) assert.equal(game.scenes[id].checkpoint, true, `${id} is a real checkpoint`);
+  assert.equal(chapterOf('ER_SCENE_ACT1_CH3_END_ACT1'), actEnd);
 });

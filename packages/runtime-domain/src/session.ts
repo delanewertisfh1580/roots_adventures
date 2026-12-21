@@ -166,6 +166,7 @@ export function buildSceneView(game: GameDefinition, sceneId: string, locale: st
     musicTheme: variant?.musicTheme ?? scene.musicTheme ?? game.manifest.musicTheme ?? null,
     checkpoint: Boolean(scene.checkpoint),
     endingKind: scene.endingKind ?? null,
+    endingLabel: scene.endingLabel ? localized(scene.endingLabel) : undefined,
     choices,
     left: legacy('left'),
     right: legacy('right'),

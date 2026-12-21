@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Коммуникации">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.55" stop-color="#070d12"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#7fd6ff" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#7fd6ff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eafffb" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g fill="none" stroke="#8fd6ff" stroke-opacity="0.5" stroke-width="2">
+    <path d="M180 640 L180 420 Q600 180 1020 420 L1020 640"/>
+    <path d="M280 640 L280 470 Q600 290 920 470 L920 640" stroke-opacity="0.3"/>
+    <line x1="180" y1="640" x2="1020" y2="640"/>
+    <path d="M420 640 L600 470 L780 640" stroke-opacity="0.35"/>
+    <text x="760" y="300" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#8fb7ff" stroke="none" opacity="0.55">RADIO MOTOKO</text>
+  </g>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfe9e4">
+    <text x="52" y="86" font-size="15" letter-spacing="5" opacity="0.85">ER_ENV_TUNNELS</text>
+    <text x="52" y="120" font-size="30" letter-spacing="1">Коммуникации</text>
+    <text x="52" y="152" font-size="15" opacity="0.6">Tunnels</text>
+    <text x="1100" y="756" font-size="12" text-anchor="end" opacity="0.45">TEMP ART · ER-00 §5 · replace at art stage</text>
+  </g>
+</svg>

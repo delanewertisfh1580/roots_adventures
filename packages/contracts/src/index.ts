@@ -75,6 +75,8 @@ export interface StoryScene {
   musicTheme?: string;
   next?: string;
   endingKind?: 'open' | 'alternative' | 'main' | string;
+  /** Localized kicker for the ending screen; defaults to the shell copy. */
+  endingLabel?: LocalizedText;
 }
 
 export interface GameManifest {

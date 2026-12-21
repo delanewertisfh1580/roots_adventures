@@ -277,6 +277,9 @@
             "main"
           ]
         },
+        "endingLabel": {
+          "$ref": "#/$defs/localized"
+        },
         "choices": {
           "type": "array",
           "minItems": 2,

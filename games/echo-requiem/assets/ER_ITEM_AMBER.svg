@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Янтарная бабочка">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a141a"/>
+      <stop offset="0.55" stop-color="#070d12"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#ffd479" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#ffd479" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffd479" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#eafffb" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <g fill="none" stroke="#ffd479" stroke-opacity="0.5" stroke-width="2">
+    <rect x="440" y="330" width="320" height="220" rx="18"/>
+    <path d="M560 430 Q600 360 640 430 Q600 500 560 430" />
+    <line x1="600" y1="500" x2="600" y2="520"/>
+    <circle cx="600" cy="440" r="130" stroke-opacity="0.2" stroke-dasharray="6 10"/>
+  </g>
+  <rect width="1200" height="800" fill="url(#scan)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfe9e4">
+    <text x="52" y="86" font-size="15" letter-spacing="5" opacity="0.85">ER_ITEM_AMBER</text>
+    <text x="52" y="120" font-size="30" letter-spacing="1">Янтарная бабочка</text>
+    <text x="52" y="152" font-size="15" opacity="0.6">Amber butterfly</text>
+    <text x="1100" y="756" font-size="12" text-anchor="end" opacity="0.45">TEMP ART · ER-00 §5 · replace at art stage</text>
+  </g>
+</svg>
