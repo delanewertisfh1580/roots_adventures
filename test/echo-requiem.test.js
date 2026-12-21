@@ -279,6 +279,17 @@ function extractFunction(source, name) {
   throw new Error(`unbalanced braces in ${name}`);
 }
 
+test('the choice ring is a grid overlay with one area per swipe side', async () => {
+  const css = await readFile(resolve(import.meta.dirname, '../apps/player/src/gameplay.css'), 'utf8');
+  const ring = css.slice(css.indexOf('.choice-ring{'), css.indexOf('.choice-note{'));
+  assert.match(ring, /display:grid/, 'the ring must lay its notes out itself');
+  assert.match(ring, /grid-template-areas:\s*"top top top"\s*"left middle right"\s*"bottom bottom bottom"/, 'the ring needs a top, left, right and bottom area');
+  for (const side of ['left', 'right', 'up', 'down']) {
+    const area = { left: 'left', right: 'right', up: 'top', down: 'bottom' }[side];
+    assert.match(css, new RegExp(`\\.choice-${side}\\{[^}]*grid-area:${area}`), `choice-${side} must sit in the ${area} area`);
+  }
+});
+
 test('every scene renders a page without throwing', async () => {
   const source = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
   const local = (value) => (value && typeof value === 'object' ? value.ru ?? value.en ?? '' : String(value ?? ''));

@@ -1056,7 +1056,7 @@ body[data-skin="archive"] .page-objective {
   body[data-skin="archive"] .choice-note strong { font-size: 9px; letter-spacing: .04em; }
   body[data-skin="archive"] .choice-note { padding: 6px 7px; }
   body[data-skin="archive"] .choice-left,
-  body[data-skin="archive"] .choice-right { max-height: 30vh; }
+  body[data-skin="archive"] .choice-right { max-height: 100%; max-width: 26px; }
   body[data-skin="archive"] .page-objective { font-size: 8px; letter-spacing: .1em; }
 }
 

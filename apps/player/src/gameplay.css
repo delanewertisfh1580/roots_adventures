@@ -72,10 +72,21 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   text-align:center;
   font:italic clamp(11px,1vw,13px)/1.45 Georgia,serif;
 }
-.choice-ring{position:absolute;inset:0;z-index:6;pointer-events:none}
+/* The ring is a grid overlay on the card: the note for a swipe direction sits on that side.
+   Grid placement keeps the notes honest even when a box is sized by its content. */
+.choice-ring{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  grid-template-rows:auto 1fr auto;
+  grid-template-areas:"top top top" "left middle right" "bottom bottom bottom";
+  gap:6px;
+  pointer-events:none;
+}
 .choice-ring[hidden]{display:none}
 .choice-note{
-  position:absolute;
   z-index:1;
   pointer-events:auto;
   display:inline-flex;
@@ -101,23 +112,19 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   opacity:.6;
   flex:0 0 auto;
 }
-.choice-left{
-  left:0;top:50%;
-  transform:translateY(-50%) rotate(180deg);
+.choice-left,.choice-right{
   writing-mode:vertical-rl;
-  border-left:0;
+  align-self:center;
+  max-height:100%;
+  max-width:34px;
 }
-.choice-right{
-  right:0;top:50%;
-  transform:translateY(-50%);
-  writing-mode:vertical-rl;
-  border-right:0;
-}
+.choice-left{grid-area:left;justify-self:start;transform:rotate(180deg);border-left:0}
+.choice-right{grid-area:right;justify-self:end;border-right:0}
 .choice-left::before,.choice-right::before{display:none}
-.choice-up{left:50%;top:0;transform:translateX(-50%)}
-.choice-down{left:50%;bottom:0;transform:translateX(-50%)}
-.choice-up::before,.choice-down::before{transform:rotate(225deg)}
-.choice-down::before{transform:rotate(135deg)}
+.choice-up{grid-area:top;justify-self:center;align-self:start}
+.choice-down{grid-area:bottom;justify-self:center;align-self:end}
+.choice-up::before{transform:rotate(-45deg)}
+.choice-down::before{transform:rotate(225deg)}
 
 @media(max-width:760px){
   .book-composition{
@@ -128,19 +135,18 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   }
   .choice-note{max-width:min(74%,320px);padding:7px 9px}
   .choice-note strong{font-size:11px}
-  .choice-left,.choice-right{top:50%;max-height:38vh}
-  .choice-up{top:-2px}
-  .choice-down{bottom:-2px}
+  .choice-left,.choice-right{max-height:100%;max-width:26px}
   .page-objective{font-size:10px;margin-top:6px}
 }
 
 /* Room for the notes above and below the card; the card itself stays the focus. */
-.book-composition.has-options .book-stage{height:calc(100% - 72px);align-self:center}
+.book-composition.has-options{padding:16px 0}
+.book-composition.has-options .book-stage{height:calc(100% - 96px);align-self:center}
 @media(max-width:760px){
-  .book-composition.has-options{padding:30px 22px}
+  .book-composition.has-options{padding:28px 16px}
   .book-composition.has-options .book-stage{height:calc(100% - 64px)}
   .choice-note{max-width:min(80%,300px)}
-  .choice-left,.choice-right{max-height:34vh;padding:7px 6px}
+  .choice-left,.choice-right{max-height:100%;padding:7px 6px}
   .choice-left strong,.choice-right strong{font-size:10px}
   .choice-up,.choice-down{padding:5px 8px}
   .choice-up strong,.choice-down strong{font-size:10px}

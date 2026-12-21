@@ -642,6 +642,22 @@ function optionDirectionLabels(node) {
   return isLegacyPair ? ['← / ↑', '→ / ↓'] : ['←', '↑', '→', '↓'].slice(0, options.length);
 }
 
+let layoutStylesChecked = false;
+/* Development safety net: if the page is running with a stale stylesheet, the notes would pile
+   up in one corner. Reload the sheet once with a fresh query instead of looking broken. */
+function ensureLayoutStyles() {
+  if (layoutStylesChecked) return;
+  const ring = document.querySelector('#choice-ring');
+  if (!ring) return;
+  layoutStylesChecked = true;
+  if (window.getComputedStyle(ring).position === 'absolute') return;
+  if (!import.meta.env?.DEV) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = `./src/style.css?refresh=${Date.now()}`;
+  document.head.append(link);
+}
+
 function renderChoiceNotes(node) {
   const ring = document.querySelector('#choice-ring');
   if (!ring) return;
@@ -692,6 +708,7 @@ function setSceneLabels(id) {
   left.setAttribute('aria-disabled', String(Boolean(legacyLeft) && !legacyLeft.available));
   right.setAttribute('aria-disabled', String(Boolean(legacyRight) && !legacyRight.available));
   renderChoiceNotes(node);
+  ensureLayoutStyles();
   const swipeNote = document.querySelector('#swipe-note');
   swipeNote.textContent = hasChoices ? L().pageHint : node.next ? L().continueSwipe : node.endingKind ? L().endingSwipe : L().contentEnd;
   switchMusicTheme(node.musicTheme || game.manifest.musicTheme || 'ambient');
