@@ -216,7 +216,7 @@ Player Shell отображает каталог и запускает исто�
 6. проверить размер и состав production-артефакта;
 7. развернуть один общий артефакт на GitHub Pages только после успешных проверок.
 
-Текущий workflow уже содержит тестовый и Pages deploy jobs, но привязан к старой ветке `arena/e3e4b626-roots-adventures` и публикует напрямую `index.html`, `src`, `assets`. При внедрении монорепозитория это надо заменить сборкой приложения и корректными триггерами для активной ветки/`main`, не публикуя редактор и исходную рукопись.
+Workflow `.github/workflows/pages.yml` заменяет старый copy-based deploy: push/PR на `main` и активной ветке запускают `npm ci`, typecheck, unit/content tests, Playwright Chromium e2e, player build, artifact smoke и authoring build; Pages deploy выполняется только после verify и только для push/manual workflow. Сборка Pages использует repository subpath и публикует `dist/`. Конфигурация и локальный artifact smoke проверены в этой сессии; удалённое выполнение GitHub Actions и live Pages deploy ещё не подтверждены.
 
 ## 11. Согласованный технологический baseline и визуальный spike
 
@@ -310,6 +310,14 @@ Player Shell отображает каталог и запускает исто�
 - обновить README, инструкции авторинга и архитектурные схемы.
 
 **Готово, если:** обе истории идут через один каталог, runtime, валидатор и CI, при этом данные и расширения изолированы по пакетам.
+
+### Состояние реализации на 2026-12-21
+
+- Созданы общие workspace/contracts/runtime/application/browser adapter/registry/content validator и статически собранный Player Shell; пакеты Roots и `puzzle-inventory-fixture` входят в один каталог и production bundle.
+- Создан локальный graph/text authoring workbench с Node file service, общей package validation, YAML round-trip tests и Player Runtime iframe preview. Отдельная сборка authoring не включается в `dist/`.
+- CI workflow настроен на typecheck, unit/content checks, Playwright Chromium e2e, сборку, production artifact smoke и authoring build; Pages deploy ограничен push/manual workflow. Сам CI workflow и реальный Pages deploy этой сессией не запускались/не подтверждены.
+- Playwright e2e покрывает два игровых модуля, resume/isolation, reset несовместимого save, keyboard/modal focus, мобильный viewport и editor preview. Chromium отсутствует в локальной среде; поэтому browser/e2e/mobile smoke не считается пройденным до CI или ручного прогона.
+- Экранный диктор, полноценный accessibility audit, реальный мобильный браузер, визуальный просмотр редактора и авторская проверка Roots остаются ручными проверками. Успешные Node-тесты и production builds не закрывают эти критерии.
 
 ## 13. Главные риски и защита от них
 

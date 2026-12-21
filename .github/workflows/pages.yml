@@ -1,36 +1,57 @@
-name: Deploy to GitHub Pages
+name: Verify and deploy GitHub Pages
 on:
   push:
-    branches: [arena/6eae0c7b-roots-adventures]
+    branches: [main, arena/6eae0c7b-roots-adventures]
+  pull_request:
+    branches: [main, arena/6eae0c7b-roots-adventures]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
       - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - run: npm run smoke:build
+      - run: npm run build:authoring
   deploy:
-    needs: test
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: verify
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
       - uses: actions/configure-pages@v5
-      - run: mkdir public && cp index.html public/ && cp -R src assets public/
+      - run: npm run build
+        env:
+          GITHUB_ACTIONS: true
+      - run: npm run smoke:build
+        env:
+          GITHUB_ACTIONS: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

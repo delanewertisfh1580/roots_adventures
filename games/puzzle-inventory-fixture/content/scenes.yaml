@@ -1,0 +1,50 @@
+start:
+  title: { en: A locked room, ru: Запертая комната }
+  text: { en: A brass key lies beside a locked door., ru: У запертой двери лежит латунный ключ. }
+  checkpoint: true
+  left:
+    text: { en: Take the key, ru: Взять ключ }
+    to: corridor
+    effects:
+      - addItem: key
+  right:
+    text: { en: Leave the room, ru: Покинуть комнату }
+    to: abandoned
+corridor:
+  title: { en: The corridor, ru: Коридор }
+  text: { en: The inscription may explain the mechanism., ru: Надпись может объяснить механизм. }
+  left:
+    text: { en: Study the inscription, ru: Изучить надпись }
+    to: gate
+    effects:
+      - setFlag: { id: clue-known, value: true }
+      - adjustStat: { id: insight, by: 1 }
+  right:
+    text: { en: Skip the inscription, ru: Пройти мимо надписи }
+    to: gate
+gate:
+  title: { en: The sealed gate, ru: Запечатанные ворота }
+  text: { en: Three conditions open the old lock., ru: Старый замок требует трёх условий. }
+  checkpoint: true
+  keyChoice: true
+  left:
+    text: { en: Open the gate, ru: Открыть ворота }
+    to: treasure
+    when:
+      - flag: { id: clue-known, equals: true }
+      - hasItem: key
+      - stat: { id: insight, op: gte, value: 1 }
+    effects:
+      - removeItem: key
+      - setFlag: { id: gate-open, value: true }
+  right:
+    text: { en: Return to the corridor, ru: Вернуться в коридор }
+    to: corridor
+treasure:
+  title: { en: The hidden archive, ru: Тайный архив }
+  text: { en: "The gate opens and the archive is revealed.", ru: "Ворота открываются, и обнаруживается архив." }
+  endingKind: main
+abandoned:
+  title: { en: Outside, ru: Снаружи }
+  text: { en: The key remains behind., ru: Ключ остался внутри. }
+  endingKind: alternative

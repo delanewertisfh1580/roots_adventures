@@ -1,0 +1,3425 @@
+c01:
+  place:
+    ru: У ворот Бартеймера
+    en: At the gates of Bartheimer
+  chapter:
+    ru: ПРОЛОГ · ПРИБЫТИЕ
+    en: PROLOGUE · ARRIVAL
+  title:
+    ru: В город налегке
+    en: A light-footed arrival
+  text:
+    ru: Рассвет. Стражник занят досмотром торговых телег, а вход в город стоит три медяка. Рутс поправляет зелёный
+      жилет и прикидывает, как пройти.
+    en: Dawn. The guard is busy inspecting merchants’ carts, and entry costs three coppers. Roots straightens his
+      green waistcoat and considers his options.
+  left:
+    text:
+      ru: Прошмыгнуть вдоль стены
+      en: Slip along the wall
+    to: c02
+  right:
+    text:
+      ru: Заплатить за вход
+      en: Pay the toll
+    to: b01
+  checkpoint: true
+  keyChoice: true
+  imageAsset: gates
+b01:
+  place:
+    ru: У городских ворот
+    en: At the city gates
+  chapter:
+    ru: ПРОЛОГ · НЕБОЛЬШОЙ КРЮК
+    en: PROLOGUE · A SMALL DETOUR
+  title:
+    ru: Услуга за монету
+    en: A service for a coin
+  text:
+    ru: Капитан забирает пошлину и пропускает Рутса. Торговцы собираются на рынок; городские ворота ещё открыты, и
+      дорога назад рядом.
+    en: The captain takes the toll and lets Roots through. The merchants head for the market; the city gates are
+      still open, and the road back is close.
+  left:
+    text:
+      ru: Пойти к постоялому двору
+      en: Go to the inn
+    to: c02
+  right:
+    text:
+      ru: Расспросить торговцев о заработке
+      en: Ask the merchants about work
+    to: e01
+  imageAsset: gates
+c02:
+  place:
+    ru: Постоялый двор
+    en: The inn
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · БАРТЕЙМЕР
+    en: CHAPTER ONE · BARTHEIMER
+  title:
+    ru: Комната с удобствами
+    en: A room with character
+  text:
+    ru: Хозяйка предлагает комнатёнку под лестницей. Цена кусается меньше, чем за лучшую комнату, а ноги уже
+      отказываются держать хозяина.
+    en: The innkeeper offers a little room under the stairs. It costs less than the best room, and Roots’ legs are
+      ready to give up.
+  left:
+    text:
+      ru: Поторговаться за комнату получше
+      en: Bargain for a better room
+    to: b02
+  right:
+    text:
+      ru: Снять каморку и отдохнуть
+      en: Take the little room and rest
+    to: c03
+  imageAsset: inn
+b02:
+  place:
+    ru: Постоялый двор
+    en: The inn
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ТОРГ
+    en: CHAPTER ONE · BARGAIN
+  title:
+    ru: Цена комфорта
+    en: The price of comfort
+  text:
+    ru: "Хозяйка непреклонна: просторная комната обойдётся почти во весь кошель. Каморка всё ещё свободна."
+    en: "The innkeeper will not budge: the spacious room costs nearly everything in Roots’ purse. The little room
+      is still available."
+  left:
+    text:
+      ru: Выбрать каморку
+      en: Choose the little room
+    to: c03
+  right:
+    text:
+      ru: Вложиться в отдых перед встречей
+      en: Invest in rest before the reunion
+    to: e02
+  imageAsset: inn
+c03:
+  place:
+    ru: У церкви святого Аллатара
+    en: Outside Saint Allatar’s church
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ВСТРЕЧА
+    en: CHAPTER ONE · THE MEETING
+  title:
+    ru: Другой храм
+    en: A different kind of temple
+  text:
+    ru: После сна хозяйка рассказывает о двух студентах у церкви. Напротив храма красуется вывеска «Королевский
+      Кабан». Неужели старые товарищи?
+    en: After his nap, Roots hears from the innkeeper about two students near the church. Across from it hangs the
+      sign of the Royal Boar. Could they be old friends?
+  left:
+    text:
+      ru: Войти в таверну
+      en: Enter the tavern
+    to: n01
+  right:
+    text:
+      ru: Расспросить прохожего
+      en: Ask a passerby
+    to: b03
+  checkpoint: true
+  imageAsset: church
+b03:
+  place:
+    ru: У церкви святого Аллатара
+    en: Outside Saint Allatar’s church
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · СЛУХИ
+    en: CHAPTER ONE · RUMOURS
+  title:
+    ru: Дурная слава
+    en: A bad reputation
+  text:
+    ru: "Прохожий подтверждает: внутри двое в зелёных жилетах. Но, по его словам, они уже второй день держат
+      округу на ушах."
+    en: A passerby confirms that two men in green waistcoats are inside. Apparently, they have been disturbing the
+      neighbourhood for two days.
+  left:
+    text:
+      ru: Всё-таки войти
+      en: Go inside anyway
+    to: n01
+  right:
+    text:
+      ru: Зайти сначала на службу
+      en: Attend the service first
+    to: e03
+  imageAsset: church
+n01:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · СТАРЫЕ ЗНАКОМЫЕ
+    en: CHAPTER ONE · OLD ACQUAINTANCES
+  title:
+    ru: Невесёлая шутка
+    en: A cruel joke
+  text:
+    ru: "Рутс находит Лайво и Крышика. Незрячий старик просит милостыню. Рутс делает вид, что достаёт монету, и
+      показывает ему неприличный жест. Крышик смеётся: старик ведь не видит. Тогда Рутс срывает с него шляпу и
+      бросает на пол. Тот опускается на колени и ищет её ощупью. Посетители недовольно гудят."
+    en: "Roots finds Laivo and Kryshik. A blind old man asks for alms. Roots pretends to fetch a coin and makes an
+      obscene gesture at him. Kryshik laughs: the man cannot see it. Roots snatches the old man’s hat and
+      throws it onto the floor. The man drops to his knees and searches for it by touch. The patrons murmur in
+      disapproval."
+  next: n02
+  imageAsset: tavern-interior
+n02:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ЗА СТОЛОМ
+    en: CHAPTER ONE · AT THE TABLE
+  title:
+    ru: Слишком поздно
+    en: Too late
+  text:
+    ru: Рутс жалеет о своей выходке и ищет старика взглядом, чтобы извиниться. Но тот уже ушёл. Лайво наливает
+      всем дорогого саранского сальджа.
+    en: Roots regrets what he did and looks for the old man to apologise. But he has already gone. Laivo pours
+      everyone an expensive Saran saldj.
+  next: c05
+  imageAsset: tavern-interior
+c05:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · САЛЬДЖ
+    en: CHAPTER ONE · SALDJ
+  title:
+    ru: Вино или вода?
+    en: Wine or water?
+  text:
+    ru: Рутс пьёт сальдж и чувствует лишь воду. Решив, что товарищи над ним подшутили, он обвиняет их. Лайво снова
+      наливает в оба стакана красное вино — но в стакане Рутса опять оказывается вода.
+    en: Roots drinks the saldj but tastes only water. Thinking his companions are playing a trick on him, he
+      accuses them. Laivo pours red wine into both cups again, but Roots finds water in his once more.
+  left:
+    text:
+      ru: Проверить бочонок
+      en: Inspect the cask
+    to: c06
+  right:
+    text:
+      ru: Сравнить напитки и расспросить Лайво
+      en: Compare the drinks and question Laivo
+    to: b05
+  keyChoice: true
+  imageAsset: tavern-interior
+b05:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ПРОВЕРКА
+    en: CHAPTER ONE · A TEST
+  title:
+    ru: Ещё по одной
+    en: One more round
+  text:
+    ru: "Лайво показывает свой стакан: в нём по-прежнему сальдж. Объяснений у Рутса нет, а Крышик уже сердится
+      из-за обвинений. Можно осмотреть бочонок или отступить и не испытывать терпение товарищей."
+    en: "Laivo shows Roots his own cup: it still contains saldj. Roots has no explanation, and Kryshik is growing
+      angry at the accusation. He can inspect the cask or back down before he tests his companions’ patience."
+  left:
+    text:
+      ru: Проверить бочонок
+      en: Inspect the cask
+    to: c06
+  right:
+    text:
+      ru: Отказаться от выпивки
+      en: Refuse the drink
+    to: e05
+  imageAsset: tavern-interior
+c06:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ДОЛГ
+    en: CHAPTER ONE · THE DEBT
+  title:
+    ru: Семь золотых
+    en: Seven gold coins
+  text:
+    ru: Рутс касается бочонка — и весь сальдж становится водой. Лайво требует семь золотых за испорченное вино и
+      достаёт нож. Денег у Рутса нет.
+    en: Roots touches the cask, and all the saldj turns to water. Laivo demands seven gold coins for the ruined
+      wine and draws a knife. Roots has no money.
+  left:
+    text:
+      ru: Попытаться договориться
+      en: Try to negotiate
+    to: b06
+  right:
+    text:
+      ru: Бежать из таверны
+      en: Flee the tavern
+    to: c06flight
+  keyChoice: true
+  imageAsset: tavern-interior
+b06:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ПЕРВАЯ · ПЕРЕГОВОРЫ
+    en: CHAPTER ONE · NEGOTIATIONS
+  title:
+    ru: Не время для спора
+    en: No time to argue
+  text:
+    ru: Лайво не верит объяснениям и приближается с ножом. Рутс может рискнуть побегом или предложить отработать
+      долг, рассчитывая выиграть время.
+    en: Laivo does not believe the explanation and approaches with his knife. Roots could risk a dash for the door
+      or offer to work off the debt to buy time.
+  left:
+    text:
+      ru: Воспользоваться моментом и бежать
+      en: Seize the moment and run
+    to: c06flight
+  right:
+    text:
+      ru: Предложить отработать долг
+      en: Offer to work off the debt
+    to: e06
+  imageAsset: tavern-interior
+c06flight:
+  place:
+    ru: Улицы Бартеймера
+    en: The streets of Bartheimer
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ПОСЛЕ ПОБЕГА
+    en: CHAPTER TWO · AFTER THE ESCAPE
+  title:
+    ru: Один день
+    en: One day
+  text:
+    ru: "Лайво кричит вслед: у Рутса есть день, чтобы найти семь золотых. И только после этого студент замечает,
+      как дрожат руки. Его старый друг Флавиус — монах, но где именно искать его в незнакомом городе?"
+    en: "Laivo shouts after Roots: he has one day to find seven gold coins. Only then does the student notice his
+      hands are shaking. His old friend Flavius is a monk, but where in this unfamiliar city should he look
+      for him?"
+  left:
+    text:
+      ru: Расспросить монахов о Флавиусе
+      en: Ask the monks about Flavius
+    to: c07
+  right:
+    text:
+      ru: Сначала поискать знатока проклятий
+      en: First look for an expert on curses
+    to: bflight
+  checkpoint: true
+  keyChoice: true
+  imageAsset: dawn-street
+bflight:
+  place:
+    ru: Улицы Бартеймера
+    en: The streets of Bartheimer
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ДРУГОЙ СОВЕТ
+    en: CHAPTER TWO · ANOTHER OPINION
+  title:
+    ru: Специалист по чудесам
+    en: A specialist in miracles
+  text:
+    ru: На рынке Рутсу называют торговца оберегами. Тот готов за последние деньги снять проклятие ещё до того, как
+      услышал, в чём оно состоит. А служка у соседней лавки говорит, что знает монаха по имени Флавиус.
+    en: At the market, Roots is directed to a charm seller. The man offers to lift the curse for Roots’ last coins
+      before even hearing what it does. A servant at the next stall says he knows a monk named Flavius.
+  left:
+    text:
+      ru: Попросить служку показать дорогу
+      en: Ask the servant for directions
+    to: c07
+  right:
+    text:
+      ru: Заплатить торговцу за оберег
+      en: Pay the merchant for a charm
+    to: eflight
+  imageAsset: dawn-street
+eflight:
+  title:
+    ru: Чудо за последний кресо
+    en: A miracle for the last creso
+  text:
+    ru: Торговец заворачивает в тряпицу оберег и советует не проверять его до заката. К вечеру отданных денег и
+      самого продавца уже не найти, а сальдж по-прежнему превращается в воду. На поиски Флавиуса и выплату
+      долга времени почти не остаётся; Рутс спешно покидает город.
+    en: The seller wraps a charm in cloth and advises Roots not to test it until sunset. By evening, the money and
+      the merchant are gone, and saldj still turns to water. With scarcely any time left to find Flavius or
+      pay the debt, Roots hurriedly leaves the city.
+  endingKind: alternative
+c07:
+  place:
+    ru: Монастырский сад
+    en: The monastery garden
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ДРУГ
+    en: CHAPTER TWO · A FRIEND
+  title:
+    ru: Последняя надежда
+    en: A last hope
+  text:
+    ru: Рутс спрашивает о Флавиусе в монастыре. Старый брат Иберий, услышав имя студента, недоверчиво ведёт его за
+      рукав в сад. Флавиус узнаёт друга и спрашивает, во что тот снова влип.
+    en: Roots asks for Flavius at the monastery. Old Brother Iberius, hearing the student’s name, distrustfully
+      leads him by the sleeve to the garden. Flavius recognises his friend and asks what trouble he has landed
+      in this time.
+  left:
+    text:
+      ru: Рассказать всё и попросить помощи
+      en: Tell him everything and ask for help
+    to: n02cell
+  right:
+    text:
+      ru: Сначала спросить о чудесах
+      en: Ask about miracles first
+    to: b07
+  checkpoint: true
+  keyChoice: true
+  imageAsset: garden
+b07:
+  place:
+    ru: Монастырский сад
+    en: The monastery garden
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ВОПРОС О ЧУДЕСАХ
+    en: CHAPTER TWO · A QUESTION ABOUT MIRACLES
+  title:
+    ru: Вино и вода
+    en: Wine and water
+  text:
+    ru: "«А может человек превратить вино в воду — без колдовства?» — спрашивает Рутс, стараясь говорить
+      непринуждённо. Флавиус вспоминает святого Бернольда, который обращал воду в вино, но о таком чуде
+      наоборот не слышал. Заметив, как друг нервничает, монах спрашивает: «Рутс, что случилось?»"
+    en: “Can a person turn wine into water, without sorcery?” Roots asks, trying to sound casual. Flavius recalls
+      Saint Bernold turning water into wine, but has never heard of the reverse miracle. Noticing his friend’s
+      nerves, the monk asks, “Roots, what happened?”
+  left:
+    text:
+      ru: Рассказать о бочонке и попросить помощи
+      en: Tell him about the cask and ask for help
+    to: n02cell
+  right:
+    text:
+      ru: Не втягивать Флавиуса в неприятности
+      en: Keep Flavius out of trouble
+    to: e07
+  imageAsset: garden
+n02cell:
+  place:
+    ru: Келья Флавиуса
+    en: Flavius’s cell
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ОПЫТ
+    en: CHAPTER TWO · AN EXPERIMENT
+  title:
+    ru: Не один бочонок
+    en: More than one cask
+  text:
+    ru: Рутс рассказывает об испорченном сальдже и долге перед Лайво. В келье Флавиуса друзья проверяют другую
+      бутылку. Вино теряет цвет в стакане Рутса; монах пробует жидкость и убеждается, что это вода. Проблема
+      не в саранском бочонке — и Лайво вряд ли примет это за оправдание.
+    en: Roots tells Flavius about the ruined saldj and his debt to Laivo. In Flavius’s cell the friends test
+      another bottle. The wine loses its colour in Roots’ glass; the monk tastes it and confirms it is water.
+      The Saran cask was not the problem — and Laivo is unlikely to accept this as an excuse.
+  next: c08
+  imageAsset: monk-cell
+c08:
+  place:
+    ru: Келья Флавиуса
+    en: Flavius’s cell
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · СОВЕТ
+    en: CHAPTER TWO · COUNSEL
+  title:
+    ru: Дар или проклятие?
+    en: Gift or curse?
+  text:
+    ru: "Флавиус вспоминает святого Бернольда, обращавшего воду в вино, и предлагает показать друга настоятелю
+      Одаллу: тот сведущ в чудесах и проклятиях. Но сначала можно проверить, действует ли странная сила на
+      другое питьё."
+    en: Flavius recalls Saint Bernold, who turned water into wine, and suggests seeing Abbot Odall, who knows
+      about miracles and curses. But they could first test whether the strange power affects another drink.
+  left:
+    text:
+      ru: Попросить совета Одалла
+      en: Ask Odall for advice
+    to: n03
+  right:
+    text:
+      ru: Сначала провести ещё опыт
+      en: Run another experiment first
+    to: b08
+  imageAsset: monk-cell
+b08:
+  place:
+    ru: Келья Флавиуса
+    en: Flavius’s cell
+  chapter:
+    ru: ГЛАВА ВТОРАЯ · ЕЩЁ ОПЫТ
+    en: CHAPTER TWO · ANOTHER TEST
+  title:
+    ru: Цена ответа
+    en: The price of an answer
+  text:
+    ru: "Флавиус предупреждает: если Рутс испортит ещё и монастырское пиво, отвечать за это придётся ему. Но если
+      пиво останется пивом, студент сможет отложить поиски природы способности и сосредоточиться на долге."
+    en: Flavius warns that if Roots ruins the monastery’s beer as well, he will have to answer for it. But if the
+      beer stays beer, Roots can put off investigating the ability and concentrate on his debt.
+  left:
+    text:
+      ru: Не рисковать запасами и пойти к Одаллу
+      en: Spare the supplies and go to Odall
+    to: n03
+  right:
+    text:
+      ru: Проверить пиво и заняться долгом
+      en: Test the beer and focus on the debt
+    to: e08
+  imageAsset: monk-cell
+e08:
+  title:
+    ru: Пиво вместо ответа
+    en: Beer instead of an answer
+  text:
+    ru: Пиво остаётся пивом. Рутс решает, что странная способность подождёт, и идёт искать работу, чтобы выплатить
+      долг. Лайво соглашается принять заработанное, но не прощает ни медяка; каникулы проходят за разгрузкой
+      бочек, а тайна сальджа остаётся неразгаданной.
+    en: The beer stays beer. Roots decides the strange ability can wait and looks for work to repay the debt.
+      Laivo accepts his earnings but forgives not a copper; the holiday is spent unloading barrels, and the
+      saldj mystery remains unsolved.
+  endingKind: alternative
+n03:
+  place:
+    ru: Винный погреб
+    en: The wine cellar
+  chapter:
+    ru: ГЛАВА ТРЕТЬЯ · ОДАЛЛ
+    en: CHAPTER THREE · ODALL
+  title:
+    ru: Вопрос к настоятелю
+    en: A question for the abbot
+  text:
+    ru: "Флавиус приводит друга к Одаллу за советом: настоятель выбирает монастырское вино к приезду герцога. Рутс
+      спрашивает о своей способности, но Одалл отвечает длинными цитатами и продолжает пробовать напитки.
+      Рутсу кажется, что его беду не принимают всерьёз."
+    en: Flavius brings his friend to Odall for advice; the abbot is selecting monastery wine for the duke’s visit.
+      Roots asks about his ability, but Odall answers with lengthy quotations and keeps tasting wine. Roots
+      feels his trouble is not being taken seriously.
+  next: n03mock
+  imageAsset: cellar
+n04:
+  place:
+    ru: Винный погреб
+    en: The wine cellar
+  chapter:
+    ru: ГЛАВА ТРЕТЬЯ · ПОСЛЕДСТВИЯ
+    en: CHAPTER THREE · CONSEQUENCES
+  title:
+    ru: Дело плохо
+    en: Things turn ugly
+  text:
+    ru: "Рутс назло трогает бочки и портит редкую бутылку. Одалл пытается его остановить, но не успевает; решив,
+      что Флавиус нарочно привёл вредителя, настоятель хватает монаха за рясу и трясёт его. Защищая друга,
+      Рутс бьёт Одалла бутылкой по голове. Флавиус проверяет пульс: настоятель жив. Друзья уходят, оставив за
+      собой разгром."
+    en: "In spite, Roots touches the casks and ruins a rare bottle. Odall tries to stop him but cannot; believing
+      Flavius deliberately brought a saboteur, the abbot grabs the monk by his robes and shakes him. Defending
+      his friend, Roots strikes Odall on the head with a bottle. Flavius checks his pulse: the abbot is alive.
+      The friends leave the ruined cellar behind."
+  next: c10
+  imageAsset: cellar
+c10:
+  place:
+    ru: У стен монастыря
+    en: Outside the monastery
+  chapter:
+    ru: ГЛАВА ТРЕТЬЯ · НОВЫЙ ПУТЬ
+    en: CHAPTER THREE · A NEW PATH
+  title:
+    ru: Что будет потом?
+    en: What happens next?
+  text:
+    ru: "Одалл не дал ответа, возвращаться к нему сейчас опасно, а долг Лайво никуда не делся. Рутс вспоминает
+      общину, которая открыто приглашает новичков на богослужение: её пастырь может знать о чудесах больше.
+      Флавиусу не нравится мысль искать помощи у сектантов."
+    en: "Odall gave them no answer, returning to him is dangerous, and Laivo’s debt has not gone away. Roots
+      remembers a congregation that openly welcomes newcomers: its pastor might know more about miracles.
+      Flavius dislikes the idea of asking sectarians for help."
+  left:
+    text:
+      ru: Предложить искать помощь в другом месте
+      en: Suggest looking elsewhere
+    to: b10
+  right:
+    text:
+      ru: Отправиться к сектантам
+      en: Go to the sectarians
+    to: s04prep
+  keyChoice: true
+  imageAsset: monastery
+b10:
+  place:
+    ru: У стен монастыря
+    en: Outside the monastery
+  chapter:
+    ru: ГЛАВА ТРЕТЬЯ · РЕШЕНИЕ
+    en: CHAPTER THREE · A DECISION
+  title:
+    ru: Других знакомых нет
+    en: No other contacts
+  text:
+    ru: Флавиус предлагает вернуться к настоятелю и ответить за случившееся. Рутс боится наказания и напоминает о
+      пастыре, принимающем всех желающих. Можно попробовать уговорить друга или оставить его самому уладить
+      дело с Одаллом.
+    en: Flavius suggests returning to the abbot and answering for what happened. Roots fears punishment and
+      reminds him of the pastor who welcomes newcomers. He can try to persuade his friend or leave him to
+      settle things with Odall alone.
+  left:
+    text:
+      ru: Всё же пойти к сектантам
+      en: Go to the sectarians after all
+    to: s04prep
+  right:
+    text:
+      ru: Предложить Флавиусу вернуться в монастырь
+      en: Suggest that Flavius return to the monastery
+    to: e10
+  imageAsset: monastery
+e01:
+  title:
+    ru: Дорога домой
+    en: The road home
+  text:
+    ru: "У ворот Рутс меняет планы: денег мало, а торговцы рассказывают, что в предместьях можно найти сезонную
+      работу. Вместо кутежа студент уезжает с их обозом и проводит каникулы за чужими счетами. О встрече с
+      товарищами остаётся только написать в университет."
+    en: "At the gate Roots changes his plans: money is scarce, and the merchants mention seasonal work in the
+      outlying villages. Instead of revelry he joins their caravan and spends the holiday keeping someone
+      else’s accounts. He can only write to the university about the reunion that never was."
+  endingKind: alternative
+e02:
+  title:
+    ru: Роскошь и одиночество
+    en: Luxury and solitude
+  text:
+    ru: После оплаты комнаты на кутёж денег не остаётся. Рутс проводит каникулы над конспектами в роскошном
+      одиночестве. Экзамены, по крайней мере, станут ближе.
+    en: After paying for the room, there is no money left for revelry. Roots spends his holiday studying in
+      luxurious solitude. At least the exams will be easier.
+  endingKind: alternative
+e03:
+  title:
+    ru: Несостоявшаяся встреча
+    en: A missed meeting
+  text:
+    ru: Рутс решает не связываться с дебоширами и идёт на службу. Когда он выходит, тавернщик сообщает, что
+      студенты расплатились и ушли с вещами. Рутс обходит соседние кабаки, но не находит их и возвращается к
+      экзаменационным конспектам.
+    en: Roots avoids the troublemakers and attends the service. When he comes out, the innkeeper says the students
+      paid their bill and left with their belongings. Roots searches the neighbouring taverns, finds no trace
+      of them, and returns to his exam notes.
+  endingKind: alternative
+e05:
+  title:
+    ru: Не задалось застолье
+    en: A short reunion
+  text:
+    ru: Рутс прекращает спор и уходит, пока Лайво не решил, что его оскорбили. Долга за бочонок нет, но и
+      объяснения странной воде тоже нет. На следующее утро он обнаруживает, что вино в любой таверне
+      становится таким же безвкусным.
+    en: Roots ends the argument and leaves before Laivo decides he has been insulted. There is no debt for the
+      cask, but no explanation for the strange water either. The next morning he finds that wine in every
+      tavern turns just as tasteless.
+  endingKind: alternative
+e06:
+  title:
+    ru: Цена промедления
+    en: The price of hesitation
+  text:
+    ru: "Лайво принимает предложение отработать долг, но сам назначает цену каждому дню работы. С наступлением
+      вечера счёт почти не уменьшается: еда и ночлег тоже записаны на Рутса. О странном вине теперь приходится
+      думать между поручениями кредитора."
+    en: "Laivo accepts the offer to work off the debt, but sets the value of each day himself. By evening the
+      balance has barely fallen: food and lodging have been charged to Roots too. Thoughts of the strange wine
+      must now fit between errands for his creditor."
+  endingKind: alternative
+e07:
+  title:
+    ru: Невысказанная просьба
+    en: An unspoken request
+  text:
+    ru: Флавиус остаётся при монастырских обязанностях. Рутс покидает Бартеймер прежде, чем его находят кредиторы,
+      так и не разобравшись в своей способности.
+    en: Flavius returns to his monastery duties. Roots leaves Bartheimer before the creditors find him, never
+      understanding his strange ability.
+  endingKind: alternative
+e10:
+  title:
+    ru: Разные дороги
+    en: Separate paths
+  text:
+    ru: Флавиус решает вернуться и попросить прощения у Одалла, рассчитывая исправить хотя бы то, что они
+      натворили в погребе. Рутс не готов снова оказаться перед настоятелем и скрывается от кредиторов. Их
+      дружба выдерживает ссору, но к решению загадки сальджа они больше не возвращаются.
+    en: Flavius returns to ask Odall’s forgiveness, hoping to make amends for the damage in the cellar. Roots is
+      not ready to face the abbot again and hides from his creditors. Their friendship survives the quarrel,
+      but they never return to the mystery of the saldj.
+  endingKind: alternative
+s04:
+  place:
+    ru: Катакомбы общины
+    en: The congregation’s catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · ОБРЯД
+    en: CHAPTER FOUR · THE RITUAL
+  title:
+    ru: Десять чаш
+    en: Ten cups
+  text:
+    ru: Рутс получает рясы за работу, красит их лепестками и вместе с Флавиусом приходит в катакомбы. На
+      богослужении пастыря Людвина монах пробует из общей чаши вино, передаёт её Рутсу — и для следующих
+      прихожан в чаше оказывается вода.
+    en: Roots earns the robes through work, dyes them with petals, and enters the catacombs with Flavius. At
+      Pastor Ludwin’s service the monk tastes wine from the communal cup and passes it to Roots; the next
+      worshippers find only water.
+  next: s04a
+  checkpoint: true
+  imageAsset: ritual
+s04a:
+  place:
+    ru: Катакомбы общины
+    en: The congregation’s catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · ОБЩИНА
+    en: CHAPTER FOUR · THE CONGREGATION
+  title:
+    ru: Неловкое чудо
+    en: An awkward miracle
+  text:
+    ru: "После нескольких чаш прихожане возмущаются: вместо вина им достаётся вода. Рутс сам подливает масла в
+      огонь, подначивая пастыря. Теперь община ждёт объяснений, а захмелевший Флавиус просит друга уйти."
+    en: "After several cups, the worshippers protest: they are receiving water instead of wine. Roots adds fuel to
+      the fire by challenging the pastor. Now the congregation awaits an explanation, while a tipsy Flavius
+      asks his friend to leave."
+  left:
+    text:
+      ru: Обратиться к общине
+      en: Address the congregation
+    to: s04b
+  right:
+    text:
+      ru: Тихонько уйти
+      en: Slip away quietly
+    to: d04
+  imageAsset: ritual
+d04:
+  place:
+    ru: Катакомбы общины
+    en: The congregation’s catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · СОМНЕНИЕ
+    en: CHAPTER FOUR · DOUBT
+  title:
+    ru: Не та дверь
+    en: The wrong door
+  text:
+    ru: Флавиус замечает, что к выходу придётся пройти мимо собравшихся. Пастырь ждёт объяснений и пока не зовёт
+      на помощь.
+    en: Flavius points out that the exit lies past the congregation. The pastor awaits an explanation and has not
+      called for help yet.
+  left:
+    text:
+      ru: Вернуться и заговорить
+      en: Return and speak
+    to: s04b
+  right:
+    text:
+      ru: Упрямо продолжить к выходу
+      en: Insist on leaving
+    to: end04
+  imageAsset: ritual
+s04b:
+  place:
+    ru: Катакомбы общины
+    en: The congregation’s catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · ЛЮДВИН
+    en: CHAPTER FOUR · LUDWIN
+  title:
+    ru: Слово перед общиной
+    en: Addressing the congregation
+  text:
+    ru: Рутс выходит к алтарю. Он признаётся, что обращает вино в воду, и на ходу сочиняет историю о святых.
+      Людвин готовит новую чашу; на этот раз Рутс её не касается, и прихожане снова пробуют вино. Община
+      успокаивается, пастырь приглашает студента поговорить наедине.
+    en: Roots steps up to the altar. He admits that he turns wine into water and improvises a story about saints.
+      Ludwin prepares another cup; this time Roots does not touch it, and the worshippers taste wine again.
+      The congregation calms down, and the pastor invites him to speak privately.
+  next: s04c
+  imageAsset: ritual
+s05:
+  place:
+    ru: Улица у катакомб
+    en: The street by the catacombs
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · ПОГОНЯ
+    en: CHAPTER FIVE · PURSUIT
+  title:
+    ru: Старые кредиторы
+    en: Old creditors
+  text:
+    ru: Рутс замечает Лайво и Крышика на улице. Он просит Флавиуса не оборачиваться и осторожно отступить, но
+      кредиторы узнают должника. Лайво окликает его, и оба бросаются следом.
+    en: Roots spots Laivo and Kryshik in the street. He asks Flavius not to turn around and to retreat quietly,
+      but the creditors recognise their debtor. Laivo calls out, and both give chase.
+  left:
+    text:
+      ru: Свернуть с Флавиусом в проулок
+      en: Turn into the alley with Flavius
+    to: s05meet
+  right:
+    text:
+      ru: Попросить прохожих задержать преследователей
+      en: Ask passersby to delay the pursuers
+    to: d05chase
+  checkpoint: true
+  keyChoice: true
+  imageAsset: catacomb-street
+s05a:
+  place:
+    ru: Проулок Бартеймера
+    en: A Bartheimer alley
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · КОНРАД
+    en: CHAPTER FIVE · CONRAD
+  title:
+    ru: Чужая ссора
+    en: Someone else’s quarrel
+  text:
+    ru: Конрад рассказывает, что шулер обобрал его в игре в кости, а появление Рутса помогло мошеннику сбежать.
+      Флавиус предлагает найти жулика в благодарность за то, что Конрад прогнал кредиторов. Рутсу такая
+      благодарность кажется весьма спорной.
+    en: Conrad explains that the cheat robbed him at dice, and Roots’ arrival helped the man escape. Flavius
+      offers to find him in thanks for Conrad driving off the creditors. Roots finds that interpretation of
+      gratitude rather debatable.
+  left:
+    text:
+      ru: Помочь Конраду найти шулера
+      en: Help Conrad find the cheat
+    to: s06lead
+  right:
+    text:
+      ru: Отказаться от помощи
+      en: Refuse to help
+    to: d05
+  imageAsset: alley
+d05:
+  place:
+    ru: Проулок Бартеймера
+    en: A Bartheimer alley
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · ВЫБОР
+    en: CHAPTER FIVE · A CHOICE
+  title:
+    ru: Плохой момент спорить
+    en: A bad time to argue
+  text:
+    ru: "Флавиус напоминает: Конрад отвлёк кредиторов, а вместе отыскать беглеца будет проще. Конрад нетерпеливо
+      ждёт ответа."
+    en: Flavius points out that Conrad distracted the creditors, and finding the fugitive will be easier together.
+      Conrad waits impatiently for an answer.
+  left:
+    text:
+      ru: Согласиться помочь
+      en: Agree to help
+    to: s06lead
+  right:
+    text:
+      ru: Уйти одному
+      en: Leave alone
+    to: end05
+  imageAsset: alley
+s06:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ПРИТОН
+    en: CHAPTER SIX · THE DEN
+  title:
+    ru: Дверь в «Злато Дышло»
+    en: The door to the Golden Pole
+  text:
+    ru: "Перед притоном Конрад замечает людей, следящих за входом. Рутс сомневается, что поиски шулера помогут с
+      проклятием, но Флавиус рассчитывает на знакомство с Сальве и напоминает: рядом с Конрадом кредиторы вряд
+      ли нападут. Они входят."
+    en: Outside the den Conrad notices people watching the entrance. Roots doubts that finding the cheat will help
+      with the curse, but Flavius hopes his acquaintance with Salve will help and points out that the
+      creditors are unlikely to attack while Conrad is with them. They enter.
+  next: s06cards
+  imageAsset: den
+s06a:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ДЕМОН
+    en: CHAPTER SIX · THE DEMON
+  title:
+    ru: Опасный собеседник
+    en: A dangerous acquaintance
+  text:
+    ru: "Снаружи требуют всем выйти. Подбежавший Флавиус узнал от Сальве: к притону пришла инквизиция. Монах
+      замечает игрока из переулка и хочет позвать Конрада, но тот уже занят со своими новыми нанимателями.
+      Филирт собирается уйти; Рутс может попытаться расспросить его о проклятии."
+    en: "A voice outside orders everyone out. Flavius hurries over: Salve has told him the Inquisition is here.
+      The monk recognises the gambler from the alley and wants to call Conrad, but Conrad is already with his
+      new employers. Filirt intends to leave; Roots can try to question him about the curse."
+  left:
+    text:
+      ru: Преградить Филирту путь и спросить о проклятии
+      en: Block Filirt’s way and ask about the curse
+    to: s07
+  right:
+    text:
+      ru: Броситься к выходу
+      en: Rush for the exit
+    to: d06
+  keyChoice: true
+  imageAsset: den
+d06:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ОСАДА
+    en: CHAPTER SIX · THE SIEGE
+  title:
+    ru: Дверь закрывается
+    en: The door closes
+  text:
+    ru: К входу уже прорывается инквизитор. Среди толчеи видно Флавиуса и Филирта; за окном слышны команды
+      осаждающих.
+    en: An inquisitor is already forcing his way in. Roots can see Flavius and Filirt in the crowd; outside, the
+      besiegers are shouting orders.
+  left:
+    text:
+      ru: Вернуться к друзьям
+      en: Return to the others
+    to: s07
+  right:
+    text:
+      ru: Выскочить навстречу инквизиции
+      en: Run out towards the Inquisition
+    to: end06
+  imageAsset: den
+s07:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ПОЖАР
+    en: CHAPTER SEVEN · FIRE
+  title:
+    ru: Дверь на засов
+    en: Bar the door
+  text:
+    ru: "Рутс вскакивает перед Филиртом: «Погоди! Если ты и вправду демон, сними с меня проклятие!» Ответить тот
+      не успевает: в зал врывается инквизитор. Конрад выбрасывает его наружу стулом и баррикадирует дверь.
+      Флавиус узнаёт новых нанимателей Конрада по розыскным листкам: Ивор и Харсараш обвиняются в тяжких
+      преступлениях. Похоже, инквизиция пришла именно за ними, а не за посетителями."
+    en: "Roots jumps in front of Filirt: “Wait! If you really are a demon, lift my curse!” Before Filirt can
+      answer, an inquisitor bursts in. Conrad throws him out with a chair and barricades the door. Flavius
+      recognises Conrad’s new employers from wanted posters: Ivor and Harasarash are accused of serious
+      crimes. The Inquisition appears to be after them, not the patrons."
+  next: s07siege
+  checkpoint: true
+  imageAsset: den
+s07a:
+  place:
+    ru: Подвал притона
+    en: The den’s cellar
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · БОЧКИ
+    en: CHAPTER SEVEN · THE BARRELS
+  title:
+    ru: Пена на помощь
+    en: Foam to the rescue
+  text:
+    ru: Выхода не видно, наверху ревёт огонь. Из бочки с рассолом показывается Филирт и велит прятаться в бочках.
+      Рутс замечает большую бочку с пивом.
+    en: There is no visible exit, and the fire roars overhead. Filirt emerges from a barrel of brine and tells
+      everyone to hide in barrels. Roots notices a large barrel of beer.
+  left:
+    text:
+      ru: Спрятаться в пивной бочке
+      en: Hide in the beer barrel
+    to: s08
+  right:
+    text:
+      ru: Искать другой выход
+      en: Look for another exit
+    to: d07
+  imageAsset: den-cellar
+d07:
+  place:
+    ru: Подвал притона
+    en: The den’s cellar
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ДЫМ
+    en: CHAPTER SEVEN · SMOKE
+  title:
+    ru: Времени в обрез
+    en: Running out of time
+  text:
+    ru: В темноте Рутс натыкается на запертую стену бочек. Сквозь щели уже просачивается дым; Флавиус зовёт его
+      обратно.
+    en: In the dark, Roots finds only a wall of barrels. Smoke is seeping through the cracks; Flavius calls him
+      back.
+  left:
+    text:
+      ru: Вернуться к пивной бочке
+      en: Return to the beer barrel
+    to: s08
+  right:
+    text:
+      ru: Продолжать искать выход
+      en: Keep searching
+    to: end07
+  imageAsset: den-cellar
+s08:
+  place:
+    ru: Пивная бочка
+    en: The beer barrel
+  chapter:
+    ru: ГЛАВА ВОСЬМАЯ · ПОБЕГ
+    en: CHAPTER EIGHT · ESCAPE
+  title:
+    ru: Последний глоток?
+    en: A last drink?
+  text:
+    ru: Рутс ныряет в бочку, Флавиус бросается ему на помощь и падает следом. Пиво остаётся пивом. Рутс ликует,
+      будто проклятие снято; Флавиус замечает, что оно может просто не действовать на пиво.
+    en: Roots dives into the barrel. Flavius tries to help and falls in after him. The beer stays beer. Roots
+      rejoices that the curse is lifted; Flavius suggests it may simply not affect beer.
+  next: s08a
+  imageAsset: beer-barrel
+s08a:
+  place:
+    ru: Тайный ход
+    en: The secret passage
+  chapter:
+    ru: ГЛАВА ВОСЬМАЯ · ТЬМА
+    en: CHAPTER EIGHT · DARKNESS
+  title:
+    ru: Под дном
+    en: Beneath the barrel
+  text:
+    ru: Огонь стихает; пивная бочка разваливается. Филирт подаёт знак из другой бочки в углу. Рутс следует за ним
+      и втягивает Флавиуса в скрытый ход. В темноте студент соскальзывает вниз, прямо в сточную канаву.
+    en: The fire dies down and the beer barrel falls apart. Filirt signals from another barrel in the corner.
+      Roots follows him and pulls Flavius into a hidden passage. In the darkness the student slips and tumbles
+      into a drainage channel.
+  next: s09
+  imageAsset: secret-passage
+s09:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · ПОД ЗЕМЛЁЙ
+    en: CHAPTER NINE · UNDERGROUND
+  title:
+    ru: Знакомый голос
+    en: A familiar voice
+  text:
+    ru: "Блуждая в стоках, друзья слышат кого-то впереди и прячутся. Из темноты появляется хозяин притона, брат
+      Сальве: он тащит раненого Конрада. Флавиус узнаёт его голос."
+    en: Lost in the drains, the friends hear someone ahead and hide. The den’s owner, Brother Salve, emerges from
+      the darkness, dragging an injured Conrad. Flavius recognises his voice.
+  left:
+    text:
+      ru: Остаться и наблюдать за Сальве
+      en: Stay and watch Salve
+    to: s09a
+  right:
+    text:
+      ru: Остаться в укрытии
+      en: Remain hidden
+    to: d09
+  imageAsset: sewers
+d09:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · УКРЫТИЕ
+    en: CHAPTER NINE · HIDING
+  title:
+    ru: Ближе, чем кажется
+    en: Closer than he seems
+  text:
+    ru: "Конрад стонет, а Флавиус беспокоится за него. В тоннеле слышны шаги и видны факелы: кто-то идёт со
+      стороны притона."
+    en: Conrad groans, and Flavius is concerned for him. Footsteps and torches approach through the tunnel from
+      the direction of the den.
+  left:
+    text:
+      ru: Остаться и выяснить, кто идёт
+      en: Stay and see who is coming
+    to: s09a
+  right:
+    text:
+      ru: Убежать другим тоннелем
+      en: Flee down another tunnel
+    to: end09
+  imageAsset: sewers
+s09a:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · ПАТРУЛЬ
+    en: CHAPTER NINE · THE PATROL
+  title:
+    ru: Патруль в стоках
+    en: A patrol in the drains
+  text:
+    ru: Из тоннеля, ведущего к сгоревшему притону, приближаются солдаты с факелами. Они преследуют сбежавших после
+      пожара и замечают Конрада. Их командир представляется капитаном Альварсом и требует выдать
+      разыскиваемого альбиорца. Сальве заслоняет раненого, настаивая, что тому нужен лекарь; Рутс и Флавиус
+      всё ещё прячутся.
+    en: Torch-bearing soldiers approach through the tunnel from the burned den. They are pursuing those who
+      escaped the fire and spot Conrad. Their commander introduces himself as Captain Alvars and demands the
+      wanted Albiorean. Salve shields the wounded man, insisting he needs a physician; Roots and Flavius
+      remain hidden.
+  next: s09bluff
+  imageAsset: sewers
+s09b:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · ТАЙНА
+    en: CHAPTER NINE · THE SECRET
+  title:
+    ru: Брат Сальве
+    en: Brother Salve
+  text:
+    ru: "Сальве объясняет: Конрада укусили, и теперь тот превращается. Вампир уводит его к своему ковену, а
+      Флавиус обещает хранить тайну. Рутс с горечью думает о своей роли в судьбе Конрада."
+    en: Salve explains that Conrad was bitten and is now transforming. The vampire takes him to his coven, and
+      Flavius promises to keep the secret. Roots bitterly reflects on his part in Conrad’s fate.
+  next: s09exit
+  imageAsset: sewers
+end04:
+  title:
+    ru: Дверь перед носом
+    en: The door closes
+  text:
+    ru: Поспешный уход вызывает переполох. Людвин больше не желает говорить с гостями, и друзья покидают общину
+      без ответа. На улице Рутс решает искать спасения от долга за городом.
+    en: Their hurried departure causes a commotion. Ludwin will no longer speak to his visitors, and the friends
+      leave without answers. In the street, Roots decides to escape his debt by leaving town.
+  endingKind: alternative
+end05:
+  title:
+    ru: Счёт в переулке
+    en: A debt in the alley
+  text:
+    ru: "Без Флавиуса и Конрада Рутс не успевает уйти далеко: Лайво находит его за соседним поворотом. Кредиторы
+      удерживают должника, пока тот не соглашается отработать испорченный сальдж."
+    en: "Without Flavius and Conrad, Roots does not get far: Laivo finds him around the next corner. The creditors
+      hold their debtor until he agrees to work off the ruined saldj."
+  endingKind: alternative
+end06:
+  title:
+    ru: Неудачный выход
+    en: An unfortunate exit
+  text:
+    ru: Стража хватает выбежавшего из притона Рутса вместе с другими посетителями. Его объяснения о вине и демоне
+      никого не убеждают; вместо ответов ему достаётся камера для допроса.
+    en: The guards seize Roots as he runs out with the other patrons. His explanations about wine and a demon
+      convince no one; instead of answers, he finds himself in an interrogation cell.
+  endingKind: alternative
+end07:
+  title:
+    ru: Дым в подвале
+    en: Smoke in the cellar
+  text:
+    ru: Рутс слишком долго ищет выход. Дым заполняет подвал раньше, чем он успевает вернуться к бочке. Флавиус
+      зовёт друга, но в темноте его уже не видно.
+    en: Roots searches for an exit too long. Smoke fills the cellar before he can reach the barrel. Flavius calls
+      for his friend, but can no longer see him in the dark.
+  endingKind: alternative
+end09:
+  title:
+    ru: Тёмный лабиринт
+    en: A dark labyrinth
+  text:
+    ru: Рутс увлекает Флавиуса в незнакомый тоннель. Они выбираются из стоков лишь под утро, потеряв Сальве и
+      Конрада. Узнать, что стало с новым знакомым, им уже не удаётся.
+    en: Roots pulls Flavius into an unfamiliar tunnel. They escape the drains only by morning, having lost Salve
+      and Conrad. They never learn what happened to their new acquaintance.
+  endingKind: alternative
+m10:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · СТАРЫЙ ДРУГ
+    en: CHAPTER ДЕСЯТАЯ · AN OLD FRIEND
+  title:
+    ru: Встреча на рынке
+    en: Meeting at the market
+  text:
+    ru: "Уно сопровождает Мири на рынок за продуктами для герцогской кухни. Услышав шум за мусорной кучей,
+      художник находит Рутса и Флавиуса, только что выбравшихся из стоков. Уно знает обоих по университету.
+      Мири не разыскивают: она уходит домой с покупками, а Уно остаётся поговорить с друзьями."
+    en: "Uno accompanies Miri to the market for supplies for the duke’s kitchen. Hearing a noise behind a rubbish
+      heap, the artist finds Roots and Flavius just emerging from the drains. Uno knows them both from
+      university. Miri is not wanted: she takes the purchases home while Uno stays to talk to his friends."
+  next: m10a
+  checkpoint: true
+  imageAsset: market
+m10a:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · РОЗЫСК
+    en: CHAPTER ДЕСЯТАЯ · WANTED
+  title:
+    ru: Знакомые лица
+    en: Familiar faces
+  text:
+    ru: "Уно показывает друзьям розыскные листки: на них изображены Харсараш, его спутники, а также Рутс и
+      Флавиус. Уно и Мири в розыске нет, но Уно видит, что друзьям опасно оставаться на людном рынке."
+    en: Uno shows his friends the wanted posters, depicting Harasarash and his companions as well as Roots and
+      Flavius. Neither Uno nor Miri is wanted, but Uno sees that his friends are in danger on the crowded
+      market.
+  left:
+    text:
+      ru: Предостеречь Уно и держаться вместе
+      en: Warn Uno and stay together
+    to: m10meeting
+  right:
+    text:
+      ru: Отвлечь внимание от друзей
+      en: Draw attention away from the others
+    to: a10
+  checkpoint: false
+  keyChoice: true
+  imageAsset: market
+a10:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · СУМАТОХА
+    en: CHAPTER ДЕСЯТАЯ · CONFUSION
+  title:
+    ru: Чужие глаза
+    en: Someone is watching
+  text:
+    ru: Рутс громко заговаривает с ближайшим торговцем, закрывая друзей от взглядов. Тот узнаёт одного из
+      разыскиваемых и зовёт стражника. Уно ещё рядом, но расстояние до патруля сокращается.
+    en: Roots loudly addresses a nearby merchant, shielding his friends from view. The merchant recognises one of
+      the wanted men and calls a guard. Uno is still close, but the patrol is closing in.
+  left:
+    text:
+      ru: Подать друзьям знак и отступить вместе
+      en: Signal the friends and withdraw together
+    to: m10meeting
+  right:
+    text:
+      ru: Увести патруль за собой
+      en: Lead the patrol away
+    to: a10b
+  checkpoint: false
+  imageAsset: market
+a10b:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · ЦЕНА ОТВЛЕЧЕНИЯ
+    en: CHAPTER ДЕСЯТАЯ · THE PRICE OF A DISTRACTION
+  title:
+    ru: Поворот за угол
+    en: Around the corner
+  text:
+    ru: Патруль следует за Рутсом. Друзья видят, куда он свернул, но они уже почти скрылись в толпе. Можно
+      вернуться к ним или продолжить отвлекать стражу.
+    en: The patrol follows Roots. His friends see where he turned, but they are nearly lost in the crowd. He can
+      rejoin them or continue drawing the guards away.
+  left:
+    text:
+      ru: Вернуться к друзьям
+      en: Return to the friends
+    to: m10meeting
+  right:
+    text:
+      ru: Продолжить уводить стражу
+      en: Keep leading the guards away
+    to: end10
+  checkpoint: false
+  imageAsset: market
+m11:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПОВОЗКА
+    en: CHAPTER ОДИННАДЦАТАЯ · THE WAGON
+  title:
+    ru: Между двумя отрядами
+    en: Between two detachments
+  text:
+    ru: Впереди повозки выстраиваются солдаты Ордена с щитами и арбалетами; позади дорогу перекрывают стража и
+      второй отряд инквизиции. Уно оказался рядом с друзьями и может попасть под выстрелы, хотя его не
+      разыскивают. Из задней двери Раварта зовёт всех троих внутрь, чтобы они не остались между отрядами.
+    en: Order soldiers with shields and crossbows form up ahead of the wagon; guards and a second Inquisition
+      detachment block the road behind it. Uno is beside his friends and could be caught in the shooting,
+      though he is not wanted. From the rear door Ravarta beckons all three inside so they will not be caught
+      between the detachments.
+  checkpoint: false
+  left:
+    text:
+      ru: Укрыться с друзьями в повозке
+      en: Take shelter in the wagon with your friends
+    to: m11inside
+  right:
+    text:
+      ru: Попытаться увести друзей с площади
+      en: Try to lead your friends off the square
+    to: m11detour
+  imageAsset: market
+m11a:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · РАНЕНИЕ
+    en: CHAPTER ОДИННАДЦАТАЯ · THE INJURY
+  title:
+    ru: Рука художника
+    en: An artist’s hand
+  text:
+    ru: Уно лежит без сознания со сломанной рукой; Флавиус пытается остановить кровь. Рутс пятится от страшной
+      раны и натыкается на прохожего. Это Филирт, с которым они потеряли друг друга в подземном ходе после
+      пожара в притоне. «Сбежать из горящего притона, чтобы попасть в горящую повозку, — это уметь надо», —
+      замечает демон.
+    en: Uno lies unconscious with a broken arm; Flavius tries to stop the bleeding. Roots backs away from the
+      terrible wound and bumps into a passerby. It is Filirt, whom they lost in the passage after the den
+      fire. “Escaping a burning den only to end up in a burning wagon takes talent,” the demon remarks.
+  left:
+    text:
+      ru: Попросить Филирта помочь донести Уно
+      en: Ask Filirt to help carry Uno
+    to: m12
+  right:
+    text:
+      ru: Попросить Филирта отвлечь преследователей
+      en: Ask Filirt to distract the pursuers
+    to: a11
+  checkpoint: false
+  imageAsset: market
+a11:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПРОСЬБА
+    en: CHAPTER ОДИННАДЦАТАЯ · A REQUEST
+  title:
+    ru: Демонские услуги
+    en: A demon’s services
+  text:
+    ru: "Филирт не торопится соглашаться: если он уйдёт отвлекать преследователей, Флавиусу и Рутсу придётся нести
+      Уно вдвоём. Художник стонет при малейшем движении."
+    en: "Filirt is in no hurry to agree: if he distracts the pursuers, Flavius and Roots must carry Uno alone. The
+      artist groans at the slightest movement."
+  left:
+    text:
+      ru: Попросить помочь с носилками
+      en: Ask for help carrying him
+    to: m12
+  right:
+    text:
+      ru: Принять помощь с погоней
+      en: Accept help with the pursuit
+    to: end11
+  checkpoint: false
+  imageAsset: market
+m12:
+  place:
+    ru: Дом Мири
+    en: Miri’s home
+  chapter:
+    ru: ГЛАВА ДВЕНАДЦАТАЯ · ПОСЛЕ ПОГОНИ
+    en: CHAPTER ДВЕНАДЦАТАЯ · AFTER THE CHASE
+  title:
+    ru: Помощь без сделки
+    en: Help without a bargain
+  text:
+    ru: "Рутс в отчаянии обещает Филирту любую услугу. Демон предупреждает: обещание демону может стать договором,
+      и велит забрать слова назад. Услышав, что Рутс боится за друзей, а не за себя, Филирт помогает им
+      добраться до дома Мири."
+    en: In desperation Roots promises Filirt any favour. The demon warns that a promise to a demon can become a
+      contract and tells him to take it back. Hearing that Roots fears for his friends rather than himself,
+      Filirt helps them reach Miri’s house.
+  next: m12care
+  checkpoint: true
+  imageAsset: miri-house
+m14:
+  place:
+    ru: Улицы Бартеймера
+    en: The streets of Bartheimer
+  chapter:
+    ru: ГЛАВА ЧЕТЫРНАДЦАТАЯ · ПОИСКИ
+    en: CHAPTER ЧЕТЫРНАДЦАТАЯ · THE SEARCH
+  title:
+    ru: Лекарь и стража
+    en: A physician and the guards
+  text:
+    ru: На рассвете Рутс и Флавиус отправляются за помощью. Их разыскивают, а незнакомый лекарь может сообщить о
+      них властям. Уно тем временем ждёт дома.
+    en: At dawn Roots and Flavius set out for help. They are wanted, and an unfamiliar physician might report
+      them. Meanwhile, Uno is waiting at home.
+  left:
+    text:
+      ru: Расспросить осторожно и двигаться вместе
+      en: Ask discreetly and stay together
+    to: m15
+  right:
+    text:
+      ru: Разделиться, чтобы быстрее найти лекаря
+      en: Split up to find a physician faster
+    to: a14
+  checkpoint: false
+  imageAsset: dawn-street
+a14:
+  place:
+    ru: Улицы Бартеймера
+    en: The streets of Bartheimer
+  chapter:
+    ru: ГЛАВА ЧЕТЫРНАДЦАТАЯ · ПОИСКИ
+    en: CHAPTER ЧЕТЫРНАДЦАТАЯ · THE SEARCH
+  title:
+    ru: Слишком много свидетелей
+    en: Too many witnesses
+  text:
+    ru: Рутс находит человека, готового подсказать дорогу к лекарю, но тот внимательно рассматривает его лицо и
+      объявление на стене. Флавиус ещё слышит друга из переулка.
+    en: Roots finds someone willing to direct him to a physician, but the stranger studies his face and the notice
+      on the wall. Flavius can still hear his friend from the alley.
+  left:
+    text:
+      ru: Отказаться от подсказки и вернуться к Флавиусу
+      en: Decline the directions and rejoin Flavius
+    to: m15
+  right:
+    text:
+      ru: Назвать адрес Мири и попросить прийти туда
+      en: Give Miri’s address and ask him to visit
+    to: end14
+  checkpoint: false
+  imageAsset: dawn-street
+m15:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ГЛАВА ПЯТНАДЦАТАЯ · РАЗЛУКА
+    en: CHAPTER ПЯТНАДЦАТАЯ · SEPARATED
+  title:
+    ru: Один во тьме
+    en: Alone in the dark
+  text:
+    ru: "Филирт встречает друзей у разбитой повозки и обещает отвести к знакомому, учившемуся врачевать. У входа в
+      катакомбы их перехватывают Лайво, Крышик и наёмники: узнав друзей на розыскных листках, кредиторы хотят
+      получить за них награду. Флавиуса хватают, а Рутс в панике бежит под землю."
+    en: "Filirt meets the friends at the wrecked wagon and offers to lead them to an acquaintance trained in
+      medicine. At the entrance to the catacombs Laivo, Kryshik and hired men intercept them: recognising the
+      friends from the wanted posters, the creditors hope to collect a reward. Flavius is seized and Roots
+      flees underground in panic."
+  next: m15chapel
+  checkpoint: true
+  imageAsset: underground
+m15a:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ГЛАВА ПЯТНАДЦАТАЯ · ЛЮДВИН
+    en: CHAPTER ПЯТНАДЦАТАЯ · LUDWIN
+  title:
+    ru: Неожиданная помощь
+    en: Unexpected help
+  text:
+    ru: "Из-за потайной двери выходит Людвин: пастырь слышал разговоры и знает выход из города. Рутс узнаёт, что
+      именно к нему вёл их Филирт: Людвин учился врачеванию. Харсарашу и его спутникам нужно бежать, а Уно и
+      Флавиусу — помощь."
+    en: "Ludwin emerges from a hidden door: the pastor overheard them and knows a way out of the city. Roots
+      realises Filirt had been leading them to Ludwin, who trained in medicine. Harasarash and his companions
+      need to escape, while Uno and Flavius need help."
+  left:
+    text:
+      ru: Попросить Людвина лечить Уно
+      en: Ask Ludwin to treat Uno
+    to: m16
+  right:
+    text:
+      ru: Сперва искать путь к Флавиусу
+      en: First find a way to Flavius
+    to: a15
+  checkpoint: false
+  imageAsset: underground
+a15:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ГЛАВА ПЯТНАДЦАТАЯ · ВЫБОР
+    en: CHAPTER ПЯТНАДЦАТАЯ · THE CHOICE
+  title:
+    ru: Долг перед обоими
+    en: A duty to both
+  text:
+    ru: "Людвин напоминает: состояние Уно может ухудшиться, пока они ищут Флавиуса. Он готов идти к раненому, если
+      Рутс покажет дорогу."
+    en: Ludwin points out that Uno’s condition may worsen while they search for Flavius. He is ready to see the
+      injured man if Roots shows him the way.
+  left:
+    text:
+      ru: Доверить Людвину Уно
+      en: Entrust Uno to Ludwin
+    to: m16
+  right:
+    text:
+      ru: Настаивать на поисках Флавиуса
+      en: Insist on searching for Flavius
+    to: end15
+  checkpoint: false
+  imageAsset: underground
+m16:
+  place:
+    ru: Дом Мири
+    en: Miri’s home
+  chapter:
+    ru: ГЛАВА ШЕСТНАДЦАТАЯ · ЛЕКАРЬ
+    en: CHAPTER ШЕСТНАДЦАТАЯ · THE PHYSICIAN
+  title:
+    ru: Саквояж Людвина
+    en: Ludwin’s medical bag
+  text:
+    ru: Людвин и Рутс вместе с Харсарашем, Ивором и Равартой идут через тайный ход в келье пастыря. На развилке
+      Людвин показывает троице выход из города. Раварта дарит Рутсу полено с маленьким огненным элементалем —
+      на крайний случай. Людвин направляется к Уно, а Рутс — искать Флавиуса.
+    en: Ludwin and Roots accompany Harasarash, Ivor and Ravarta through a hidden passage in the pastor’s cell. At
+      a junction Ludwin shows the trio a way out of the city. Ravarta gives Roots a log containing a small
+      fire elemental for an emergency. Ludwin goes to Uno, while Roots sets out to find Flavius.
+  next: m17
+  checkpoint: false
+  imageAsset: miri-house
+m17:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ГЛАВА СЕМНАДЦАТАЯ · ФЛАВИУС
+    en: CHAPTER СЕМНАДЦАТАЯ · FLAVIUS
+  title:
+    ru: Пока Рутс ищет друга
+    en: While Roots searches
+  text:
+    ru: "Тем временем Флавиус связан в имении Лайво. Узнав монаха на розыскном листке, Лайво пишет в инквизицию:
+      он задержал одного из предполагаемых сообщников Харсараша и хочет получить награду. Пока ждут ответа,
+      Крышик расспрашивает пленника о банде."
+    en: "Meanwhile Flavius is bound at Laivo’s estate. Recognising the monk from a wanted poster, Laivo writes to
+      the Inquisition: he has detained an alleged associate of Harasarash and wants the reward. While they
+      wait for a response, Kryshik questions the captive about the gang."
+  next: m17escape
+  checkpoint: false
+  imageAsset: estate
+m18:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ВОСЕМНАДЦАТАЯ · ВОЗВРАЩЕНИЕ
+    en: CHAPTER ВОСЕМНАДЦАТАЯ · THE RETURN
+  title:
+    ru: Старик в таверне
+    en: The old man in the tavern
+  text:
+    ru: "Рутс ищет имение Лайво, чтобы спасти Флавиуса, когда снова встречает Филирта. Демон приводит его в
+      заброшенный дом и даёт посмотреть в подзорную трубу: Флавиус сидит во дворе с инквизиторами, без пут и
+      стражи. Филирт предлагает вернуться туда, где началось проклятие, — в «Королевский Кабан»."
+    en: "Roots is searching for Laivo’s estate to rescue Flavius when he meets Filirt again. The demon leads him
+      into an abandoned house and lends him a spyglass: Flavius is sitting in a courtyard with inquisitors,
+      without bonds or a guard. Filirt suggests returning to where the curse began: the Royal Boar."
+  next: m18hunters
+  checkpoint: true
+  imageAsset: tavern-interior
+m18a:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ВОСЕМНАДЦАТАЯ · СУЩЕСТВО
+    en: CHAPTER ВОСЕМНАДЦАТАЯ · THE CREATURE
+  title:
+    ru: Когда гаснет свет
+    en: When the light fades
+  text:
+    ru: "Нищий подходит просить милостыню. Рутс пытается заговорить с ним; Йерон набрасывает сеть с серебром.
+      Старик шипит, светильники тускнеют, из тёмных углов тянутся чёрные руки. Талинес велит посетителям
+      уходить: подозрение подтвердилось, но существо всё ещё вырывается из сети."
+    en: "The beggar approaches to ask for alms. Roots tries to speak to him; Jeron casts the silvered net. The old
+      man hisses, the lamps dim, and black hands reach out from dark corners. Talines orders the patrons out:
+      the suspicion is confirmed, but the creature is still struggling in the net."
+  left:
+    text:
+      ru: Держаться рядом с охотниками
+      en: Stay close to the hunters
+    to: m19
+  right:
+    text:
+      ru: Попытаться отвлечь существо
+      en: Try to distract the creature
+    to: a18
+  checkpoint: false
+  imageAsset: tavern-interior
+a18:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ВОСЕМНАДЦАТАЯ · СТОЛКНОВЕНИЕ
+    en: CHAPTER ВОСЕМНАДЦАТАЯ · THE CONFRONTATION
+  title:
+    ru: Слишком близко
+    en: Too close
+  text:
+    ru: "Рутс привлекает внимание существа, но охотники теряют удобную позицию. Талинес велит ему отойти: ещё шаг
+      — и друзья окажутся между охотниками и добычей."
+    en: "Roots draws the creature’s attention, but the hunters lose their position. Talines tells him to step
+      back: one more step and the friends will be caught between hunters and prey."
+  left:
+    text:
+      ru: Отступить к охотникам
+      en: Fall back to the hunters
+    to: m19
+  right:
+    text:
+      ru: Продолжить отвлекать
+      en: Keep distracting it
+    to: end18
+  checkpoint: false
+  imageAsset: tavern-interior
+m19:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ДЕВЯТНАДЦАТАЯ · ПОСЛЕДСТВИЯ
+    en: CHAPTER ДЕВЯТНАДЦАТАЯ · AFTERMATH
+  title:
+    ru: Полено Раварты
+    en: Ravarta’s log
+  text:
+    ru: Существо разрывает сеть и разрастается во тьме. Рутс бросает в него подаренное Равартой полено; чудовище
+      отбрасывает его, но полено разбивается, и на свободу вырывается огненный элементаль. Свет отгоняет тени.
+      Схватка уничтожает существо, но огонь охватывает мебель и стены таверны.
+    en: The creature tears through the net and grows in the darkness. Roots throws Ravarta’s log at it; the
+      monster flings it aside, but the log breaks and releases the fire elemental. Its light drives back the
+      shadows. The struggle destroys the creature, but flames spread through the tavern’s furniture and walls.
+  next: m19payment
+  checkpoint: true
+  imageAsset: tavern-interior
+end10:
+  title:
+    ru: Патруль на хвосте
+    en: The patrol follows
+  text:
+    ru: Рутс уводит патруль от друзей, но сам оказывается окружён. Уно добирается прочь с остальными; студенту же
+      приходится объяснять стражникам свой портрет на розыскном листке.
+    en: Roots draws the patrol away from his friends, but is surrounded. Uno gets away with the others; Roots must
+      explain his wanted portrait to the guards.
+  endingKind: alternative
+end11:
+  title:
+    ru: Дорогое промедление
+    en: A costly delay
+  text:
+    ru: Без помощи Филирта друзья продвигаются слишком медленно. Уно теряет сознание, а городская стража находит
+      их раньше, чем они успевают добраться до Мири.
+    en: Without Filirt’s help, the friends move too slowly. Uno loses consciousness, and the city guard finds them
+      before they reach Miri.
+  endingKind: alternative
+end14:
+  title:
+    ru: Адрес для чужих ушей
+    en: An address overheard
+  text:
+    ru: Незнакомец действительно идёт к дому Мири — только приводит с собой стражу. Друзьям приходится бежать из
+      города, не дождавшись помощи для Уно.
+    en: The stranger does go to Miri’s house, but brings the guard with him. The friends must flee the city before
+      Uno can receive help.
+  endingKind: alternative
+end15:
+  title:
+    ru: Невозможный выбор
+    en: An impossible choice
+  text:
+    ru: Рутс долго ищет дорогу к Лайво, но к тому времени, как возвращается к Мири, рука Уно уже безнадёжно
+      воспалена. Художник выживает, однако больше не может держать кисть этой рукой.
+    en: Roots searches a long time for the way to Laivo. By the time he returns to Miri, Uno’s arm is hopelessly
+      infected. The artist survives but can no longer hold a brush in that hand.
+  endingKind: alternative
+end18:
+  title:
+    ru: Цена вмешательства
+    en: The cost of intervention
+  text:
+    ru: Пытаясь отвлечь существо, Рутс мешает охотникам нанести решающий удар. Тварь скрывается, а раненым
+      приходится отступить. Проклятие остаётся с Рутсом.
+    en: Trying to distract the creature, Roots prevents the hunters from striking. It escapes, and the wounded
+      must retreat. The curse remains with Roots.
+  endingKind: alternative
+f20:
+  place:
+    ru: Зал герцога
+    en: The duke’s hall
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВЫ 20–21
+    en: PART I · CHAPTERS 20–21
+  title:
+    ru: Новости для герцога
+    en: News for the duke
+  text:
+    ru: Тем временем Амон Ри приводит Флавиуса к герцогу. Они выясняют, что Уно и Мири пропали, и подозревают
+      похищение. Рутс ещё не знает об этом и вместе с охотниками направляется за обещанной наградой.
+    en: Meanwhile, Amon Ri takes Flavius to the duke. They learn that Uno and Miri are missing and suspect an
+      abduction. Roots does not know this yet and is on his way with the hunters to claim his promised reward.
+  next: f20visit
+  checkpoint: true
+  imageAsset: duke-hall
+f20visit:
+  place:
+    ru: Дом Мири
+    en: Miri’s home
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВА 21
+    en: PART I · CHAPTER 21
+  title:
+    ru: Записка в дверном косяке
+    en: A note in the doorframe
+  text:
+    ru: "По дороге к герцогу Рутс с охотниками видит разгромленный дом Мири. Приколотая ножом записка требует,
+      чтобы он пришёл один в имение Лайво: там держат Уно, Мири и Людвина. Рутс предлагает Талинесу свою долю
+      награды за помощь в их спасении."
+    en: On the way to the duke, Roots and the hunters find Miri’s house ransacked. A note pinned with a knife
+      demands that he come alone to Laivo’s estate, where Uno, Miri and Ludwin are held. Roots offers Talines
+      his share of the reward to help rescue them.
+  next: f20a
+  checkpoint: false
+  imageAsset: miri-house
+f20a:
+  place:
+    ru: Дом Мири
+    en: Miri’s home
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВА 21
+    en: PART I · CHAPTER 21
+  title:
+    ru: Нанять охотников
+    en: Hiring hunters
+  text:
+    ru: "Талинес предупреждает: охотники занимаются чудовищами, а не людьми, и спасение может навлечь на них гнев
+      властей. Но Рутс предлагает свою долю награды и просит помощи прямо сейчас."
+    en: Talines warns that the hunters deal with monsters, not people, and a rescue could bring the authorities’
+      wrath upon them. But Roots offers his share of the reward and asks for help now.
+  left:
+    text:
+      ru: Договориться с Талинесом о помощи
+      en: Arrange Talines’s help
+    to: f22
+  right:
+    text:
+      ru: Попросить герцогских людей действовать вместо охотников
+      en: Ask the duke’s men to act instead
+    to: d20
+  checkpoint: false
+  keyChoice: true
+  imageAsset: miri-house
+d20:
+  place:
+    ru: Зал герцога
+    en: The duke’s hall
+  chapter:
+    ru: ЧАСТЬ I · ВЫБОР
+    en: PART I · A CHOICE
+  title:
+    ru: Приказ или договор
+    en: Order or contract
+  text:
+    ru: Герцогские люди подчиняются своим начальникам и уже заняты поисками. Талинес готов выступить немедленно,
+      но не станет ждать, пока Рутс получит официальный приказ.
+    en: The duke’s men answer to their superiors and are already busy searching. Talines is ready to leave now,
+      but will not wait for Roots to obtain an official order.
+  left:
+    text:
+      ru: Заключить договор с охотниками
+      en: Make a deal with the hunters
+    to: f22
+  right:
+    text:
+      ru: Остаться и добиваться официального приказа
+      en: Stay and seek an official order
+    to: x20
+  checkpoint: false
+  imageAsset: duke-hall
+f22:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВЫ 22–24
+    en: PART I · CHAPTERS 22–24
+  title:
+    ru: Дом старого знакомого
+    en: An old acquaintance’s house
+  text:
+    ru: "Рутс приходит к воротам имения Лайво не один: Марву он представляет как нанятую чародейку. Стража
+      пропускает обоих к хозяину, несмотря на требование записки. Остальные охотники тем временем ищут другой
+      путь внутрь."
+    en: Roots comes to the gates of Laivo’s estate with Marva, whom he presents as a hired sorceress. Despite the
+      note’s demand, the guards admit them both. Meanwhile, the other hunters look for another way in.
+  next: f22library
+  checkpoint: false
+  imageAsset: estate
+f24:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВА 24
+    en: PART I · CHAPTER 24
+  title:
+    ru: Слишком много выходов
+    en: Too many exits
+  text:
+    ru: "Под имением несколько ходов. На поверхности уже появляются люди герцога. Охотники советуют уходить
+      вместе: борьба за каждый коридор не вернёт похищенных."
+    en: "Several passages run beneath the estate. The duke’s men are already appearing above ground. The hunters
+      advise leaving together: fighting over every passage will not bring the captives back."
+  left:
+    text:
+      ru: Следовать с охотниками
+      en: Follow the hunters
+    to: f25
+  right:
+    text:
+      ru: Попытаться убедить стражу продолжить поиски здесь
+      en: Try to persuade the guards to continue searching here
+    to: d24
+  checkpoint: false
+  imageAsset: estate
+d24:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ЧАСТЬ I · ПОГОНЯ
+    en: PART I · PURSUIT
+  title:
+    ru: Не те подозреваемые
+    en: The wrong suspects
+  text:
+    ru: Гвардейцы видят разгром и вооружённых людей. Они ещё не знают, кто здесь похититель, а кто пришёл на
+      помощь. Талинес зовёт Рутса обратно.
+    en: The guards see wreckage and armed people. They do not yet know who kidnapped the captives and who came to
+      help. Talines calls Roots back.
+  left:
+    text:
+      ru: Вернуться к охотникам
+      en: Return to the hunters
+    to: f25
+  right:
+    text:
+      ru: Сдаться и всё объяснить на месте
+      en: Surrender and explain everything here
+    to: x24
+  checkpoint: false
+  imageAsset: estate
+f25:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВА 25
+    en: PART I · CHAPTER 25
+  title:
+    ru: Под городом
+    en: Beneath the city
+  text:
+    ru: Тем временем похищенных ведут через катакомбы. На них нападает превращающийся Конрад и убивает одного из
+      наёмников. Мири добивается, чтобы ей развязали руки, и отказывается бросить обессиленного Людвина. Рутс
+      узнает о судьбе друзей лишь позднее.
+    en: Meanwhile, the captives are led through the catacombs. The transforming Conrad attacks them and kills one
+      of the hired men. Miri gets her hands untied and refuses to abandon the weakened Ludwin. Roots will
+      learn what happened to his friends only later.
+  next: f25journey
+  checkpoint: false
+  imageAsset: underground
+f2jail:
+  place:
+    ru: Городская тюрьма
+    en: The city prison
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 1–3
+    en: PART II · CHAPTERS 1–3
+  title:
+    ru: Другая сделка
+    en: A different bargain
+  text:
+    ru: "После бегства из имения Рутса и охотников задерживают. Капитан Альварс предъявляет полномочия инквизиции
+      и забирает Рутса из-под стражи. Но вместо свободы вывозит его связанным за город: ему нужна приманка для
+      Конрада, которого он хочет взять живым."
+    en: "After the escape from the estate, Roots and the hunters are detained. Captain Alvars produces Inquisition
+      authority and takes Roots into his custody. But instead of freeing him, he carries him bound outside the
+      city: he needs bait to capture Conrad alive."
+  next: f2trap
+  checkpoint: true
+  imageAsset: prison
+f2trap:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 3–4
+    en: PART II · CHAPTERS 3–4
+  title:
+    ru: Знакомое лицо
+    en: A familiar face
+  text:
+    ru: Альварс заставляет Рутса вывести Конрада к засаде в катакомбах. Студент обещает вампиру встречу с
+      Харсарашем, хотя знает, что там ждут вооружённые люди. Рутс понимает, что Конрада могут искалечить
+      серебряным оружием, но ослушаться капитана тоже опасно.
+    en: Alvars forces Roots to lead Conrad into an ambush in the catacombs. The student promises the vampire a
+      meeting with Harasarash, though he knows armed men are waiting. Roots knows the soldiers’ silver weapons
+      could maim Conrad, but disobeying the captain is dangerous too.
+  left:
+    text:
+      ru: Предупредить Конрада о засаде
+      en: Warn Conrad about the ambush
+    to: f2road
+  right:
+    text:
+      ru: Попытаться уговорить Конрада сдаться
+      en: Try to persuade Conrad to surrender
+    to: dtrap
+  checkpoint: false
+  imageAsset: underground
+dtrap:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ЧАСТЬ II · ЗАСАДА
+    en: PART II · THE AMBUSH
+  title:
+    ru: До первого шага
+    en: Before the first move
+  text:
+    ru: Конрад улавливает движение в темноте. Он ещё слушает Рутса, но люди Альварса вот-вот выдадут своё
+      присутствие.
+    en: Conrad senses movement in the dark. He is still listening to Roots, but Alvars’s men are about to give
+      themselves away.
+  left:
+    text:
+      ru: Сказать ему о засаде
+      en: Tell him about the ambush
+    to: f2road
+  right:
+    text:
+      ru: Продолжить убеждать сдаться
+      en: Keep urging him to surrender
+    to: xtrap
+  checkpoint: false
+  imageAsset: underground
+f2road:
+  place:
+    ru: Дорога в Феден
+    en: The road to Feden
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 5–6
+    en: PART II · CHAPTERS 5–6
+  title:
+    ru: Дорога после заката
+    en: The road after sunset
+  text:
+    ru: Рутс предупреждает Конрада о засаде. Тот решает продолжать путь, чтобы не выдать себя раньше времени.
+      Гвардейцы захватывают вампира сетью, но ему удаётся вырваться; он убивает Альварса и обращает остальных
+      в бегство. Рутс признаётся, что Харсараш ждёт у мельницы в Федене.
+    en: Roots warns Conrad about the ambush. Conrad keeps walking to avoid alerting the soldiers too soon. The
+      guards capture him in a net, but he breaks free, kills Alvars and drives the others off. Roots admits
+      that Harasarash is waiting at the mill in Feden.
+  next: f2roadneed
+  checkpoint: false
+  imageAsset: village
+f2mill:
+  place:
+    ru: Мельница Федена
+    en: The Feden mill
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 6–7
+    en: PART II · CHAPTERS 6–7
+  title:
+    ru: Неспокойная мельница
+    en: An uneasy mill
+  text:
+    ru: На старой мельнице Рутс и Конрад сталкиваются с духом мельника. Конрад хочет уйти; Рутс полагает, что
+      сможет добиться ответа, если потревожит духа.
+    en: At an old mill Roots and Conrad encounter the miller’s spirit. Conrad wants to leave; Roots believes he
+      can get an answer by provoking it.
+  left:
+    text:
+      ru: Попытаться разговорить духа
+      en: Try to draw the spirit out
+    to: f2unrest
+  right:
+    text:
+      ru: Сначала осмотреть путь наружу
+      en: First inspect the way outside
+    to: dmill
+  checkpoint: false
+  imageAsset: mill
+dmill:
+  place:
+    ru: Мельница Федена
+    en: The Feden mill
+  chapter:
+    ru: ЧАСТЬ II · МЕЛЬНИЦА
+    en: PART II · THE MILL
+  title:
+    ru: У воды
+    en: By the water
+  text:
+    ru: Снаружи темно; к мельнице могут прийти люди, заметившие шум. Изнутри слышен скрежет жерновов, а Конрад
+      зовёт Рутса поспешить.
+    en: It is dark outside; people who heard the noise may come to the mill. Millstones grind inside, and Conrad
+      calls for Roots to hurry.
+  left:
+    text:
+      ru: Вернуться и попытаться разобраться с духом
+      en: Return and try to deal with the spirit
+    to: f2unrest
+  right:
+    text:
+      ru: Увести Конрада от мельницы
+      en: Lead Conrad away from the mill
+    to: xmill
+  checkpoint: false
+  imageAsset: mill
+f2unrest:
+  place:
+    ru: Мельница Федена
+    en: The Feden mill
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 7–9
+    en: PART II · CHAPTERS 7–9
+  title:
+    ru: Шум на всю деревню
+    en: Noise enough for the village
+  text:
+    ru: "Рутс тревожит духа мельника, и мельница приходит в ярость: жернова вырываются с мест. Конрад тяжело ранен
+      и не может идти. На шум собирается вооружённое ополчение; Ивор и Раварта оказываются рядом и укрываются
+      вместе с ним в мельнице."
+    en: "Roots disturbs the miller’s spirit and the mill erupts: millstones tear loose. Conrad is badly hurt and
+      unable to walk. Armed villagers gather at the noise; Ivor and Ravarta arrive and take shelter with him
+      inside the mill."
+  next: f2buni
+  checkpoint: false
+  imageAsset: mill
+f2buni:
+  place:
+    ru: Кладбище Федена
+    en: Feden cemetery
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 9–10
+    en: PART II · CHAPTERS 9–10
+  title:
+    ru: Мёртвые и живые
+    en: The dead and the living
+  text:
+    ru: Рутс оставляет раненого Конрада под защитой Ивора и Раварты и направляется к кладбищу за помощью. Там он
+      встречает Буни и видит, как сектанты совершают обряд у старой могилы. Вскоре мертвецы поднимаются из
+      земли.
+    en: Roots leaves the wounded Conrad in Ivor and Ravarta’s care and goes towards the cemetery for help. There
+      he meets Buni and sees cultists performing a ritual at an old grave. Soon the dead rise from the earth.
+  next: f2buniwarning
+  checkpoint: false
+  imageAsset: cemetery
+f2plan:
+  place:
+    ru: Сад имения в Федене
+    en: The Feden manor garden
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 11–12
+    en: PART II · CHAPTERS 11–12
+  title:
+    ru: Под чужими окнами
+    en: Outside another’s window
+  text:
+    ru: Рутс снова встречает Талинеса и охотников возле имения в Федене. Охотников нанял герцог для спасения Уно и
+      Мири. Они заметили четырёх часовых в саду, но не знают, сколько людей находится внутри.
+    en: Roots meets Talines and the hunters again near the Feden manor. The duke has hired the hunters to rescue
+      Uno and Miri. They have spotted four guards in the garden, but do not know how many people are inside.
+  left:
+    text:
+      ru: Согласовать план с охотниками
+      en: Coordinate a plan with the hunters
+    to: f2filirt
+  right:
+    text:
+      ru: Попробовать разведать двор одному
+      en: Scout the yard alone
+    to: dplan
+  checkpoint: true
+  keyChoice: true
+  imageAsset: feden-estate
+dplan:
+  place:
+    ru: Сад имения в Федене
+    en: The Feden manor garden
+  chapter:
+    ru: ЧАСТЬ II · РАЗВЕДКА
+    en: PART II · RECONNAISSANCE
+  title:
+    ru: Цена самостоятельности
+    en: The cost of going alone
+  text:
+    ru: За забором движутся часовые. Рутс может вернуться к Талинесу с тем, что успел увидеть, или рискнуть
+      подобраться ближе к окну.
+    en: Guards move behind the fence. Roots can return to Talines with what he has seen, or risk creeping closer
+      to a window.
+  left:
+    text:
+      ru: Передать сведения охотникам
+      en: Bring the information to the hunters
+    to: f2filirt
+  right:
+    text:
+      ru: Подобраться к окну
+      en: Approach the window
+    to: xplan
+  checkpoint: false
+  imageAsset: feden-estate
+f2filirt:
+  place:
+    ru: Сад имения в Федене
+    en: The Feden manor garden
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 12–13
+    en: PART II · CHAPTERS 12–13
+  title:
+    ru: Опять Филирт
+    en: Filirt again
+  text:
+    ru: Филирт обещает тайно провести охотников в имение в обмен на обещание Рутса неделю не глупить. Сам Рутс
+      идёт к Лайво и сектантам через сад, чтобы отвлечь их, и выдаёт себя за желающего вступить в общину.
+    en: Filirt promises to lead the hunters secretly into the manor in exchange for Roots’ promise not to do
+      anything foolish for a week. Roots walks through the garden to distract Laivo and the cultists,
+      pretending he wants to join their congregation.
+  next: f2captives
+  checkpoint: false
+  imageAsset: feden-estate
+f2captives:
+  place:
+    ru: Подвал имения в Федене
+    en: The Feden manor cellar
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 13
+    en: PART II · CHAPTER 13
+  title:
+    ru: Внизу, в погребе
+    en: Down in the cellar
+  text:
+    ru: В погребе Уно и Мири пытаются помочь больному Людвину. Пастырь призывает стеклянного воина, который
+      пробивает путь через охрану. Услышав шаги в коридоре, пленники готовятся к новой схватке — но пришедшими
+      оказываются охотники Талинеса.
+    en: In the cellar Uno and Miri try to help the ailing Ludwin. The pastor calls forth a glass warrior who
+      fights through the guards. Hearing footsteps in the passage, the captives prepare for another fight, but
+      the newcomers are Talines’ hunters.
+  next: f2captivesrescue
+  checkpoint: false
+  imageAsset: feden-cellar
+f2ritual:
+  place:
+    ru: Обряд в имении
+    en: The manor initiation
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 14
+    en: PART II · CHAPTER 14
+  title:
+    ru: Девять клятв
+    en: Nine vows
+  text:
+    ru: Восьмой готов принять Рутса в секту и начинает обряд. У студента спрятаны нож и порошок Марвы, но вокруг
+      слишком много свидетелей. На столе стоит кубок сальджа.
+    en: The Eighth is prepared to admit Roots into the cult and begins the ritual. Roots has a hidden knife and
+      Marva’s powder, but there are too many witnesses. A cup of saldj stands on the table.
+  left:
+    text:
+      ru: Поддержать роль до удобного момента
+      en: Keep up the act until the right moment
+    to: f2wine
+  right:
+    text:
+      ru: Попробовать создать суматоху сейчас
+      en: Try to create a diversion now
+    to: dritual
+  checkpoint: false
+  keyChoice: true
+  imageAsset: initiation
+dritual:
+  place:
+    ru: Обряд в имении
+    en: The manor initiation
+  chapter:
+    ru: ЧАСТЬ II · ОБРЯД
+    en: PART II · THE RITUAL
+  title:
+    ru: Слишком рано
+    en: Too soon
+  text:
+    ru: Рутс нащупывает мешочек, но сектанты внимательно следят за каждым его движением. Восьмой ждёт, что
+      новообращённый продолжит обряд.
+    en: Roots feels for the pouch, but the cultists are watching his every move. The Eighth expects the initiate
+      to continue the ritual.
+  left:
+    text:
+      ru: Дождаться подходящего момента
+      en: Wait for a better moment
+    to: f2wine
+  right:
+    text:
+      ru: Бросить порошок немедленно
+      en: Throw the powder immediately
+    to: xritual
+  checkpoint: false
+  imageAsset: initiation
+f2wine:
+  place:
+    ru: Обряд в имении
+    en: The manor initiation
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 14
+    en: PART II · CHAPTER 14
+  title:
+    ru: Вода вместо яда
+    en: Water instead of poison
+  text:
+    ru: "Рутс выпивает сальдж на обряде. Напиток был отравлен, но способность Рутса обращает его в воду и спасает
+      ему жизнь. Чтобы сектанты не раскрыли обман, он изображает видения. Пока охотники выводят пленников,
+      снаружи начинается переполох: к дому идут мертвецы."
+    en: "Roots drinks the saldj during the ritual. It was poisoned, but his ability turns it into water and saves
+      his life. To keep the cultists from exposing his deception, he pretends to have visions. As the hunters
+      lead the captives away, a commotion begins outside: the dead are approaching the house."
+  next: f2escape
+  checkpoint: true
+  imageAsset: initiation
+f2escape:
+  place:
+    ru: Обряд в имении
+    en: The manor initiation
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 14–16
+    en: PART II · CHAPTERS 14–16
+  title:
+    ru: Выход сквозь дым
+    en: An exit through smoke
+  text:
+    ru: Рутс выбивает Восьмого из строя и использует порошок Марвы, чтобы скрыться. В дом уже ломятся мертвецы;
+      впереди знакомый спуск в катакомбы.
+    en: Roots incapacitates the Eighth and uses Marva’s powder to escape. The dead are breaking into the house;
+      ahead is a familiar descent into the catacombs.
+  left:
+    text:
+      ru: Искать выход через катакомбы
+      en: Seek a way out through the catacombs
+    to: f2pact
+  right:
+    text:
+      ru: Попробовать выбраться через окно
+      en: Try to escape through a window
+    to: descape
+  checkpoint: false
+  imageAsset: initiation
+descape:
+  place:
+    ru: Обряд в имении
+    en: The manor initiation
+  chapter:
+    ru: ЧАСТЬ II · ОСАДА
+    en: PART II · THE SIEGE
+  title:
+    ru: Окно на улицу
+    en: A window onto the street
+  text:
+    ru: Снаружи между домом и садом движутся мертвецы. Рутс может отступить к подземному ходу или попытаться
+      прорваться к забору.
+    en: Outside, the dead move between the house and the garden. Roots can retreat to the underground passage or
+      try to break through to the fence.
+  left:
+    text:
+      ru: Вернуться к спуску
+      en: Return to the descent
+    to: f2pact
+  right:
+    text:
+      ru: Прорваться через сад
+      en: Break through the garden
+    to: xescape
+  checkpoint: false
+  imageAsset: initiation
+f2pact:
+  place:
+    ru: Катакомбы Непогребателей
+    en: The Unburied catacombs
+  chapter:
+    ru: ЧАСТЬ II · ПЕРЕД ГЛАВОЙ 16
+    en: PART II · BEFORE CHAPTER 16
+  title:
+    ru: Чужая сделка
+    en: Someone else’s bargain
+  text:
+    ru: Тем временем мать Лайво помогает вызвать демона Листиса. Лайво хочет избавиться от сектантов и поймать
+      Рутса. Крышик пытается помешать сделке и случайно оглушает друга. Листис объявляет договор заключённым
+      без прямого согласия Лайво и даёт ему власть над теневыми существами. Рутс об этом не знает.
+    en: Meanwhile, Laivo’s mother helps summon the demon Listis. Laivo wants to drive out the cultists and capture
+      Roots. Kryshik tries to stop the bargain and accidentally knocks his friend unconscious. Listis declares
+      the deal made without Laivo’s direct consent and gives him power over shadow creatures. Roots does not
+      know any of this.
+  next: f2shadows
+  checkpoint: false
+  imageAsset: final-catacombs
+f2meeting:
+  place:
+    ru: Катакомбы Непогребателей
+    en: The Unburied catacombs
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 16
+    en: PART II · CHAPTER 16
+  title:
+    ru: Свет и тени
+    en: Light and shadows
+  text:
+    ru: В катакомбах Рутс натыкается на Крышика. Тот потерял Лайво и предлагает вместе найти пленников. Но проход
+      заполняют теневые руки, не решающиеся приблизиться к свету фонаря. Из темноты появляется сам Лайво.
+    en: In the catacombs Roots runs into Kryshik, who has lost Laivo and proposes finding the captives together.
+      But shadowy hands fill the passage, unable to approach the lantern’s light. Laivo himself emerges from
+      the dark.
+  next: f2lantern
+  checkpoint: false
+  imageAsset: final-catacombs
+f2fight:
+  place:
+    ru: Катакомбы Непогребателей
+    en: The Unburied catacombs
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 16
+    en: PART II · CHAPTER 16
+  title:
+    ru: Старые счёты
+    en: Old scores
+  text:
+    ru: Оставшись с Лайво один на один, Рутс первым наносит удар. Они дерутся; когда Рутс одолевает противника,
+      факелы меркнут. Теневые руки отрывают его от Лайво и прижимают к стене.
+    en: Alone with Laivo, Roots strikes first. They fight; when Roots gets the upper hand, the torches dim.
+      Shadowy hands pull him off Laivo and pin him to the wall.
+  next: canonEnd
+  checkpoint: false
+  imageAsset: final-catacombs
+canonEnd:
+  title:
+    ru: На этом история пока обрывается
+    en: The story stops here for now
+  text:
+    ru: "Рутс оказался во власти Лайво. Чем закончится их схватка, пока неизвестно: на этом месте заканчивается
+      доступный фрагмент истории."
+    en: "Roots is in Laivo’s power. How their fight ends remains unknown: this is where the available fragment of
+      the story stops."
+  endingKind: open
+x20:
+  title:
+    ru: Опоздавший приказ
+    en: An order too late
+  text:
+    ru: Пока Рутс добивается официальной помощи, след похищенных остывает. Герцогские люди отправляются на поиски,
+      но Рутс теряет время, которое уже не вернуть.
+    en: While Roots seeks official help, the captives’ trail grows cold. The duke’s men set out, but Roots has
+      lost time he cannot recover.
+  endingKind: alternative
+x24:
+  title:
+    ru: Объяснение под стражей
+    en: An explanation in custody
+  text:
+    ru: Стража задерживает Рутса до выяснения обстоятельств. Пока разбираются в разгроме имения, Лайво уезжает, а
+      путь похищенных теряется.
+    en: The guards hold Roots while they investigate. By the time they sort out the wrecked estate, Laivo is gone
+      and the captives’ trail has vanished.
+  endingKind: alternative
+xtrap:
+  title:
+    ru: Сорванная засада
+    en: The broken ambush
+  text:
+    ru: Конрад чувствует ловушку раньше, чем Рутс успевает договорить. Начинается драка; Рутс, оказавшийся между
+      обеими сторонами, не выбирается из катакомб.
+    en: Conrad senses the trap before Roots can finish. A fight breaks out; caught between both sides, Roots does
+      not escape the catacombs.
+  endingKind: alternative
+xmill:
+  title:
+    ru: Мимо Федена
+    en: Past Feden
+  text:
+    ru: Друзья уходят от мельницы, не найдя Харсараша. Рутс теряет след пленников, а Конрад скрывается до
+      рассвета; вскоре их дороги расходятся.
+    en: The companions leave the mill without finding Harasarash. Roots loses the captives’ trail, while Conrad
+      hides before dawn; soon their paths part.
+  endingKind: alternative
+xplan:
+  title:
+    ru: Окно с той стороны
+    en: The other side of the window
+  text:
+    ru: "За окном оказывается часовой. Поднятая им тревога срывает план охотников: пленников перевозят прежде, чем
+      они успевают проникнуть в дом."
+    en: "A guard stands on the other side of the window. The alarm ruins the hunters’ plan: the captives are moved
+      before they can enter the house."
+  endingKind: alternative
+xritual:
+  title:
+    ru: Неудачное представление
+    en: A performance cut short
+  text:
+    ru: Порошок замечают прежде, чем Рутс успевает бросить его. Сектанты связывают студента, и он уже не может
+      отвлечь их от поисков в доме.
+    en: The powder is spotted before Roots can throw it. The cultists bind him, and he can no longer distract them
+      from the search inside the house.
+  endingKind: alternative
+xescape:
+  title:
+    ru: Через сад
+    en: Through the garden
+  text:
+    ru: Рутс прорывается к забору, но мертвецы отрезают ему дорогу. Охотники уводят пленников по другому пути;
+      выбраться вместе с ними студенту не удаётся.
+    en: Roots pushes towards the fence, but the dead cut him off. The hunters lead the captives away by another
+      route; Roots cannot escape with them.
+  endingKind: alternative
+s04prep:
+  place:
+    ru: У стен монастыря
+    en: Outside the monastery
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · ПОДГОТОВКА
+    en: CHAPTER FOUR · PREPARATIONS
+  title:
+    ru: Два алых балахона
+    en: Two scarlet robes
+  text:
+    ru: "Рутс объясняет Флавиусу: пастырь обещает бесплатное первое посещение, но для службы нужны алые одежды.
+      Студент знает, где их раздобыть: монахи дадут некрашеные рясы за работу в саду, а лепестки митарсиса
+      помогут их покрасить."
+    en: "Roots explains to Flavius that the pastor offers a free first service, but scarlet robes are needed. The
+      student knows where to get them: monks will exchange uncoloured robes for garden work, and mitarsis
+      petals will dye them."
+  left:
+    text:
+      ru: Помочь в саду и покрасить рясы
+      en: Work in the garden and dye the robes
+    to: s04
+  right:
+    text:
+      ru: Поспрашивать об одежде у горожан
+      en: Ask townspeople about robes
+    to: d04prep
+  imageAsset: monastery
+d04prep:
+  place:
+    ru: Улица у катакомб
+    en: The street by the catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · ОДЕЖДА
+    en: CHAPTER FOUR · THE ROBES
+  title:
+    ru: Слишком приметная покупка
+    en: A conspicuous purchase
+  text:
+    ru: Торговка согласна продать красную ткань, но громко интересуется, зачем двум незнакомцам наряды общины.
+      Флавиус боится лишних расспросов, а у Рутса и так мало денег.
+    en: A merchant will sell them red cloth, but loudly asks why two strangers need the congregation’s clothes.
+      Flavius fears unwanted questions, and Roots has little money left.
+  left:
+    text:
+      ru: Отказаться и заработать рясы в саду
+      en: Decline and earn robes in the garden
+    to: s04
+  right:
+    text:
+      ru: Купить ткань и попросить торговку всё устроить
+      en: Buy the cloth and ask the merchant to arrange everything
+    to: endprep
+  imageAsset: catacomb-street
+endprep:
+  title:
+    ru: Несостоявшаяся служба
+    en: The service that never was
+  text:
+    ru: Торговка берёт деньги за ткань, но, узнав о драке в монастыре, отказывается представлять беглецов общине.
+      Флавиус возвращается к Одаллу и просит прощения; настоятель заставляет его остаться и восстанавливать
+      погреб. Рутс уезжает из города, пока его не нашли кредиторы. Без Флавиуса и денег он оставляет поиски
+      ответа на потом, так и не выяснив природу своей способности.
+    en: The merchant takes their money for cloth but refuses to introduce fugitives to the congregation after
+      hearing about the monastery fight. Flavius returns to apologise; Odall makes him stay and restore the
+      cellar. Roots leaves the city before the creditors find him. Without Flavius or money he puts off his
+      search, never discovering the nature of his ability.
+  endingKind: alternative
+s04c:
+  place:
+    ru: Улица у катакомб
+    en: The street by the catacombs
+  chapter:
+    ru: ГЛАВА ЧЕТВЁРТАЯ · РАЗГОВОР
+    en: CHAPTER FOUR · THE CONVERSATION
+  title:
+    ru: Совет пастыря
+    en: The pastor’s advice
+  text:
+    ru: "Людвин беседует с Рутсом наедине. Он сам искренне верит, что служит Владыке, хотя готовит вино из
+      концентрата. Пастырь предлагает несколько путей: отправиться за Пролив, спросить демона глупости Филирта
+      или разыскать других знатоков. На улице Рутс пересказывает это Флавиусу."
+    en: "Ludwin speaks with Roots privately. Though he makes wine from concentrate, he sincerely believes he
+      serves the Lord. The pastor suggests several paths: travel across the Strait, ask Filirt the demon of
+      foolishness, or seek other experts. Outside, Roots tells Flavius about the conversation."
+  next: s05
+  imageAsset: catacomb-street
+d05chase:
+  place:
+    ru: Улица у катакомб
+    en: The street by the catacombs
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · НА УЛИЦЕ
+    en: CHAPTER FIVE · IN THE STREET
+  title:
+    ru: Чужая помощь
+    en: A stranger’s help
+  text:
+    ru: Рутс кричит, что за ними гонятся вооружённые люди. Прохожие шарахаются в стороны; один собирается звать
+      стражу. Лайво уже проталкивается сквозь толпу, а Флавиус видит рядом узкий проулок.
+    en: Roots shouts that armed men are chasing them. Passersby scatter; one prepares to call the guard. Laivo is
+      already forcing his way through the crowd, and Flavius spots a narrow alley nearby.
+  left:
+    text:
+      ru: Уйти вместе с Флавиусом в проулок
+      en: Slip into the alley with Flavius
+    to: s05meet
+  right:
+    text:
+      ru: Дождаться стражи и обвинить Лайво
+      en: Wait for the guard and accuse Laivo
+    to: endchase
+  imageAsset: catacomb-street
+endchase:
+  title:
+    ru: Долг при свидетелях
+    en: A debt with witnesses
+  text:
+    ru: Лайво прячет нож прежде, чем подходят стражники, и показывает им свидетелей испорченного сальджа. Капитан
+      велит разбираться с долгом без драки, но записывает имя и постоялый двор Рутса. К вечеру кредиторы
+      находят его там, а разговор о проклятии так и не начинается.
+    en: Laivo hides his knife before the guards arrive and produces witnesses to the ruined saldj. The captain
+      orders them to settle the debt without fighting, but records Roots’ name and inn. By evening the
+      creditors find him there, and the conversation about his curse never begins.
+  endingKind: alternative
+s05meet:
+  place:
+    ru: Проулок Бартеймера
+    en: A Bartheimer alley
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · НЕЗНАКОМЕЦ
+    en: CHAPTER FIVE · A STRANGER
+  title:
+    ru: Дорогу преградили
+    en: The way is blocked
+  text:
+    ru: "Проулок заканчивается у двух дерущихся людей. Огромный бледный мужчина трясёт маленького человека в шляпе
+      и требует вернуть деньги, проигранные в кости. Рутс вежливо просит пропустить их. В ответ зажатый в
+      руках незнакомец кричит: «Братья, помогите!»"
+    en: The alley is blocked by two people fighting. A huge pale man shakes a little man in a hat and demands the
+      money he lost at dice. Roots politely asks them to move aside. The captive cries out, “Brothers, help
+      me!”
+  next: s05name
+  imageAsset: alley
+s05name:
+  place:
+    ru: Проулок Бартеймера
+    en: A Bartheimer alley
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · КОНРАД
+    en: CHAPTER FIVE · CONRAD
+  title:
+    ru: Не те братья
+    en: The wrong brothers
+  text:
+    ru: Верзила принимает Рутса с Флавиусом за сообщников шулера и представляется Конрадом Тесаком, обещая
+      наказать всех троих. Пока Рутс отвлекает его болтовнёй, человек в шляпе вырывается и убегает. Рутс
+      пытается проскочить следом, но Конрад хватает его за шиворот.
+    en: The giant mistakes Roots and Flavius for the cheat’s accomplices and introduces himself as Conrad the
+      Cleaver, promising to punish all three. While Roots distracts him with chatter, the man in the hat
+      breaks free and runs. Roots tries to follow, but Conrad grabs him by the collar.
+  next: s05confront
+  imageAsset: alley
+s05confront:
+  place:
+    ru: Проулок Бартеймера
+    en: A Bartheimer alley
+  chapter:
+    ru: ГЛАВА ПЯТАЯ · КРЕДИТОРЫ
+    en: CHAPTER FIVE · THE CREDITORS
+  title:
+    ru: Чей это должник?
+    en: Whose debtor is he?
+  text:
+    ru: "В проулок врываются Лайво и Крышик и требуют оставить Рутса им. Конраду не нравится, когда ему указывают;
+      он бросается с тесаком на Крышика и прогоняет обоих кредиторов. Затем поворачивается к Рутсу: шулер всё
+      ещё на свободе."
+    en: "Laivo and Kryshik burst into the alley and demand Roots for themselves. Conrad dislikes being ordered
+      around; he charges Kryshik with his cleaver and drives both creditors away. Then he turns back to Roots:
+      the cheat is still at large."
+  next: s05a
+  imageAsset: alley
+s06lead:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ПОИСКИ
+    en: CHAPTER SIX · THE SEARCH
+  title:
+    ru: Притон знакомого монаха
+    en: A monk’s familiar haunt
+  text:
+    ru: "Точных сведений о беглеце нет. Флавиус предлагает начать с портового притона «Злато Дышло»: там
+      собираются игроки, а хозяин брат Сальве, знакомый монаху через Одалла, может расспросить посетителей.
+      Это догадка, не найденный след. Конрад соглашается поискать там."
+    en: "They have no definite lead on the fugitive. Flavius suggests starting at the port den, the Golden Pole:
+      gamblers gather there, and its owner Brother Salve, whom the monk knows through Odall, can ask the
+      patrons. It is a guess, not a confirmed trail. Conrad agrees to look there."
+  next: s06
+  imageAsset: den
+s06cards:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ИГРА
+    en: CHAPTER SIX · THE GAME
+  title:
+    ru: Бесплатная партия
+    en: A free game
+  text:
+    ru: Пока Флавиус разговаривает с Сальве, Конрада отводит к своему столу воин в шипастых доспехах. Рутса
+      хватает за рукав пухлый человек в шляпе из переулка и ведёт к карточному столу. «Первую партию играем
+      без твоей ставки», — предлагает он. Рутс ещё не согласился играть.
+    en: While Flavius speaks to Salve, a warrior in spiked armour draws Conrad to his table. The plump man in a
+      hat from the alley takes Roots by the sleeve and leads him to a card table. “Your first game is without
+      a stake,” he offers. Roots has not agreed to play yet.
+  left:
+    text:
+      ru: Сыграть бесплатную партию
+      en: Play the free round
+    to: s06deal
+  right:
+    text:
+      ru: Попросить Флавиуса сначала узнать об игроке
+      en: Ask Flavius to find out about the gambler first
+    to: d06cards
+  imageAsset: den
+d06cards:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ПОДОЗРЕНИЕ
+    en: CHAPTER SIX · SUSPICION
+  title:
+    ru: Знакомая шляпа
+    en: A familiar hat
+  text:
+    ru: Флавиус пытается расспросить Сальве, но у стойки толпятся посетители. Игрок уверяет, что первая партия
+      ничего не стоит, и ждёт ответа. Конрад пока занят разговором с воином.
+    en: Flavius tries to ask Salve, but patrons crowd the counter. The gambler insists the first game costs
+      nothing and awaits an answer. Conrad is still talking to the warrior.
+  left:
+    text:
+      ru: Вернуться за стол и принять партию
+      en: Return to the table and play
+    to: s06deal
+  right:
+    text:
+      ru: Окликнуть Конрада и указать на игрока
+      en: Call Conrad and point out the gambler
+    to: endcards
+  imageAsset: den
+endcards:
+  title:
+    ru: Пустое место за столом
+    en: An empty seat at the table
+  text:
+    ru: Рутс окликает Конрада, но шум в притоне заглушает его. Игрок замечает знакомую фигуру раньше альбиорца и
+      исчезает в толпе. Конрад напрасно обыскивает зал, отказывается от дальнейшей помощи и уходит вместе с
+      новыми нанимателями. Денег на долг у Рутса так и нет.
+    en: Roots calls Conrad, but the noise in the den drowns him out. The gambler spots the familiar figure first
+      and disappears into the crowd. Conrad searches the room in vain, refuses further help, and leaves with
+      his new employers. Roots still has no money for his debt.
+  endingKind: alternative
+s06deal:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ПЕРВАЯ ПАРТИЯ
+    en: CHAPTER SIX · THE FIRST GAME
+  title:
+    ru: Семь золотых
+    en: Seven gold coins
+  text:
+    ru: "Рутс играет впервые и выигрывает десять серебряных: соперник будто нарочно отдаёт хорошие карты.
+      «Следующая партия на имена, а третья — на семь золотых», — обещает незнакомец. Семь золотых хватило бы
+      отдать Лайво долг."
+    en: "Roots plays for the first time and wins ten silver coins: his opponent seems to give up good cards on
+      purpose. “The next game is for our names, and the third for seven gold,” the stranger promises. Seven
+      gold would cover Roots’ debt to Laivo."
+  left:
+    text:
+      ru: Сыграть на имя
+      en: Play for the name
+    to: s06identity
+  right:
+    text:
+      ru: Забрать серебро и закончить игру
+      en: Take the silver and stop playing
+    to: d06name
+  imageAsset: den
+d06name:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ПРЕДЛОЖЕНИЕ
+    en: CHAPTER SIX · THE OFFER
+  title:
+    ru: Сомнительная удача
+    en: Suspicious luck
+  text:
+    ru: «Боишься назвать имя? Тогда семь золотых останутся у меня», — улыбается игрок. Рутс может ещё согласиться
+      или уйти с серебром, не узнав, кто перед ним.
+    en: “Afraid to give your name? Then the seven gold stays with me,” the gambler smiles. Roots can still agree
+      or leave with the silver, never learning who the stranger is.
+  left:
+    text:
+      ru: Всё же сыграть на имя
+      en: Play for the name after all
+    to: s06identity
+  right:
+    text:
+      ru: Оставить игру и найти Флавиуса
+      en: Leave the game and find Flavius
+    to: endnoidentity
+  imageAsset: den
+endnoidentity:
+  title:
+    ru: Серебро без имени
+    en: Silver without a name
+  text:
+    ru: "Рутс забирает серебро и уходит к Флавиусу. Прежде чем они успевают найти Конрада, посетители устремляются
+      к дверям: снаружи инквизиция. Друзья выходят с толпой и уходят из портового района. Игрок остаётся для
+      Рутса незнакомцем, а серебра недостаточно, чтобы расплатиться с Лайво."
+    en: "Roots takes the silver and rejoins Flavius. Before they can find Conrad, patrons rush to the doors: the
+      Inquisition is outside. The friends leave with the crowd and get away from the harbour. The gambler
+      remains a stranger to Roots, and the silver is not enough to repay Laivo."
+  endingKind: alternative
+s06identity:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ИМЯ
+    en: CHAPTER SIX · THE NAME
+  title:
+    ru: Имя в награду
+    en: A name as a prize
+  text:
+    ru: Рутс снова выигрывает. «Ты проиграл. Как тебя зовут?» — спрашивает он. «Среди людей меня называют
+      Филиртом», — отвечает игрок. «Демон глупости? Докажи!» В этот миг подходит Конрад; на его глазах вместо
+      человека в шляпе сидит бородатый старик. Не узнав шулера, Конрад сообщает, что нашёл работу и больше не
+      нуждается в поисках. Когда он уходит, игрок снова принимает прежний вид.
+    en: Roots wins again. “You lost. What is your name?” he asks. “People call me Filirt,” the gambler replies.
+      “The demon of foolishness? Prove it!” Conrad approaches; before his eyes, the man in the hat becomes a
+      bearded old man. Failing to recognise the cheat, Conrad says he has found work and no longer needs the
+      search. Once he leaves, the gambler resumes his former appearance.
+  next: s06doubt
+  imageAsset: den
+s06doubt:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА ШЕСТАЯ · ДОКАЗАТЕЛЬСТВО
+    en: CHAPTER SIX · PROOF
+  title:
+    ru: Демон или фокусник?
+    en: Demon or trickster?
+  text:
+    ru: "«Одного преображения мало: вдруг ты просто колдун с иллюзией?» — возражает Рутс. «Пусть так», — отвечает
+      Филирт и собирает карты: третьей партии не будет. Рутс всё ещё не уверен, демон ли перед ним, но
+      вспоминает, что Людвин назвал Филирта среди тех, кто мог бы помочь с проклятием."
+    en: "“One transformation proves nothing: you could be a sorcerer with an illusion,” Roots objects. “If you say
+      so,” Filirt replies, gathering the cards: there will be no third game. Roots still does not know whether
+      he is a demon, but remembers Ludwin named Filirt as someone who might help with the curse."
+  next: s06a
+  imageAsset: den
+s07b:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ОСАДА
+    en: CHAPTER SEVEN · THE SIEGE
+  title:
+    ru: Демон не обещал
+    en: The demon made no promise
+  text:
+    ru: Рутс хватается за одежду Филирта и умоляет снять проклятие. Тот отвечает, что Рутс отказался от третьей
+      партии, и вырывается. Рутс уже готов предложить ему что угодно, но Ивор отвлекает друзей, а демон
+      исчезает на кухне. Снаружи поджигают стены.
+    en: Roots grabs Filirt’s clothes and begs him to lift the curse. The demon replies that Roots refused the
+      third game and pulls free. Roots is ready to offer anything, but Ivor distracts the friends and the
+      demon disappears into the kitchen. Outside, the walls are set alight.
+  left:
+    text:
+      ru: Искать за Филиртом выход через кухню
+      en: Follow Filirt towards the kitchen
+    to: s07fire
+  right:
+    text:
+      ru: Сначала помочь раненому Конраду
+      en: Help the wounded Conrad first
+    to: d07rescue
+  imageAsset: den
+d07rescue:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ОГОНЬ
+    en: CHAPTER SEVEN · FIRE
+  title:
+    ru: Кого вынести первым
+    en: Who gets out first
+  text:
+    ru: Раварта уже пытается поднять Конрада, но одна не справляется. Рутс тоже пробует сдвинуть огромного
+      альбиорца, однако тот слишком тяжёл. Ивор зовёт остальных в подвал. Можно поискать там выход и помощь
+      или рискнуть вынести Конрада через главный вход под обстрелом.
+    en: Ravarta is already trying to lift Conrad but cannot manage alone. Roots also tries to move the enormous
+      Albiorean, but he is too heavy. Ivor calls the others to the cellar. Roots can look for an exit and help
+      there or risk carrying Conrad through the main entrance under fire.
+  left:
+    text:
+      ru: Искать выход и помощь через кухню
+      en: Seek an exit and help through the kitchen
+    to: s07fire
+  right:
+    text:
+      ru: Попытаться вынести Конрада к выходу
+      en: Try carrying Conrad to the entrance
+    to: endrescue
+  imageAsset: den
+endrescue:
+  title:
+    ru: Под огнём у дверей
+    en: Under fire at the door
+  text:
+    ru: Рутс и Раварта добираются с Конрадом до заваленного входа, но стрелы заставляют их укрыться. Потолок
+      обрушивается прежде, чем они успевают вернуться к кухне. Флавиус зовёт друга из дыма, однако перебраться
+      через пламя уже не может.
+    en: Roots and Ravarta carry Conrad to the barricaded entrance, but arrows force them to take cover. The
+      ceiling collapses before they can return to the kitchen. Flavius calls for his friend through the smoke,
+      but can no longer cross the flames.
+  endingKind: alternative
+s07fire:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ПОЖАР
+    en: CHAPTER SEVEN · THE FIRE
+  title:
+    ru: За кухонной дверью
+    en: Beyond the kitchen door
+  text:
+    ru: "Пламя быстро охватывает притон. Харсараш кричит всем бежать в подвал. Рутс тянет Флавиуса на кухню: если
+      хозяин Сальве и Филирт исчезли там, рассуждают друзья, в подвале может быть тайный выход. За ними
+      устремляются остальные."
+    en: "Flames rapidly engulf the den. Harasarash shouts for everyone to get to the cellar. Roots pulls Flavius
+      towards the kitchen: if the owner Salve and Filirt disappeared that way, the friends reason, there may
+      be a secret exit below. The others follow."
+  next: s07a
+  imageAsset: den
+s07siege:
+  place:
+    ru: «Злато Дышло»
+    en: The Golden Pole
+  chapter:
+    ru: ГЛАВА СЕДЬМАЯ · ОСАДА
+    en: CHAPTER SEVEN · THE SIEGE
+  title:
+    ru: Сдаться или сгореть
+    en: Surrender or burn
+  text:
+    ru: "Большинство посетителей успело выбежать, но Рутс, Флавиус и Филирт остаются за стойкой вместе с Конрадом
+      и бандой. Снаружи инквизитор требует сложить оружие: здание обложено хворостом, и при отказе его
+      подожгут. Конрад заглядывает в окно и получает арбалетные болты в плечо."
+    en: "Most patrons have escaped, but Roots, Flavius and Filirt remain behind the bar with Conrad and the gang.
+      Outside, an inquisitor orders them to surrender their weapons: the building is surrounded with brushwood
+      and will be set alight if they refuse. Conrad looks out of the window and is hit in the shoulder by
+      crossbow bolts."
+  next: s07b
+  imageAsset: den
+m12care:
+  place:
+    ru: Дом Мири
+    en: Miri’s home
+  chapter:
+    ru: ГЛАВА ДВЕНАДЦАТАЯ · ПОСЛЕ ПОГОНИ
+    en: CHAPTER ДВЕНАДЦАТАЯ · AFTER THE CHASE
+  title:
+    ru: Ночь у Мири
+    en: A night at Miri’s
+  text:
+    ru: Мири укладывает Уно и оказывает ему первую помощь. Флавиус закрепляет повреждённую руку; художник приходит
+      в себя, но рана слишком серьёзна. Утром Мири нужно к герцогу на кухню, поэтому она просит друзей найти
+      лекаря, который не выдаст их инквизиции.
+    en: Miri lays Uno down and gives him first aid. Flavius splints the injured arm; the artist regains
+      consciousness, but the wound is serious. Miri must report to the duke’s kitchen in the morning, so she
+      asks the friends to find a physician who will not report them to the Inquisition.
+  next: m14
+  imageAsset: miri-house
+s09exit:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · ТАЙНА
+    en: CHAPTER NINE · THE SECRET
+  title:
+    ru: На поверхность
+    en: Back to the surface
+  text:
+    ru: "Сальве знает городские стоки и показывает друзьям путь к выходу у рынка. Сам он остаётся с Конрадом: тому
+      нужна помощь своего нового ковена. Рутс и Флавиус выбираются наружу одни, перепачканные и всё ещё
+      разыскиваемые."
+    en: Salve knows the city drains and points the friends towards an exit near the market. He stays with Conrad,
+      who needs help from his new coven. Roots and Flavius emerge alone, filthy and still wanted.
+  next: m10
+  imageAsset: sewers
+m11fall:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПОВОЗКА
+    en: CHAPTER ОДИННАДЦАТАЯ · THE WAGON
+  title:
+    ru: Последствия прыжка
+    en: The cost of the jump
+  text:
+    ru: Выпрыгнув из горящей повозки, Рутс с Флавиусом отделываются ушибами, но Уно падает неудачно. Его рука
+      повреждена, художник теряет сознание. Преследователи уже близко, и друзья не могут просто бросить его на
+      улице.
+    en: Jumping from the burning wagon leaves Roots and Flavius bruised, but Uno lands badly. His arm is injured
+      and he loses consciousness. The pursuers are close, and the friends cannot simply leave him in the
+      street.
+  next: m11a
+  imageAsset: market
+m15chapel:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ГЛАВА ПЯТНАДЦАТАЯ · РАЗЛУКА
+    en: CHAPTER ПЯТНАДЦАТАЯ · SEPARATED
+  title:
+    ru: Скрыться за алтарём
+    en: Behind the altar
+  text:
+    ru: Блуждая во тьме, Рутс попадает в часовню общины Людвина. Там прячутся Харсараш, Ивор и ослабевшая Раварта,
+      пережившие пожар повозки. Следом врываются Крышик с людьми. Рутс укрывается за алтарём, а Раварта пугает
+      преследователей огнём; они отступают.
+    en: Lost in the dark, Roots reaches Ludwin’s chapel. Harasarash, Ivor and the weakened Ravarta survived the
+      wagon fire and are hiding there. Kryshik and his men burst in behind him. Roots hides behind the altar
+      while Ravarta frightens the pursuers away with fire.
+  next: m15a
+  imageAsset: underground
+m17escape:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ГЛАВА СЕМНАДЦАТАЯ · ФЛАВИУС
+    en: CHAPTER СЕМНАДЦАТАЯ · FLAVIUS
+  title:
+    ru: Цена пленника
+    en: The captive’s price
+  text:
+    ru: "На письмо Лайво приезжает инквизитор Амон Ри. Он расспрашивает кредиторов и узнаёт Флавиуса: монах
+      находится под покровительством Первосвященника. Амон забирает его, обещая Лайво обратиться за наградой в
+      командорию, а затем предлагает Флавиусу работу при расследовании и везёт к герцогу."
+    en: Inquisitor Amon Ri comes in response to Laivo’s letter. He questions the creditors and recognises Flavius
+      as a monk under the High Priest’s protection. Amon takes him away, telling Laivo to claim the reward at
+      the commandery; he then offers Flavius work on the investigation and takes him towards the duke.
+  next: m18
+  imageAsset: estate
+m18questions:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ВОСЕМНАДЦАТАЯ · ВОЗВРАЩЕНИЕ
+    en: CHAPTER ВОСЕМНАДЦАТАЯ · THE RETURN
+  title:
+    ru: Вопросы охотника
+    en: The hunter’s questions
+  text:
+    ru: "Талинес расспрашивает Рутса, кого тот встретил или обидел перед проклятием. Тут в зале появляется слепой
+      нищий. Рутс узнаёт старика, с которого вчера сорвал шляпу. Талинес просит не подавать виду и велит
+      ученикам приготовить сеть и серебро: старик — подозреваемый, но охотник ещё не уверен."
+    en: "Talines asks Roots whom he met or offended before the curse. A blind beggar enters the room. Roots
+      recognises the old man whose hat he snatched yesterday. Talines tells him not to give anything away and
+      orders his apprentices to prepare a net and silver: the old man is a suspect, but the hunter is not yet
+      certain."
+  next: m18a
+  imageAsset: tavern-interior
+m19payment:
+  place:
+    ru: Двор у церкви
+    en: A courtyard by the church
+  chapter:
+    ru: ГЛАВА ДЕВЯТНАДЦАТАЯ · ПОСЛЕДСТВИЯ
+    en: CHAPTER ДЕВЯТНАДЦАТАЯ · AFTERMATH
+  title:
+    ru: Семь золотых
+    en: Seven gold coins
+  text:
+    ru: "Рутс, Филирт и охотники спасаются из горящей таверны через подвал. Филирт объясняет: проклятие снято лишь
+      частично, остаток должен затухнуть со временем. Снаружи Талинес соглашается отдать Рутсу семь золотых из
+      награды — столько он должен Лайво. Заметив людей кредитора, студент решает держаться рядом с
+      вооружёнными охотниками."
+    en: Roots, Filirt and the hunters escape the burning tavern through the cellar. Filirt explains that the curse
+      is only partly lifted and the rest should fade with time. Outside, Talines agrees to give Roots seven
+      gold coins from the reward, enough to repay Laivo. Spotting the creditor’s men, Roots stays near the
+      armed hunters.
+  next: f20
+  imageAsset: courtyard
+f22library:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВЫ 22–24
+    en: PART I · CHAPTERS 22–24
+  title:
+    ru: В библиотеке Лайво
+    en: In Laivo’s library
+  text:
+    ru: Лайво собирается сдать Рутса инквизиции, как раньше сдал Флавиуса. За окнами появляются люди герцога во
+      главе с Флавиусом. Во время суматохи Марва оглушает Лайво и Крышика; их связывают. Наёмники, не желая
+      воевать с властями, расторгают договор и уходят.
+    en: Laivo intends to hand Roots over to the Inquisition, as he did Flavius. Outside, the duke’s men arrive
+      with Flavius. In the confusion Marva knocks out Laivo and Kryshik, and they are bound. The mercenaries
+      refuse to fight the authorities, cancel their contract and leave.
+  next: f22trail
+  imageAsset: estate
+f22trail:
+  place:
+    ru: Имение Лайво
+    en: Laivo’s estate
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВЫ 22–24
+    en: PART I · CHAPTERS 22–24
+  title:
+    ru: След под домом
+    en: A trail beneath the house
+  text:
+    ru: "Талинес сообщает: пленников увели через катакомбы в деревню Феден. Охотники пытались пройти следом, но в
+      подземелье наткнулись на вампира. Теперь к дому приближаются люди герцога, а друзья ещё не спасены."
+    en: Talines reports that the captives were taken through the catacombs to Feden. The hunters tried to follow
+      but encountered a vampire underground. Now the duke’s men are approaching the house, and the captives
+      are still in danger.
+  next: f24
+  imageAsset: estate
+f25journey:
+  place:
+    ru: Катакомбы Бартеймера
+    en: The Bartheimer catacombs
+  chapter:
+    ru: ЧАСТЬ I · ГЛАВА 25
+    en: PART I · CHAPTER 25
+  title:
+    ru: Пленники в пути
+    en: Captives on the road
+  text:
+    ru: Лайво велел своим людям доставить пленников в загородное имение. Людвин болен и едва держится на ногах;
+      Уно и Мири помогают ему идти. Перенеся нападение Конрада в подземелье, они продолжают путь под охраной,
+      не зная, придёт ли Рутс.
+    en: Laivo ordered his men to take the captives to his country estate. Ludwin is ill and barely able to stand;
+      Uno and Miri help him walk. After Conrad’s attack underground, they continue under guard, not knowing
+      whether Roots will come.
+  next: f2jail
+  imageAsset: underground
+f2roadneed:
+  place:
+    ru: Дорога в Феден
+    en: The road to Feden
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 5–6
+    en: PART II · CHAPTERS 5–6
+  title:
+    ru: Ночная дорога
+    en: The night road
+  text:
+    ru: Рутс надеется заодно добраться до Федена и освободить друзей. Конрад рассчитывает, что некромант Харсараш
+      поможет ему справиться с превращением. Днём вампиру опасно путешествовать, и они ждут заката; его жажда
+      крови заставляет Рутса держаться настороже.
+    en: Roots hopes to reach Feden and free his friends. Conrad hopes the necromancer Harasarash can help him with
+      his transformation. Daylight makes travel dangerous for a vampire, so they wait for sunset; his thirst
+      for blood keeps Roots on edge.
+  next: f2estate
+  imageAsset: village
+f2estate:
+  place:
+    ru: Сад имения в Федене
+    en: The Feden manor garden
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 5–6
+    en: PART II · CHAPTERS 5–6
+  title:
+    ru: Хозяева в собственном доме
+    en: Strangers in their own house
+  text:
+    ru: Тем временем Лайво, Крышик и мать Лайво добираются до имения семьи в Федене. Там уже обосновались
+      девятиклятвенники. Их глава, называющий себя Восьмым, говорит о прежних делах с отцом Лайво и ведёт себя
+      как настоящий хозяин. Лайво приходится терпеть незваных гостей в своём доме.
+    en: Meanwhile Laivo, Kryshik and Laivo’s mother reach the family estate in Feden, only to find the Nine Vows
+      cult already established there. Its leader, the Eighth, speaks of dealings with Laivo’s father and
+      behaves as the true master. Laivo must tolerate these unwelcome guests in his own house.
+  next: f2mill
+  imageAsset: feden-estate
+f2buniwarning:
+  place:
+    ru: Кладбище Федена
+    en: Feden cemetery
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 9–10
+    en: PART II · CHAPTERS 9–10
+  title:
+    ru: Пустые могилы
+    en: Empty graves
+  text:
+    ru: Ткач Буни оказывается некромантом, знакомым Харсараша. Он видит, что мёртвых поднимает не он сам, и
+      боится, что инквизиция обвинит его. Рутс поднимает тревогу перед Лаэром, надеясь отвлечь ополчение от
+      мельницы; сам он выдаёт себя за сбежавшего Уно.
+    en: Buni the weaver is a necromancer acquainted with Harasarash. He sees that someone else is raising the dead
+      and fears the Inquisition will blame him. Roots warns Laer, hoping to divert the militia from the mill,
+      and claims to be the escaped Uno.
+  next: f2bunisplit
+  imageAsset: cemetery
+f2bunisplit:
+  place:
+    ru: Кладбище Федена
+    en: Feden cemetery
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВЫ 9–10
+    en: PART II · CHAPTERS 9–10
+  title:
+    ru: Путь к имению
+    en: The way to the manor
+  text:
+    ru: "Лаэр направляется защищать деревню и поручает Рутсу помочь жителям. Но студент ищет дорогу к имению
+      Нерингеров: там могут быть его друзья. Буни тем временем пытается остановить мертвецов на кладбище."
+    en: Laer goes to defend the village and orders Roots to help the inhabitants. Instead the student asks the way
+      to the Neringer estate, where his friends may be held. Meanwhile Buni tries to stop the dead at the
+      cemetery.
+  next: f2plan
+  imageAsset: cemetery
+f2captivesrescue:
+  place:
+    ru: Подвал имения в Федене
+    en: The Feden manor cellar
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 13
+    en: PART II · CHAPTER 13
+  title:
+    ru: Свои или чужие?
+    en: Friend or foe?
+  text:
+    ru: "При встрече охотники применяют порошок, и Мири поначалу принимает спасителей за врагов. Талинес
+      объясняет: их нанял герцог, а Рутс отвлекает сектантов наверху. Обратный путь оказался недоступен,
+      поэтому все вместе ищут другой выход."
+    en: The hunters use a powder on meeting them, and Miri initially mistakes the rescuers for enemies. Talines
+      explains that the duke hired them and Roots is distracting the cultists upstairs. Their way in is no
+      longer available, so they look for another exit together.
+  next: f2ritual
+  imageAsset: feden-cellar
+f2shadows:
+  place:
+    ru: Катакомбы Непогребателей
+    en: The Unburied catacombs
+  chapter:
+    ru: ЧАСТЬ II · ПЕРЕД ГЛАВОЙ 16
+    en: PART II · BEFORE CHAPTER 16
+  title:
+    ru: Плата за помощь
+    en: The price of help
+  text:
+    ru: "Листис исполняет желание Лайво по-своему: теперь за ним следуют теневые создания из Ятриса. Сделка
+      заключена, хотя Крышик пытался её сорвать. В подземелье Рутс ничего об этом не знает и ищет дорогу
+      наружу."
+    en: "Listis fulfils Laivo’s wish in his own way: shadow creatures from Yatris now follow him. The bargain
+      stands despite Kryshik’s attempt to stop it. Underground, Roots knows nothing of this and searches for a
+      way out."
+  next: f2meeting
+  imageAsset: final-catacombs
+f2lantern:
+  place:
+    ru: Катакомбы Непогребателей
+    en: The Unburied catacombs
+  chapter:
+    ru: ЧАСТЬ II · ГЛАВА 16
+    en: PART II · CHAPTER 16
+  title:
+    ru: Круг света
+    en: The circle of light
+  text:
+    ru: Рутс вызывает Лайво на обычную драку и отдаёт фонарь Крышику. Выйдя из круга света, он оказывается в руках
+      теней, которые подводят его к Лайво. Тот делает факелы ярче, и тени отступают; Крышик пользуется
+      моментом и убегает с фонарём.
+    en: Roots challenges Laivo to an ordinary fight and hands Kryshik the lantern. Stepping out of the light, he
+      is seized by shadows and brought to Laivo. Laivo brightens the torches and the shadows retreat; Kryshik
+      uses the moment to escape with the lantern.
+  next: f2fight
+  imageAsset: final-catacombs
+n03mock:
+  place:
+    ru: Винный погреб
+    en: The wine cellar
+  chapter:
+    ru: ГЛАВА ТРЕТЬЯ · ОДАЛЛ
+    en: CHAPTER THREE · ODALL
+  title:
+    ru: Неудачная шутка
+    en: A cruel joke
+  text:
+    ru: "Рутс требует прямого ответа и грозит испортить бочку. Одалл с притворным ужасом позволяет ему
+      прикоснуться к ней, а потом смеётся: бочка много лет как пуста. Флавиус тоже улыбается, поняв шутку.
+      Униженный Рутс, который пришёл просить о помощи, выходит из себя."
+    en: "Roots demands a straight answer and threatens to spoil a cask. Feigning alarm, Odall lets him touch it,
+      then laughs: the cask has been empty for years. Flavius smiles too when he understands the joke.
+      Humiliated after coming to ask for help, Roots loses his temper."
+  next: n04
+  imageAsset: cellar
+s09bluff:
+  place:
+    ru: Городская канализация
+    en: The city sewers
+  chapter:
+    ru: ГЛАВА ДЕВЯТАЯ · ПАТРУЛЬ
+    en: CHAPTER NINE · THE PATROL
+  title:
+    ru: Три вампира
+    en: Three vampires
+  text:
+    ru: "Альварс бросает Сальве серебряную монету; тот с шипением её роняет. Стражники понимают, что перед ними
+      вампир. Флавиус выходит из укрытия поприветствовать знакомого, и Сальве блефует: называет монаха недавно
+      обращённым вампиром, а Рутса, ещё прячущегося за ящиками, — третьим. Испуганный Альварс отводит людей за
+      подкреплением."
+    en: "Alvars tosses Salve a silver coin; he drops it with a hiss. The soldiers realise he is a vampire. Flavius
+      steps out to greet his acquaintance, and Salve bluffs: he calls the monk a newly turned vampire and
+      Roots, still behind the crates, a third. Frightened, Alvars withdraws his men to fetch reinforcements."
+  next: s09b
+  imageAsset: sewers
+m10meeting:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · СТАРЫЙ ДРУГ
+    en: CHAPTER ДЕСЯТАЯ · AN OLD FRIEND
+  title:
+    ru: Знакомые из притона
+    en: Familiar faces from the den
+  text:
+    ru: "Друзья отходят от доски и сталкиваются с Харсарашем, Ивором и Равартой: те тоже спаслись из горящего
+      притона и скрываются от розыска. Рутс просит Харсараша помочь с проклятием. Тот предлагает встретиться
+      позже у мельницы в Федене и приглашает всех троих уехать с бандой, предупреждая об опасности."
+    en: "The friends move away from the noticeboard and run into Harasarash, Ivor and Ravarta: they too escaped
+      the burning den and are hiding from the authorities. Roots asks Harasarash for help with the curse. He
+      suggests meeting later at the mill in Feden and invites all three to travel with the gang, warning it
+      may be dangerous."
+  next: m10depart
+  imageAsset: market
+m10depart:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ДЕСЯТАЯ · СТАРЫЙ ДРУГ
+    en: CHAPTER ДЕСЯТАЯ · AN OLD FRIEND
+  title:
+    ru: Не садясь в повозку
+    en: Without boarding the wagon
+  text:
+    ru: Флавиус отказывается ехать с разыскиваемой бандой. Уно предлагает друзьям укрыться у Мири; сам он не в
+      розыске, но не хочет бросать их одних. Подъезжает крытая повозка Харсараша, и банда уезжает. Трое идут к
+      дому Мири пешком; их путь случайно проходит рядом с повозкой.
+    en: Flavius refuses to ride with the wanted gang. Uno offers his friends shelter at Miri’s; he is not wanted,
+      but will not abandon them. Harasarash’s covered wagon arrives and the gang drives off. The three head
+      for Miri’s house on foot; their route happens to run beside the wagon.
+  next: m11
+  imageAsset: market
+m11detour:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПОВОЗКА
+    en: CHAPTER ОДИННАДЦАТАЯ · THE WAGON
+  title:
+    ru: Выход с площади
+    en: A way off the square
+  text:
+    ru: Рутс видит просвет между лавками и тянет друзей за собой, но солдаты уже перекрывают проход. Раварта всё
+      ещё держит дверцу открытой; можно вернуться или попробовать пробежать мимо стражи.
+    en: Roots sees a gap between the stalls and pulls his friends along, but soldiers are already blocking it.
+      Ravarta still holds the door open; they can return or try running past the guards.
+  left:
+    text:
+      ru: Вернуться и укрыться в повозке
+      en: Return and shelter in the wagon
+    to: m11inside
+  right:
+    text:
+      ru: Прорваться мимо стражи
+      en: Run past the guards
+    to: endwagon
+  imageAsset: market
+endwagon:
+  title:
+    ru: Площадь под стражей
+    en: The guarded square
+  text:
+    ru: Рутс бросается к проходу, но стражники хватают его и Флавиуса, узнав по листкам. Уно пытается объяснить,
+      что сам не разыскивается; его отпускают, но друзей уводят на допрос. Уно возвращается к Мири один, а
+      Рутсу приходится отвечать за связь с бандой Харсараша.
+    en: Roots runs for the gap, but guards recognise and seize him and Flavius. Uno tries to explain that he is
+      not wanted; he is released, but his friends are taken away for questioning. Uno returns to Miri alone,
+      while Roots must answer for his connection to Harasarash’s gang.
+  endingKind: alternative
+m11inside:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПОВОЗКА
+    en: CHAPTER ОДИННАДЦАТАЯ · THE WAGON
+  title:
+    ru: Ультиматум
+    en: The ultimatum
+  text:
+    ru: "Рутс втягивает Уно внутрь вслед за приглашением Раварты; Флавиус забирается следом. Инквизитор Лаэр
+      требует от банды сдаться и грозит поджечь повозку горящими стрелами. Харсараш вместо сдачи решает
+      прорываться: Ивор выдаёт Рутсу арбалет, а Флавиуса просит заряжать запасные."
+    en: "Roots pulls Uno inside at Ravarta’s invitation, and Flavius follows. Inquisitor Laer orders the gang to
+      surrender and threatens to set the wagon alight with flaming arrows. Harasarash decides to break through
+      instead: Ivor gives Roots a crossbow and asks Flavius to load the spares."
+  next: m11fire
+  imageAsset: market
+m11fire:
+  place:
+    ru: Рынок Бартеймера
+    en: Bartheimer market
+  chapter:
+    ru: ГЛАВА ОДИННАДЦАТАЯ · ПОВОЗКА
+    en: CHAPTER ОДИННАДЦАТАЯ · THE WAGON
+  title:
+    ru: Горящие стрелы
+    en: Flaming arrows
+  text:
+    ru: "Повозка мчится на строй солдат. С крыш летят горящие стрелы: Раварта гасит часть магией, но остальные
+      поджигают крышу. Рутс стреляет по рядам солдат, Флавиус подаёт заряженные арбалеты. Когда огонь
+      усиливается, Рутс выбивает заднюю дверь, и он с Флавиусом и Уно выпадает наружу перед столкновением
+      повозки с домом."
+    en: "The wagon charges the line of soldiers. Flaming arrows rain down from the rooftops: Ravarta extinguishes
+      some by magic, but others set the roof ablaze. Roots fires towards the soldiers while Flavius passes him
+      loaded crossbows. As the fire spreads, Roots forces open the rear door, and he, Flavius and Uno fall out
+      before the wagon crashes into a house."
+  next: m11fall
+  imageAsset: market
+m18hunters:
+  place:
+    ru: «Королевский Кабан»
+    en: The Royal Boar
+  chapter:
+    ru: ГЛАВА ВОСЕМНАДЦАТАЯ · ВОЗВРАЩЕНИЕ
+    en: CHAPTER ВОСЕМНАДЦАТАЯ · THE RETURN
+  title:
+    ru: Охотники и демон
+    en: Hunters and a demon
+  text:
+    ru: "В таверне сидят охотник Талинес и его ученики Марва и Йерон. Талинес узнаёт Филирта и встречает его
+      арбалетным болтом в дверной косяк: охотник не доверяет демону. Узнав о проклятии Рутса, он предлагает
+      поговорить: в городе уже несколько человек пострадали от похожих чар, и ему поручено найти причину."
+    en: "At the tavern sit the hunter Talines and his apprentices Marva and Jeron. Recognising Filirt, Talines
+      fires a crossbow bolt into the doorframe: he does not trust the demon. Hearing of Roots’ curse, he
+      offers to talk. Several people in the city have suffered similar spells, and he has been hired to find
+      the cause."
+  next: m18questions
+  imageAsset: tavern-interior

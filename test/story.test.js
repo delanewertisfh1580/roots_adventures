@@ -1,16 +1,26 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {story,checkpoints} from '../src/story.js';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadGameSource } from '../packages/game-registry/src/index.ts';
+const root = resolve(import.meta.dirname, '..');
+const gameRoot = resolve(root, 'games/roots-adventures');
+const game = loadGameSource({
+ manifest: readFileSync(resolve(gameRoot, 'game.yaml'), 'utf8'),
+ content: { 'content/scenes.yaml': readFileSync(resolve(gameRoot, 'content/scenes.yaml'), 'utf8') },
+ assetPaths: readdirSync(resolve(gameRoot, 'assets')).map(file => `assets/${file}`),
+});
+const { story, checkpoints } = { story: game.scenes, checkpoints: game.manifest.checkpoints };
 test('all story nodes have Russian and English and valid transitions',()=>{for(const [id,n] of Object.entries(story)){for(const f of ['title','text'])for(const l of ['ru','en'])assert.ok(n[f]?.[l],`${id}: ${f}.${l}`);if(n.place){for(const l of ['ru','en'])assert.ok(n.place[l]&&n.chapter[l]);assert.ok(n.next || (n.left&&n.right),id);for(const target of [n.next,n.left?.to,n.right?.to].filter(Boolean))assert.ok(story[target],`${id} -> ${target}`);if(n.left)for(const c of [n.left,n.right])for(const l of ['ru','en'])assert.ok(c.text[l]);}}});
 test('checkpoint references are valid',()=>{for(const id of checkpoints)assert.equal(story[id].checkpoint,true);});
 test('every detour returns to exactly the canonical successor or an ending',()=>{const paths={c01:['left','right'],c02:['right','left'],c03:['left','right'],c05:['left','right'],c06:['right','left'],c07:['left','right'],c06flight:['left','right'],c08:['left','right'],c10:['right','left'],s04prep:['left','right'],s05:['left','right'],s06cards:['left','right'],s07b:['left','right'],s04a:['left','right'],s05a:['left','right'],s06a:['left','right'],s07a:['left','right'],s09:['left','right']};for(const [id,[canonical,alternative]] of Object.entries(paths)){const n=story[id],detour=story[n[alternative].to];assert.ok(detour?.left&&detour?.right, id);const outcomes=[detour.left.to,detour.right.to];assert.ok(outcomes.includes(n[canonical].to),`${id} returns to canonical successor`);assert.equal(outcomes.filter(x=>x.startsWith('e')).length,1,`${id} has one ending`);}});
 test('canonical path reaches the end without a cycle',()=>{let id='c01';const path=['c02','c03','n01','n02','c05','c06','c06flight','c07','n02cell','c08','n03','n03mock','n04','c10','s04prep','s04','s04a','s04b','s04c','s05','s05meet','s05name','s05confront','s05a','s06lead','s06','s06cards','s06deal','s06identity','s06doubt','s06a','s07','s07siege','s07b','s07fire','s07a','s08','s08a','s09','s09a','s09bluff','s09b','s09exit','m10','m10a','m10meeting','m10depart','m11','m11inside','m11fire','m11fall','m11a','m12','m12care','m14','m15','m15chapel','m15a','m16','m17','m17escape','m18','m18hunters','m18questions','m18a','m19','m19payment','f20','f20visit','f20a','f22','f22library','f22trail','f24','f25','f25journey','f2jail','f2trap','f2road','f2roadneed','f2estate','f2mill','f2unrest','f2buni','f2buniwarning','f2bunisplit','f2plan','f2filirt','f2captives','f2captivesrescue','f2ritual','f2wine','f2escape','f2pact','f2shadows','f2meeting','f2lantern','f2fight','canonEnd'];for(const next of path){const n=story[id];assert.ok([n.next,n.left?.to,n.right?.to].includes(next),`${id} -> ${next}`);id=next;}assert.equal(id,'canonEnd');});
 
-import { locationArt, locationArtUrl } from '../src/locations.js';
-import { existsSync } from 'node:fs';
-test('each playable location has a bundled illustration',()=>{for(const [id,n] of Object.entries(story)){if(!n.place)continue;const art=locationArt[n.place.ru];assert.ok(art,`${id}: missing location artwork`);assert.ok(existsSync(new URL(`../assets/${art}`,import.meta.url)),`${id}: missing ${art}`);}});
-
-test('art URLs work when the app is hosted in a GitHub Pages subdirectory',()=>{assert.equal(locationArtUrl('У ворот Бартеймера','https://example.github.io/roots_adventures/src/locations.js'), 'https://example.github.io/roots_adventures/assets/gates.jpg');});
+test('every referenced game illustration is declared and present in the package',()=>{
+ const ids=new Set(game.manifest.assets.map(asset=>asset.id));
+ for(const [id,node] of Object.entries(story))if(node.imageAsset)assert.ok(ids.has(node.imageAsset),`${id}: undeclared image ${node.imageAsset}`);
+ for(const asset of game.manifest.assets)assert.ok(existsSync(resolve(gameRoot,asset.path)),`missing ${asset.path}`);
+});
 
 // New detours may contain a second decision, but every path must converge or end.
 test('new detours converge or end within two additional choices',()=>{

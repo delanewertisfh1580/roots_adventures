@@ -1,0 +1,40 @@
+id: puzzle-inventory-fixture
+specVersion: 1
+contentVersion: 1
+title:
+  en: Puzzle and Inventory Demo
+  ru: Демонстрация головоломки и инвентаря
+summary:
+  en: A compact interactive demonstration of puzzles and inventory.
+  ru: Короткая интерактивная история о головоломке и инвентаре.
+subtitle:
+  en: A small puzzle story
+  ru: Небольшая история-головоломка
+cover: fixture-cover
+musicTheme: puzzle-night
+ageRating: everyone
+locales: [en, ru]
+fallbackLocale: en
+entryPoint: start
+checkpoints: [start, gate]
+capabilities:
+  - localization
+  - narrative.branching
+  - narrative.checkpoints
+  - narrative.key-choice-history
+  - narrative.endings
+  - puzzle.exploration
+  - rpg.attributes-inventory
+initialState:
+  flags:
+    clue-known: false
+    gate-open: false
+  stats:
+    insight: 0
+  items: [key]
+  inventory: []
+content: [content/scenes.yaml]
+assets:
+  - id: fixture-cover
+    path: assets/fixture-cover.svg
+    mediaType: image/svg+xml

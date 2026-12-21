@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://roots-adventures.invalid/schemas/localized-text.schema.json",
+  "oneOf": [
+    { "type": "string", "minLength": 1 },
+    {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  ]
+}

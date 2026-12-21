@@ -1,0 +1,1 @@
+{"name":"@roots/browser-adapters","version":"1.0.0","private":true,"type":"module","dependencies":{"@roots/contracts":"1.0.0","@roots/runtime-application":"1.0.0","@roots/runtime-domain":"1.0.0"},"exports":"./src/index.ts"}

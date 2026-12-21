@@ -1,0 +1,1 @@
+{"name":"@roots/content-check","version":"1.0.0","private":true,"type":"module","dependencies":{"@roots/contracts":"1.0.0","@roots/game-registry":"1.0.0"}}
