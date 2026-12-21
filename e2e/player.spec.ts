@@ -51,6 +51,15 @@ test('an incompatible save is explained and only replaced after explicit confirm
 test('catalog and book navigation work by keyboard and expose accessible names', async ({ page }) => {
   await page.goto('/');
   const storyButton = page.getByRole('button', { name: /Приключения Рутса/ });
+  const coverWidth = await storyButton.locator('.ribbon-art').evaluate(async (element) => {
+    const background = getComputedStyle(element).backgroundImage;
+    const source = background.slice(background.indexOf('(') + 1, -1).replace(/^["']|["']$/g, '');
+    const image = new Image();
+    image.src = source;
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(coverWidth).toBeGreaterThan(0);
   await storyButton.focus();
   await expect(storyButton).toBeFocused();
   await page.keyboard.press('Enter');
