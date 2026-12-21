@@ -185,3 +185,12 @@ test('act I keeps its promised breadth: every chapter, enough refusals, one act 
   for (const id of manifest.checkpoints) assert.equal(game.scenes[id].checkpoint, true, `${id} is a real checkpoint`);
   assert.equal(chapterOf('ER_SCENE_ACT1_CH3_END_ACT1'), actEnd);
 });
+
+test('the player treats a declared ending as an ending, not only the legacy no-place rule', async () => {
+  const source = await readFile(resolve(import.meta.dirname, '../apps/player/src/app.js'), 'utf8');
+  assert.match(source, /function isEndingScene\(node\) \{/, 'the ending check must be a named helper');
+  assert.match(source, /Boolean\(node\.endingKind\) \|\| !node\.place/, 'the check must accept an explicit endingKind and keep the legacy fallback');
+  assert.match(source, /if \(isEndingScene\(node\)\) renderEnding\(currentScene\);/, 'a swipe on an ending card must open the ending screen');
+  assert.match(source, /if \(sceneFor\(destination\)\?\.endingKind\)/, 'arriving at an ending must open the ending screen without a swipe');
+  assert.match(source, /if \(sceneFor\(validId\)\?\.endingKind\) renderEnding\(validId\);/, 'resuming a save that sits on an ending must open the ending screen');
+});
