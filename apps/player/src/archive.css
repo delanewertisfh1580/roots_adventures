@@ -824,3 +824,274 @@ body[data-skin="archive"] .ledger-folio { color: #6f93a6; }
   body[data-skin="archive"] .ledger-book { grid-template-columns: 1fr; }
   body[data-skin="archive"] .ledger-preface { display: none; }
 }
+
+/* ============================================================
+   Archive skin, reading screen and ending.
+   `!important` is used only on paper surfaces that the legacy
+   stylesheet sets with shorthand gradients; the skin must win
+   regardless of stylesheet order.
+   ============================================================ */
+body[data-skin="archive"] .gameplay {
+  background: #05080d;
+}
+
+body[data-skin="archive"] .scene-grade,
+body[data-skin="archive"] .scene-grain {
+  opacity: .5;
+}
+
+body[data-skin="archive"] .book-cover-shadow,
+body[data-skin="archive"] .book-spine,
+body[data-skin="archive"] .page-corner {
+  display: none;
+}
+
+body[data-skin="archive"] .story-paper {
+  background: linear-gradient(180deg, #08131d, #050a10 58%, #04070b) !important;
+  border: 1px solid #1d4a63 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 30px #0d3d5a47, inset 0 0 46px #04141d !important;
+  color: #c7dbe6;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .story-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, #bff4ff08 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #5aa9ff0f, transparent 45%);
+}
+
+body[data-skin="archive"] .page-top-ornament {
+  height: 10px;
+  margin: clamp(12px, 2vh, 20px) 0 10px;
+  color: #2f6d86;
+}
+
+body[data-skin="archive"] .page-top-ornament span { color: #5aa9ff; }
+body[data-skin="archive"] .page-top-ornament i { background: #1d4a63; }
+
+body[data-skin="archive"] .page-illustration {
+  border: 1px solid #1d4a63 !important;
+  outline: 1px solid #08131d !important;
+  box-shadow: 0 0 26px #0c3a5240, inset 0 0 44px #02080d !important;
+  filter: saturate(.9) contrast(1.05);
+}
+
+body[data-skin="archive"] .illustration-caption {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 6px;
+  background: #030a10d9;
+  color: #8bffcf;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .story-chapter {
+  color: #5aa9ff;
+  text-align: left;
+  font: 700 9px/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .2em;
+}
+
+body[data-skin="archive"] .story-chapter::before {
+  content: "▚ ";
+  color: #8bffcf;
+}
+
+body[data-skin="archive"] .story-title {
+  margin: 10px 0 0;
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(21px, 2.6vw, 30px)/1.2 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px #5aa9ff3d;
+}
+
+body[data-skin="archive"] .page-rule { display: none; }
+
+body[data-skin="archive"] .story-text {
+  max-height: 58%;
+  margin: 12px 0 0;
+  color: #b9cfdd;
+  text-align: left;
+  font: 400 clamp(13px, 1.15vw, 15px)/1.62 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  scrollbar-color: #1d4a63 transparent;
+}
+
+body[data-skin="archive"] .page-folio {
+  color: #6f93a6;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+body[data-skin="archive"] .book-cover-shadow { display: none; }
+
+body[data-skin="archive"] .scene-heading,
+body[data-skin="archive"] .scene-heading-kicker,
+body[data-skin="archive"] .scene-number,
+body[data-skin="archive"] .back-menu,
+body[data-skin="archive"] .swipe-note,
+body[data-skin="archive"] .keyboard-note {
+  color: #7f9aa8;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .scene-heading strong { color: #b6cfdd; }
+body[data-skin="archive"] .scene-heading i { background: #1d4a63; }
+
+body[data-skin="archive"] .back-menu:hover,
+body[data-skin="archive"] .back-menu:focus-visible { color: #8bffcf; }
+
+body[data-skin="archive"] .decision-note {
+  max-width: 210px;
+  color: #9fb8c7;
+  text-shadow: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .decision-note strong {
+  color: #cfe4ef;
+  font: 600 11px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+body[data-skin="archive"] .decision-gesture {
+  color: #5aa9ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+/* Ending screen: a sealed record rather than a closing page. */
+body[data-skin="archive"] .ending-view {
+  background: radial-gradient(ellipse at 50% 30%, #0c2233 0, #050b12 52%, #03060a 100%);
+}
+
+body[data-skin="archive"] .ending-wash {
+  background: linear-gradient(180deg, #03070b70, #03070be6 62%, #03070b);
+}
+
+body[data-skin="archive"] .ending-art { filter: saturate(.7) brightness(.85); }
+
+body[data-skin="archive"] .ending-leaf {
+  border: 1px solid #1d4a63;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #08131d, #050a10 62%, #04070b);
+  box-shadow: 0 0 0 1px #0a1b26, 0 0 44px #0d3d5a4d, 0 26px 70px #000000cc;
+  color: #b9cfdd;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ending-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, #bff4ff08 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ff4d5e14, transparent 30%);
+}
+
+body[data-skin="archive"] .ending-mark { display: none; }
+
+body[data-skin="archive"] .ending-kicker {
+  color: #ff97a1;
+  text-align: left;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .22em;
+}
+
+body[data-skin="archive"] .ending-kicker::before {
+  content: "● ";
+  color: #ff4d5e;
+}
+
+body[data-skin="archive"] #ending-title {
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(22px, 2.8vw, 34px)/1.18 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px #5aa9ff3d;
+}
+
+body[data-skin="archive"] .ending-leaf .leaf-rule { display: none; }
+
+body[data-skin="archive"] #ending-copy {
+  color: #b9cfdd;
+  text-align: left;
+  font: 400 13px/1.65 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ending-button {
+  border: 1px solid #5aa9ff;
+  border-radius: 0;
+  background: linear-gradient(180deg, #0d2a3d, #071620);
+  color: #dff4ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #2f8fff33;
+}
+
+body[data-skin="archive"] .ending-button:hover,
+body[data-skin="archive"] .ending-button:focus-visible {
+  border-color: #8bffcf;
+  color: #ffffff;
+  box-shadow: 0 0 24px #5aa9ff5c;
+}
+
+body[data-skin="archive"] .ending-link {
+  color: #8fb6c8;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .ending-link:hover,
+body[data-skin="archive"] .ending-link:focus-visible { color: #8bffcf; }
+
+body[data-skin="archive"] .option-chip {
+  border: 1px solid #1d4a63;
+  border-radius: 0;
+  background: #071019;
+  color: #c7dbe6;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+body[data-skin="archive"] .option-chip:hover,
+body[data-skin="archive"] .option-chip:focus-visible {
+  border-color: #5aa9ff;
+  background: #0a1b27;
+  color: #eaf9ff;
+  box-shadow: 0 0 18px #2f8fff3d;
+}
+
+body[data-skin="archive"] .option-chip .option-gesture { color: #8bffcf; }
+
+body[data-skin="archive"] .option-chip.is-unavailable {
+  color: #6c8592;
+  border-style: dashed;
+  background: #050c12;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .story-text { font-size: clamp(12px, 3.2vw, 14px); line-height: 1.55; }
+  body[data-skin="archive"] .story-title { font-size: clamp(19px, 5.4vw, 25px); }
+  body[data-skin="archive"] .decision-note { max-width: 46%; }
+}

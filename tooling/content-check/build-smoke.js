@@ -33,6 +33,13 @@ assert.equal(
   'stylesheet keeps an unresolved relative @import (use a plain import so the bundler inlines it)',
 );
 assert.match(cssBundle, /data-skin=archive/, 'archive skin rules were dropped from the release bundle');
+for (const surface of ['book-leaf', 'chapter-book', 'story-paper', 'story-text', 'ending-leaf', 'page-tab']) {
+  assert.match(
+    cssBundle,
+    new RegExp(`body\\[data-skin=archive\\][^{]*\\.${surface}`),
+    `archive skin does not restyle .${surface} (the paper look would leak through)`,
+  );
+}
 assert.match(cssBundle, /option-chip/, 'multi-choice option rail styles were dropped from the release bundle');
 const jsBundle = await readFile(files.find((file) => file.endsWith('.js')), 'utf8');
 assert.match(jsBundle, /puzzle-inventory-fixture/, 'fixture game is not statically registered in the player release');
