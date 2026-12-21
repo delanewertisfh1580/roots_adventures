@@ -194,3 +194,25 @@ test('the player treats a declared ending as an ending, not only the legacy no-p
   assert.match(source, /if \(sceneFor\(destination\)\?\.endingKind\)/, 'arriving at an ending must open the ending screen without a swipe');
   assert.match(source, /if \(sceneFor\(validId\)\?\.endingKind\) renderEnding\(validId\);/, 'resuming a save that sits on an ending must open the ending screen');
 });
+
+test('every choice explains itself and every chapter states a goal', () => {
+  const nodes = Object.entries(game.scenes);
+  for (const [id, scene] of nodes) {
+    if (!scene.choices) continue;
+    for (const option of scene.choices) {
+      assert.ok(option.hint?.ru && option.hint?.en, `${id}.${option.id} needs a localized hint`);
+    }
+  }
+  const chaptersWithGoal = new Set();
+  for (const [id, scene] of nodes) {
+    if (!scene.objective) continue;
+    assert.ok(scene.objective.ru && scene.objective.en, `${id}.objective must be localized`);
+    chaptersWithGoal.add(id.match(/CH(\d)_/)?.[1]);
+  }
+  assert.deepEqual([...chaptersWithGoal].sort(), ['0', '1', '2', '3'], 'each chapter states what she is trying to do');
+
+  const view = buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'ru');
+  assert.equal(view.objective, 'Найти в палате 404 то, что ведёт дальше');
+  assert.ok(view.choices.every((choice) => choice.hint.length > 0), 'hints reach the player view');
+  assert.equal(buildSceneView(game, 'ER_SCENE_ACT1_CH2_S2_WARD', 'en').choices[0].hint, 'Take the toy she almost remembers');
+});

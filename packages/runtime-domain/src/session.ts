@@ -149,12 +149,13 @@ export function buildSceneView(game: GameDefinition, sceneId: string, locale: st
     id: option.id,
     direction: option.direction ?? null,
     text: localized(option.choice.text),
+    hint: option.choice.hint ? localized(option.choice.hint) : '',
     to: option.choice.to,
     available: sessionState ? isChoiceAvailable(option.choice, sessionState) : true,
   }));
   const legacy = (direction: ChoiceDirection) => {
     const option = options.find((entry) => entry.direction === direction);
-    return option ? { text: localized(option.choice.text), to: option.choice.to, available: sessionState ? isChoiceAvailable(option.choice, sessionState) : true } : null;
+    return option ? { text: localized(option.choice.text), hint: option.choice.hint ? localized(option.choice.hint) : '', to: option.choice.to, available: sessionState ? isChoiceAvailable(option.choice, sessionState) : true } : null;
   };
   return {
     sceneId,
@@ -167,6 +168,7 @@ export function buildSceneView(game: GameDefinition, sceneId: string, locale: st
     checkpoint: Boolean(scene.checkpoint),
     endingKind: scene.endingKind ?? null,
     endingLabel: scene.endingLabel ? localized(scene.endingLabel) : undefined,
+    objective: scene.objective ? localized(scene.objective) : undefined,
     choices,
     left: legacy('left'),
     right: legacy('right'),

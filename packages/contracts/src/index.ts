@@ -22,6 +22,8 @@ export interface SceneChoice {
   to: string;
   when?: ChoiceCondition[];
   effects?: StateEffect[];
+  /** Short player-facing explanation of what this option does or risks. */
+  hint?: LocalizedText;
 }
 
 /** Overrides the base scene text/art when every condition holds. First matching variant wins. */
@@ -77,6 +79,8 @@ export interface StoryScene {
   endingKind?: 'open' | 'alternative' | 'main' | string;
   /** Localized kicker for the ending screen; defaults to the shell copy. */
   endingLabel?: LocalizedText;
+  /** What she is trying to do right now; the player keeps the last value until it changes. */
+  objective?: LocalizedText;
 }
 
 export interface GameManifest {

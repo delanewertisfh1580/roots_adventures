@@ -1097,3 +1097,76 @@ body[data-skin="archive"] .option-chip.is-unavailable {
   body[data-skin="archive"] .story-title { font-size: clamp(19px, 5.4vw, 25px); }
   body[data-skin="archive"] .decision-note { max-width: 46%; }
 }
+
+/* Goal line in the scene header: answers "why am I here". */
+body[data-skin="archive"] .scene-objective {
+  padding: 2px 7px;
+  border: 1px solid #1d4a63;
+  background: #061019;
+  color: #8bffcf;
+  font: 700 8px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px #2bffb01f;
+}
+
+body[data-skin="archive"] .scene-objective::before {
+  content: attr(data-label);
+  margin-right: 6px;
+  color: #5aa9ff;
+}
+
+body[data-skin="archive"] .option-chip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: .02em;
+}
+
+body[data-skin="archive"] .option-chip .option-gesture {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+body[data-skin="archive"] .option-chip strong {
+  color: #eaf9ff;
+  font: 700 11px/1.35 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .option-chip .option-hint {
+  grid-column: 2;
+  margin-top: 3px;
+  color: #8fa9b8;
+  font: 400 10px/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body[data-skin="archive"] .option-chip:hover .option-hint,
+body[data-skin="archive"] .option-chip:focus-visible .option-hint {
+  color: #b9cfdd;
+}
+
+body[data-skin="archive"] .option-chip.is-unavailable .option-hint { color: #6c8592; }
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .scene-heading {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    justify-content: center;
+  }
+  body[data-skin="archive"] .scene-objective {
+    order: 6;
+    flex-basis: 100%;
+    justify-self: center;
+    margin-top: 2px;
+    text-align: center;
+  }
+  body[data-skin="archive"] .option-chip strong { font-size: 10px; }
+  body[data-skin="archive"] .option-chip .option-hint { font-size: 9px; }
+}

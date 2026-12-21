@@ -133,7 +133,7 @@ test('variants resolve from state, first match wins and the scene itself is the 
   const seenState = { flags: { seen: true, spared: false }, stats: {}, inventory: [], visited: ['start'] };
   assert.equal(buildSceneView(game, 'start', 'en', seenState).text, 'Seen already');
   assert.equal(buildSceneView(game, 'start', 'en').choices.length, 4);
-  assert.deepEqual(buildSceneView(game, 'mid', 'ru').left, { text: 'Дальше', to: 'finish', available: true });
+  assert.deepEqual(buildSceneView(game, 'mid', 'ru').left, { text: 'Дальше', hint: '', to: 'finish', available: true });
 });
 
 test('history helpers accept both legacy directions and new option ids', () => {

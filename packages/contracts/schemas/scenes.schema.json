@@ -39,6 +39,9 @@
           "items": {
             "$ref": "#/$defs/effect"
           }
+        },
+        "hint": {
+          "$ref": "#/$defs/localized"
         }
       },
       "additionalProperties": false
@@ -298,6 +301,9 @@
         "musicTheme": {
           "type": "string",
           "minLength": 1
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
         }
       },
       "allOf": [
@@ -368,6 +374,9 @@
           "items": {
             "$ref": "#/$defs/effect"
           }
+        },
+        "hint": {
+          "$ref": "#/$defs/localized"
         }
       },
       "additionalProperties": false

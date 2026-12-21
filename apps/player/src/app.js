@@ -4,10 +4,10 @@ import { PlayGame } from '@roots/runtime-application';
 
 const copy = {
   ru: {
-    title: 'ИСТОРИИ', tag: 'интерактивные истории', continue: 'Продолжить', bookIntro: 'Выберите контрольную главу, с которой хотите начать.', bookTitle: 'Книга истории', index: 'ЗАКЛАДКИ', launch: 'НАЧАТЬ ГЛАВУ', ledger: 'ЛЕТОПИСЬ', ledgerTitle: 'История решений', ledgerIntro: 'Здесь сохраняются только ключевые решения этой истории.', keyChoices: 'КЛЮЧЕВЫХ РЕШЕНИЙ', emptyLedger: 'Ключевые решения появятся здесь по ходу истории.', closeLedger: 'Вернуться к книге', startOverConfirm: 'Начать новую историю с этой главы? Текущий прогресс и история ключевых решений будут заменены.', menu: 'В МЕНЮ', page: 'СТРАНИЦА', continueSwipe: 'ЛИСТАЙТЕ СТРАНИЦУ, ЧТОБЫ ПРОДОЛЖИТЬ', pageHint: 'СВАЙПНИТЕ СТРАНИЦУ В СТОРОНУ ВЫБОРА', left: 'ВЛЕВО / ВВЕРХ', right: 'ВПРАВО / ВНИЗ', keyboard: 'СТРЕЛКИ НА КЛАВИАТУРЕ — ТОЖЕ ВЫБОР', finish: 'ИСТОРИЯ', ending: 'АЛЬТЕРНАТИВНЫЙ ФИНАЛ', openEnding: 'ОТКРЫТЫЙ ФИНАЛ', contentEnd: 'КОНЕЦ ДОСТУПНОЙ ЧАСТИ', endingSwipe: 'СВАЙПНИТЕ, ЧТОБЫ ЗАКРЫТЬ ЗАПИСЬ', checkpoint: 'К контрольной точке', beginAgain: 'Начать сначала', home: 'В главное меню', audioOn: 'Выключить музыку', audioOff: 'Включить музыку', language: 'Switch to English', saveError: 'Не удалось сохранить прогресс. Продолжайте игру; проверьте доступность хранилища браузера.', rights: 'ИНТЕРАКТИВНАЯ ИСТОРИЯ', switchHint: 'ЯЗЫК И ЗВУК', soundError: 'Не удалось включить музыку в этом браузере.', choiceUnavailable: 'Этот вариант сейчас недоступен.', incompatibleSave: 'Сохранение этой игры несовместимо. Можно начать новую историю с выбранной главы.', glitchOn: 'Включить глитч', glitchOff: 'Выключить глитч', age: 'ВОЗРАСТ', genre: 'ЖАНР',
+    title: 'ИСТОРИИ', tag: 'интерактивные истории', continue: 'Продолжить', bookIntro: 'Выберите контрольную главу, с которой хотите начать.', bookTitle: 'Книга истории', index: 'ЗАКЛАДКИ', launch: 'НАЧАТЬ ГЛАВУ', ledger: 'ЛЕТОПИСЬ', ledgerTitle: 'История решений', ledgerIntro: 'Здесь сохраняются только ключевые решения этой истории.', keyChoices: 'КЛЮЧЕВЫХ РЕШЕНИЙ', emptyLedger: 'Ключевые решения появятся здесь по ходу истории.', closeLedger: 'Вернуться к книге', startOverConfirm: 'Начать новую историю с этой главы? Текущий прогресс и история ключевых решений будут заменены.', menu: 'В МЕНЮ', page: 'СТРАНИЦА', goal: 'ЦЕЛЬ', continueSwipe: 'ЛИСТАЙТЕ СТРАНИЦУ, ЧТОБЫ ПРОДОЛЖИТЬ', pageHint: 'СВАЙПНИТЕ СТРАНИЦУ В СТОРОНУ ВЫБОРА', left: 'ВЛЕВО / ВВЕРХ', right: 'ВПРАВО / ВНИЗ', keyboard: 'СТРЕЛКИ НА КЛАВИАТУРЕ — ТОЖЕ ВЫБОР', finish: 'ИСТОРИЯ', ending: 'АЛЬТЕРНАТИВНЫЙ ФИНАЛ', openEnding: 'ОТКРЫТЫЙ ФИНАЛ', contentEnd: 'КОНЕЦ ДОСТУПНОЙ ЧАСТИ', endingSwipe: 'СВАЙПНИТЕ, ЧТОБЫ ЗАКРЫТЬ ЗАПИСЬ', checkpoint: 'К контрольной точке', beginAgain: 'Начать сначала', home: 'В главное меню', audioOn: 'Выключить музыку', audioOff: 'Включить музыку', language: 'Switch to English', saveError: 'Не удалось сохранить прогресс. Продолжайте игру; проверьте доступность хранилища браузера.', rights: 'ИНТЕРАКТИВНАЯ ИСТОРИЯ', switchHint: 'ЯЗЫК И ЗВУК', soundError: 'Не удалось включить музыку в этом браузере.', choiceUnavailable: 'Этот вариант сейчас недоступен.', incompatibleSave: 'Сохранение этой игры несовместимо. Можно начать новую историю с выбранной главы.', glitchOn: 'Включить глитч', glitchOff: 'Выключить глитч', age: 'ВОЗРАСТ', genre: 'ЖАНР',
   },
   en: {
-    title: 'STORIES', tag: 'interactive stories', continue: 'Continue', bookIntro: 'Choose a checkpoint to begin from.', bookTitle: 'The Storybook', index: 'BOOKMARKS', launch: 'BEGIN CHAPTER', ledger: 'CHRONICLE', ledgerTitle: 'Choice history', ledgerIntro: 'Only pivotal decisions in this story are recorded here.', keyChoices: 'KEY DECISIONS', emptyLedger: 'Key decisions will appear here as you play.', closeLedger: 'Return to the book', startOverConfirm: 'Begin a new story from this chapter? Current progress and key decision history will be replaced.', menu: 'TO MENU', page: 'PAGE', continueSwipe: 'SWIPE THE PAGE TO CONTINUE', pageHint: 'SWIPE THE PAGE TOWARDS A CHOICE', left: 'LEFT / UP', right: 'RIGHT / DOWN', keyboard: 'ARROW KEYS ALSO MAKE THE CHOICE', finish: 'THE STORY', ending: 'ALTERNATIVE ENDING', openEnding: 'OPEN ENDING', contentEnd: 'END OF AVAILABLE CONTENT', endingSwipe: 'SWIPE TO CLOSE THE RECORD', checkpoint: 'Return to checkpoint', beginAgain: 'Start from the beginning', home: 'Main menu', audioOn: 'Turn music off', audioOff: 'Turn music on', language: 'Переключить на русский', saveError: 'Progress could not be saved. You can keep playing; check browser storage availability.', rights: 'INTERACTIVE STORY', switchHint: 'LANGUAGE AND SOUND', soundError: 'Music could not be enabled in this browser.', choiceUnavailable: 'This option is not available right now.', incompatibleSave: 'This save is incompatible. You can start a new story from the selected chapter.', glitchOn: 'Turn glitch on', glitchOff: 'Turn glitch off', age: 'AGE', genre: 'GENRE',
+    title: 'STORIES', tag: 'interactive stories', continue: 'Continue', bookIntro: 'Choose a checkpoint to begin from.', bookTitle: 'The Storybook', index: 'BOOKMARKS', launch: 'BEGIN CHAPTER', ledger: 'CHRONICLE', ledgerTitle: 'Choice history', ledgerIntro: 'Only pivotal decisions in this story are recorded here.', keyChoices: 'KEY DECISIONS', emptyLedger: 'Key decisions will appear here as you play.', closeLedger: 'Return to the book', startOverConfirm: 'Begin a new story from this chapter? Current progress and key decision history will be replaced.', menu: 'TO MENU', page: 'PAGE', goal: 'GOAL', continueSwipe: 'SWIPE THE PAGE TO CONTINUE', pageHint: 'SWIPE THE PAGE TOWARDS A CHOICE', left: 'LEFT / UP', right: 'RIGHT / DOWN', keyboard: 'ARROW KEYS ALSO MAKE THE CHOICE', finish: 'THE STORY', ending: 'ALTERNATIVE ENDING', openEnding: 'OPEN ENDING', contentEnd: 'END OF AVAILABLE CONTENT', endingSwipe: 'SWIPE TO CLOSE THE RECORD', checkpoint: 'Return to checkpoint', beginAgain: 'Start from the beginning', home: 'Main menu', audioOn: 'Turn music off', audioOff: 'Turn music on', language: 'Переключить на русский', saveError: 'Progress could not be saved. You can keep playing; check browser storage availability.', rights: 'INTERACTIVE STORY', switchHint: 'LANGUAGE AND SOUND', soundError: 'Music could not be enabled in this browser.', choiceUnavailable: 'This option is not available right now.', incompatibleSave: 'This save is incompatible. You can start a new story from the selected chapter.', glitchOn: 'Turn glitch on', glitchOff: 'Turn glitch off', age: 'AGE', genre: 'GENRE',
   },
 };
 
@@ -26,6 +26,8 @@ const imageCache = new Map();
 let language = 'ru';
 let view = 'home';
 let selectedCheckpoint = checkpoints[0];
+/** Last stated goal, carried from card to card until a scene changes it. */
+let activeObjective = '';
 let selectedGameId = storyCatalog[0]?.gameId || GAME_ID;
 let currentScene = null;
 let gameSession = null;
@@ -531,12 +533,13 @@ function buildPage(id) {
   article.append(paper);
   article.setAttribute('aria-label', `${local(node.title)}. ${local(node.text)}`);
   const pageOptions = node.choices || [];
+  const goalText = (node.objective ? local(node.objective) : activeObjective) || '';
   const optionsDescription = pageOptions.length
-    ? pageOptions.map((option) => `${option.text}${option.available ? '' : `, ${L().choiceUnavailable}`}`).join('. ')
+    ? pageOptions.map((option) => `${option.text}${option.hint ? ` — ${local(option.hint)}` : ''}${option.available ? '' : `, ${L().choiceUnavailable}`}`).join('. ')
     : node.left && node.right
       ? `${L().left}: ${local(node.left.text)}${node.left.available ? '' : `, ${L().choiceUnavailable}`}. ${L().right}: ${local(node.right.text)}${node.right.available ? '' : `, ${L().choiceUnavailable}`}.`
       : L().continueSwipe;
-  article.setAttribute('aria-description', optionsDescription);
+  article.setAttribute('aria-description', `${goalText ? `${L().goal}: ${goalText}. ` : ''}${optionsDescription}`);
   return article;
 }
 
@@ -551,7 +554,7 @@ function renderGameShell(initialScene, entering) {
       <canvas id="scene-canvas" aria-hidden="true"></canvas>
       <div class="scene-grade" aria-hidden="true"></div><div class="scene-grain" aria-hidden="true"></div>
       <a id="back-menu" class="back-menu" href="#menu" aria-label="${L().menu}"><span aria-hidden="true">←</span> ${L().menu}</a>
-      <header class="scene-heading" aria-hidden="true"><span class="scene-heading-kicker" id="scene-chapter"></span><i></i><strong id="scene-place"></strong><span id="scene-number" class="scene-number"></span></header>
+      <header class="scene-heading" aria-hidden="true"><span class="scene-heading-kicker" id="scene-chapter"></span><i></i><strong id="scene-place"></strong><span id="scene-objective" class="scene-objective" hidden></span><span id="scene-number" class="scene-number"></span></header>
       <div id="book-composition" class="book-composition">
         <aside id="decision-left" class="decision-note decision-left" aria-label="${L().left}"><span class="decision-gesture">← / ↑</span><strong id="decision-left-text"></strong></aside>
         <div id="book-stage" class="book-stage"><div class="book-cover-shadow" aria-hidden="true"></div><div class="book-spine" aria-hidden="true"></div><div id="leaf-viewport" class="leaf-viewport" role="group" aria-label="${L().pageHint}"></div></div>
@@ -599,6 +602,7 @@ function enterGame(id, { fromMenu = false, newSession = false } = {}) {
     if (gameSession.sceneId !== validId) gameSession = { ...gameSession, sceneId: validId };
   }
   currentScene = validId;
+  activeObjective = local(sceneFor(validId).objective) || '';
   saveCurrentScene(validId, newSession ? validId : null);
   renderGameShell(validId, fromMenu);
   paintScene(performance.now());
@@ -636,7 +640,13 @@ function renderOptionRail(node) {
     const label = document.createElement('strong');
     label.textContent = option.text;
     button.append(gesture, label);
-    button.setAttribute('aria-label', `${option.text}${option.available ? '' : `, ${L().choiceUnavailable}`}`);
+    if (option.hint) {
+      const hint = document.createElement('small');
+      hint.className = 'option-hint';
+      hint.textContent = option.hint;
+      button.append(hint);
+    }
+    button.setAttribute('aria-label', `${option.text}${option.hint ? `. ${option.hint}` : ''}${option.available ? '' : `, ${L().choiceUnavailable}`}`);
     button.addEventListener('click', () => chooseOption(option.id));
     rail.append(button);
   });
@@ -644,6 +654,13 @@ function renderOptionRail(node) {
 
 function setSceneLabels(id) {
   const node = sceneFor(id);
+  if (node.objective) activeObjective = local(node.objective);
+  const objective = document.querySelector('#scene-objective');
+  if (objective) {
+    objective.textContent = activeObjective || '';
+    objective.dataset.label = `${L().goal} ·`;
+    objective.hidden = !activeObjective;
+  }
   document.querySelector('#scene-chapter').textContent = local(node.chapter);
   document.querySelector('#scene-place').textContent = local(node.place);
   document.querySelector('#scene-number').textContent = `${L().page} · ${String(sceneIds().indexOf(id) + 1).padStart(2, '0')}`;
