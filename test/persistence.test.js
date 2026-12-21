@@ -66,7 +66,14 @@ test('published HTML and app retain the shell selectors and book gameplay contra
   }
   assert.match(app, /ArrowLeft:[\s\S]*ArrowRight:[\s\S]*ArrowUp:[\s\S]*ArrowDown:/);
   assert.match(app, /recordKeyChoice\(storage, story, currentScene, record, GAME_ID\)/);
-  assert.match(app, /openChapterBook\(progressNow\(\)\?\.checkpoint \|\| checkpoints\[0\], true\)/);
+  assert.match(app, /class="home-action home-action-primary story-bookmark" id="open-book"/);
+  assert.match(app, /document\.querySelector\('#open-book'\)\.addEventListener\('click', \(\) => openChapterBook\(checkpoints\[0\], true\)\)/);
+  assert.match(app, /tab\.addEventListener\('click', \(\) => selectCheckpoint\(id\)\)/);
+  assert.match(app, /page\.querySelector\('#checkpoint-excerpt'\)\.textContent = local\(node\.text\)/);
+  assert.match(app, /setHeader\(\);\s*renderHome\(\);/);
+  assert.doesNotMatch(app, /setHeader\(\);\s*openChapterBook\(/);
+  assert.match(css, /\.story-bookmark/);
+  assert.match(css, /\.chapter-book-screen\.is-arriving \.chapter-turn\{visibility:visible\}/);
   assert.match(app, /id="resume-story"/);
   assert.doesNotMatch(app, /import\s+['"]\.\/style\.css['"]/); // Styles are linked in HTML; browsers do not natively load CSS as a JS module.
 });
