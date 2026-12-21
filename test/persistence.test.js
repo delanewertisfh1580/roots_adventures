@@ -64,4 +64,5 @@ test('published HTML and app retain the shell selectors and book gameplay contra
   }
   assert.match(app, /ArrowLeft:[\s\S]*ArrowRight:[\s\S]*ArrowUp:[\s\S]*ArrowDown:/);
   assert.match(app, /recordKeyChoice\(storage, story, currentScene, record, GAME_ID\)/);
+  assert.doesNotMatch(app, /import\s+['"]\.\/style\.css['"]/); // Styles are linked in HTML; browsers do not natively load CSS as a JS module.
 });

@@ -1,7 +1,6 @@
 import { story, checkpoints } from './story.js';
 import { locationArtUrl } from './locations.js';
 import { GAME_ID, readProgress, writeProgress, readChoiceHistory, clearChoiceHistory, recordKeyChoice } from './persistence.js';
-import './style.css';
 
 const copy = {
   ru: {
