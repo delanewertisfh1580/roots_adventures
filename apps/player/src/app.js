@@ -301,7 +301,7 @@ function createBookMarkup() {
   applyPresentation();
   const savedProgress = progressNow();
   const saveStatus = playGame.getSaveStatus(GAME_ID);
-  const selectedGame = storyCatalog.find((entry) => entry.gameId === selectedGameId);
+  const selectedGame = storyCatalog.find((entry) => entry.gameId === selectedGameId) || game.manifest;
   app.innerHTML = `
     <section class="chapter-book-screen is-arriving" aria-labelledby="book-heading">
       <div class="book-dim" aria-hidden="true"></div>
