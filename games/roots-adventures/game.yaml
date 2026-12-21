@@ -1,0 +1,139 @@
+id: roots-adventures
+specVersion: 1
+contentVersion: 1
+title:
+  ru: Приключения Рутса
+  en: The Adventures of Roots
+summary:
+  ru: Неудачный бочонок вина запускает цепочку невероятных неприятностей.
+  en: One ill-fated cask of wine sets off a chain of extraordinary trouble.
+cover: tavern-interior
+musicTheme: tavern-lute
+ageRating: 18+
+locales:
+  - ru
+  - en
+fallbackLocale: ru
+entryPoint: c01
+checkpoints:
+  - c01
+  - c03
+  - c06flight
+  - c07
+  - s04
+  - s05
+  - s07
+  - m10
+  - m12
+  - m15
+  - m18
+  - m19
+  - f20
+  - f2jail
+  - f2plan
+  - f2wine
+capabilities:
+  - narrative.branching
+  - narrative.checkpoints
+  - narrative.key-choice-history
+  - narrative.endings
+  - localization
+content:
+  - content/scenes.yaml
+assets:
+  - id: alley
+    path: assets/alley.jpg
+    mediaType: image/jpeg
+  - id: beer-barrel
+    path: assets/beer-barrel.jpg
+    mediaType: image/jpeg
+  - id: catacomb-street
+    path: assets/catacomb-street.jpg
+    mediaType: image/jpeg
+  - id: cellar
+    path: assets/cellar.jpg
+    mediaType: image/jpeg
+  - id: cemetery
+    path: assets/cemetery.jpg
+    mediaType: image/jpeg
+  - id: church
+    path: assets/church.jpg
+    mediaType: image/jpeg
+  - id: courtyard
+    path: assets/courtyard.jpg
+    mediaType: image/jpeg
+  - id: dawn-street
+    path: assets/dawn-street.jpg
+    mediaType: image/jpeg
+  - id: den-cellar
+    path: assets/den-cellar.jpg
+    mediaType: image/jpeg
+  - id: den
+    path: assets/den.jpg
+    mediaType: image/jpeg
+  - id: duke-hall
+    path: assets/duke-hall.jpg
+    mediaType: image/jpeg
+  - id: estate
+    path: assets/estate.jpg
+    mediaType: image/jpeg
+  - id: feden-cellar
+    path: assets/feden-cellar.jpg
+    mediaType: image/jpeg
+  - id: feden-estate
+    path: assets/feden-estate.jpg
+    mediaType: image/jpeg
+  - id: final-catacombs
+    path: assets/final-catacombs.jpg
+    mediaType: image/jpeg
+  - id: garden
+    path: assets/garden.jpg
+    mediaType: image/jpeg
+  - id: gates
+    path: assets/gates.jpg
+    mediaType: image/jpeg
+  - id: initiation
+    path: assets/initiation.jpg
+    mediaType: image/jpeg
+  - id: inn
+    path: assets/inn.jpg
+    mediaType: image/jpeg
+  - id: market
+    path: assets/market.jpg
+    mediaType: image/jpeg
+  - id: mill
+    path: assets/mill.jpg
+    mediaType: image/jpeg
+  - id: miri-house
+    path: assets/miri-house.jpg
+    mediaType: image/jpeg
+  - id: monastery
+    path: assets/monastery.jpg
+    mediaType: image/jpeg
+  - id: monk-cell
+    path: assets/monk-cell.jpg
+    mediaType: image/jpeg
+  - id: prison
+    path: assets/prison.jpg
+    mediaType: image/jpeg
+  - id: ritual
+    path: assets/ritual.jpg
+    mediaType: image/jpeg
+  - id: secret-passage
+    path: assets/secret-passage.jpg
+    mediaType: image/jpeg
+  - id: sewers
+    path: assets/sewers.jpg
+    mediaType: image/jpeg
+  - id: tavern-interior
+    path: assets/tavern-interior.jpg
+    mediaType: image/jpeg
+  - id: underground
+    path: assets/underground.jpg
+    mediaType: image/jpeg
+  - id: village
+    path: assets/village.jpg
+    mediaType: image/jpeg
+subtitle:
+  ru: Бартеймер · раннее утро
+  en: Bartheimer · early morning

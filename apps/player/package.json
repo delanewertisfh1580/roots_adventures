@@ -1,0 +1,11 @@
+{
+  "name": "@roots/player",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@roots/browser-adapters": "1.0.0",
+    "@roots/game-registry": "1.0.0",
+    "@roots/runtime-application": "1.0.0"
+  }
+}

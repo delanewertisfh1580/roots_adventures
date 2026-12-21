@@ -1,0 +1,191 @@
+stories:
+  - id: roots
+    title: Приключения Рутса
+    chapter: Бартеймер · раннее утро
+    opening: История Рутса начинается в таверне и ведёт через шестнадцать
+      контрольных точек.
+    background: /tavern-interior.jpg
+    mark: ✧
+    prototype: false
+    music:
+      tempo: 640
+      notes:
+        - 220
+        - 261.63
+        - 329.63
+        - 293.66
+        - 261.63
+        - 196
+        - 220
+        - 329.63
+      bass:
+        - 110
+        - 146.83
+        - 164.81
+        - 130.81
+      wave: triangle
+    checkpoints:
+      - id: c01
+        chapter: ПРОЛОГ · ПРИБЫТИЕ
+        title: В город налегке
+        image: /gates.jpg
+        excerpt: Рассвет.
+      - id: c03
+        chapter: ГЛАВА ПЕРВАЯ · ВСТРЕЧА
+        title: Другой храм
+        image: /church.jpg
+        excerpt: После сна хозяйка рассказывает о двух студентах у церкви.
+      - id: c06flight
+        chapter: ГЛАВА ВТОРАЯ · ПОСЛЕ ПОБЕГА
+        title: Один день
+        image: /dawn-street.jpg
+        excerpt: "Лайво кричит вслед: у Рутса есть день, чтобы найти семь золотых."
+      - id: c07
+        chapter: ГЛАВА ВТОРАЯ · ДРУГ
+        title: Последняя надежда
+        image: /garden.jpg
+        excerpt: Рутс спрашивает о Флавиусе в монастыре.
+      - id: s04
+        chapter: ГЛАВА ЧЕТВЁРТАЯ · ОБРЯД
+        title: Десять чаш
+        image: /ritual.jpg
+        excerpt: Рутс получает рясы за работу, красит их лепестками и вместе с Флавиусом
+          приходит в катакомбы.
+      - id: s05
+        chapter: ГЛАВА ПЯТАЯ · ПОГОНЯ
+        title: Старые кредиторы
+        image: /catacomb-street.jpg
+        excerpt: Рутс замечает Лайво и Крышика на улице.
+      - id: s07
+        chapter: ГЛАВА СЕДЬМАЯ · ПОЖАР
+        title: Дверь на засов
+        image: /den.jpg
+        excerpt: "Рутс вскакивает перед Филиртом: «Погоди!"
+      - id: m10
+        chapter: ГЛАВА ДЕСЯТАЯ · СТАРЫЙ ДРУГ
+        title: Встреча на рынке
+        image: /market.jpg
+        excerpt: Уно сопровождает Мири на рынок за продуктами для герцогской кухни.
+      - id: m12
+        chapter: ГЛАВА ДВЕНАДЦАТАЯ · ПОСЛЕ ПОГОНИ
+        title: Помощь без сделки
+        image: /miri-house.jpg
+        excerpt: Рутс в отчаянии обещает Филирту любую услугу.
+      - id: m15
+        chapter: ГЛАВА ПЯТНАДЦАТАЯ · РАЗЛУКА
+        title: Один во тьме
+        image: /underground.jpg
+        excerpt: Филирт встречает друзей у разбитой повозки и обещает отвести к
+          знакомому, учившемуся врачевать.
+      - id: m18
+        chapter: ГЛАВА ВОСЕМНАДЦАТАЯ · ВОЗВРАЩЕНИЕ
+        title: Старик в таверне
+        image: /tavern-interior.jpg
+        excerpt: Рутс ищет имение Лайво, чтобы спасти Флавиуса, когда снова встречает
+          Филирта.
+      - id: m19
+        chapter: ГЛАВА ДЕВЯТНАДЦАТАЯ · ПОСЛЕДСТВИЯ
+        title: Полено Раварты
+        image: /tavern-interior.jpg
+        excerpt: Существо разрывает сеть и разрастается во тьме.
+      - id: f20
+        chapter: ЧАСТЬ I · ГЛАВЫ 20–21
+        title: Новости для герцога
+        image: /duke-hall.jpg
+        excerpt: Тем временем Амон Ри приводит Флавиуса к герцогу.
+      - id: f2jail
+        chapter: ЧАСТЬ II · ГЛАВЫ 1–3
+        title: Другая сделка
+        image: /prison.jpg
+        excerpt: После бегства из имения Рутса и охотников задерживают.
+      - id: f2plan
+        chapter: ЧАСТЬ II · ГЛАВЫ 11–12
+        title: Под чужими окнами
+        image: /feden-estate.jpg
+        excerpt: Рутс снова встречает Талинеса и охотников возле имения в Федене.
+      - id: f2wine
+        chapter: ЧАСТЬ II · ГЛАВА 14
+        title: Вода вместо яда
+        image: /initiation.jpg
+        excerpt: Рутс выпивает сальдж на обряде.
+  - id: pilgrim
+    title: Паломник
+    chapter: Монастырь · первая исповедь
+    opening: Визуальная история-заглушка на иллюстрациях из игры Рутса.
+    background: /monastery.jpg
+    mark: ❧
+    prototype: true
+    music:
+      tempo: 780
+      notes:
+        - 196
+        - 246.94
+        - 293.66
+        - 349.23
+        - 293.66
+        - 246.94
+        - 220
+        - 293.66
+      bass:
+        - 98
+        - 123.47
+        - 146.83
+        - 110
+      wave: sine
+    checkpoints:
+      - id: pilgrim-1
+        chapter: ПРОЛОГ · ВОРОТА
+        title: У стен монастыря
+        image: /monastery.jpg
+        excerpt: Двое путников останавливаются у старых монастырских ворот.
+      - id: pilgrim-2
+        chapter: ГЛАВА ПЕРВАЯ · САД
+        title: Тихая исповедь
+        image: /garden.jpg
+        excerpt: Сад хранит тайны лучше, чем стены.
+      - id: pilgrim-3
+        chapter: ГЛАВА ВТОРАЯ · КЕЛЬЯ
+        title: Старая книга
+        image: /monk-cell.jpg
+        excerpt: При свете свечи открывается забытая рукопись.
+  - id: catacombs
+    title: Под городом
+    chapter: Катакомбы · последний факел
+    opening: Визуальная история-заглушка на иллюстрациях из игры Рутса.
+    background: /catacombs.jpg
+    mark: ✦
+    prototype: true
+    music:
+      tempo: 720
+      notes:
+        - 164.81
+        - 196
+        - 246.94
+        - 220
+        - 196
+        - 146.83
+        - 164.81
+        - 220
+      bass:
+        - 82.41
+        - 98
+        - 123.47
+        - 73.42
+      wave: triangle
+    checkpoints:
+      - id: depth-1
+        chapter: ПРОЛОГ · СПУСК
+        title: Подземный вход
+        image: /catacombs.jpg
+        excerpt: Последний свет дня остаётся за спиной.
+      - id: depth-2
+        chapter: ГЛАВА ПЕРВАЯ · ПОГОНЯ
+        title: Улица у катакомб
+        image: /catacomb-street.jpg
+        excerpt: В темноте шаги звучат слишком близко.
+      - id: depth-3
+        chapter: ГЛАВА ВТОРАЯ · ОБРЯД
+        title: Десять чаш
+        image: /ritual.jpg
+        excerpt: Факел освещает каменный круг и десять чаш.
+
