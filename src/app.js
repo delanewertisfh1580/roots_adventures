@@ -1,13 +1,14 @@
 import { story, checkpoints } from './story.js';
+import { storyCatalog } from './catalog.js';
 import { locationArtUrl } from './locations.js';
 import { GAME_ID, readProgress, writeProgress, readChoiceHistory, clearChoiceHistory, recordKeyChoice } from './persistence.js';
 
 const copy = {
   ru: {
-    title: 'ПРИКЛЮЧЕНИЯ РУТСА', tag: 'интерактивная история', homeEyebrow: 'ИСТОРИЯ ОДНОГО НЕУДАЧНОГО БОЧОНКА', homeTitle: 'Приключения', homeName: 'Рутса', intro: 'Говорят, вино развязывает язык. А иногда — целую цепочку неприятностей.', newStory: 'Начать историю', openStory: 'Открыть книгу', storyBookmark: 'ИСТОРИЯ · РУТС', continue: 'Продолжить', currentStory: 'ВАША ИСТОРИЯ', savedAt: 'Последняя страница', bookIntro: 'Шестнадцать закладок ведут через историю Рутса. Выберите, с какой главы начать.', bookTitle: 'Книга истории', index: 'ЗАКЛАДКИ', selected: 'ВЫБРАННАЯ ГЛАВА', launch: 'НАЧАТЬ ГЛАВУ', ledger: 'ЛЕТОПИСЬ', ledgerTitle: 'История решений', ledgerIntro: 'Здесь сохраняются только ключевые решения этой истории.', keyChoices: 'КЛЮЧЕВЫХ РЕШЕНИЙ', emptyLedger: 'Ключевые решения появятся здесь по ходу истории.', closeLedger: 'Вернуться к книге', startOverConfirm: 'Начать новую историю с этой главы? Текущий прогресс и история ключевых решений будут заменены.', menu: 'В МЕНЮ', page: 'СТРАНИЦА', continueSwipe: 'ЛИСТАЙТЕ СТРАНИЦУ, ЧТОБЫ ПРОДОЛЖИТЬ', pageHint: 'СВАЙПНИТЕ СТРАНИЦУ В СТОРОНУ ВЫБОРА', left: 'ВЛЕВО / ВВЕРХ', right: 'ВПРАВО / ВНИЗ', keyboard: 'СТРЕЛКИ НА КЛАВИАТУРЕ — ТОЖЕ ВЫБОР', finish: 'ИСТОРИЯ РУТСА', ending: 'АЛЬТЕРНАТИВНЫЙ ФИНАЛ', openEnding: 'ОТКРЫТЫЙ ФИНАЛ', contentEnd: 'КОНЕЦ ДОСТУПНОЙ ЧАСТИ', checkpoint: 'К контрольной точке', beginAgain: 'Начать сначала', home: 'В главное меню', audioOn: 'Выключить музыку', audioOff: 'Включить музыку', language: 'Switch to English', saveError: 'Не удалось сохранить прогресс. Продолжайте игру; проверьте доступность хранилища браузера.', alt: 'Иллюстрация места действия', rights: 'ИСТОРИЯ, В КОТОРОЙ ВСЁ ПОШЛО НЕ ТАК', age: '18+', resumeAt: 'Продолжить с этой страницы', noSave: 'Бартеймер ждёт', switchHint: 'ЯЗЫК И ЗВУК', soundError: 'Не удалось включить музыку в этом браузере.',
+    title: 'ПРИКЛЮЧЕНИЯ РУТСА', tag: 'интерактивная история', homeEyebrow: 'ИСТОРИЯ ОДНОГО НЕУДАЧНОГО БОЧОНКА', homeTitle: 'Приключения', homeName: 'Рутса', intro: 'Говорят, вино развязывает язык. А иногда — целую цепочку неприятностей.', continue: 'Продолжить', currentStory: 'ВАША ИСТОРИЯ', savedAt: 'Последняя страница', bookIntro: 'Шестнадцать закладок ведут через историю Рутса. Выберите, с какой главы начать.', bookTitle: 'Книга истории', index: 'ЗАКЛАДКИ', selected: 'ВЫБРАННАЯ ГЛАВА', launch: 'НАЧАТЬ ГЛАВУ', ledger: 'ЛЕТОПИСЬ', ledgerTitle: 'История решений', ledgerIntro: 'Здесь сохраняются только ключевые решения этой истории.', keyChoices: 'КЛЮЧЕВЫХ РЕШЕНИЙ', emptyLedger: 'Ключевые решения появятся здесь по ходу истории.', closeLedger: 'Вернуться к книге', startOverConfirm: 'Начать новую историю с этой главы? Текущий прогресс и история ключевых решений будут заменены.', menu: 'В МЕНЮ', page: 'СТРАНИЦА', continueSwipe: 'ЛИСТАЙТЕ СТРАНИЦУ, ЧТОБЫ ПРОДОЛЖИТЬ', pageHint: 'СВАЙПНИТЕ СТРАНИЦУ В СТОРОНУ ВЫБОРА', left: 'ВЛЕВО / ВВЕРХ', right: 'ВПРАВО / ВНИЗ', keyboard: 'СТРЕЛКИ НА КЛАВИАТУРЕ — ТОЖЕ ВЫБОР', finish: 'ИСТОРИЯ РУТСА', ending: 'АЛЬТЕРНАТИВНЫЙ ФИНАЛ', openEnding: 'ОТКРЫТЫЙ ФИНАЛ', contentEnd: 'КОНЕЦ ДОСТУПНОЙ ЧАСТИ', checkpoint: 'К контрольной точке', beginAgain: 'Начать сначала', home: 'В главное меню', audioOn: 'Выключить музыку', audioOff: 'Включить музыку', language: 'Switch to English', saveError: 'Не удалось сохранить прогресс. Продолжайте игру; проверьте доступность хранилища браузера.', alt: 'Иллюстрация места действия', rights: 'ИСТОРИЯ, В КОТОРОЙ ВСЁ ПОШЛО НЕ ТАК', age: '18+', resumeAt: 'Продолжить с этой страницы', switchHint: 'ЯЗЫК И ЗВУК', soundError: 'Не удалось включить музыку в этом браузере.',
   },
   en: {
-    title: 'THE ADVENTURES OF ROOTS', tag: 'an interactive story', homeEyebrow: 'THE STORY OF ONE UNFORTUNATE CASK', homeTitle: 'The Adventures', homeName: 'of Roots', intro: 'They say wine loosens tongues. Sometimes, it unleashes a whole chain of trouble.', newStory: 'Begin the story', openStory: 'Open the book', storyBookmark: 'STORY · ROOTS', continue: 'Continue', currentStory: 'YOUR STORY', savedAt: 'Last page', bookIntro: 'Sixteen bookmarks lead through Roots’ story. Choose where to begin.', bookTitle: 'The Storybook', index: 'BOOKMARKS', selected: 'SELECTED CHAPTER', launch: 'BEGIN CHAPTER', ledger: 'CHRONICLE', ledgerTitle: 'Choice history', ledgerIntro: 'Only pivotal decisions in this story are recorded here.', keyChoices: 'KEY DECISIONS', emptyLedger: 'Key decisions will appear here as you play.', closeLedger: 'Return to the book', startOverConfirm: 'Begin a new story from this chapter? Current progress and key decision history will be replaced.', menu: 'TO MENU', page: 'PAGE', continueSwipe: 'SWIPE THE PAGE TO CONTINUE', pageHint: 'SWIPE THE PAGE TOWARDS A CHOICE', left: 'LEFT / UP', right: 'RIGHT / DOWN', keyboard: 'ARROW KEYS ALSO MAKE THE CHOICE', finish: 'THE ADVENTURES OF ROOTS', ending: 'ALTERNATIVE ENDING', openEnding: 'OPEN ENDING', contentEnd: 'END OF AVAILABLE CONTENT', checkpoint: 'Return to checkpoint', beginAgain: 'Start from the beginning', home: 'Main menu', audioOn: 'Turn music off', audioOff: 'Turn music on', language: 'Переключить на русский', saveError: 'Progress could not be saved. You can keep playing; check browser storage availability.', alt: 'Illustration of the story location', rights: 'A STORY IN WHICH EVERYTHING WENT WRONG', age: '18+', resumeAt: 'Continue from this page', noSave: 'Bartheimer awaits', switchHint: 'LANGUAGE AND SOUND', soundError: 'Music could not be enabled in this browser.',
+    title: 'THE ADVENTURES OF ROOTS', tag: 'an interactive story', homeEyebrow: 'THE STORY OF ONE UNFORTUNATE CASK', homeTitle: 'The Adventures', homeName: 'of Roots', intro: 'They say wine loosens tongues. Sometimes, it unleashes a whole chain of trouble.', continue: 'Continue', currentStory: 'YOUR STORY', savedAt: 'Last page', bookIntro: 'Sixteen bookmarks lead through Roots’ story. Choose where to begin.', bookTitle: 'The Storybook', index: 'BOOKMARKS', selected: 'SELECTED CHAPTER', launch: 'BEGIN CHAPTER', ledger: 'CHRONICLE', ledgerTitle: 'Choice history', ledgerIntro: 'Only pivotal decisions in this story are recorded here.', keyChoices: 'KEY DECISIONS', emptyLedger: 'Key decisions will appear here as you play.', closeLedger: 'Return to the book', startOverConfirm: 'Begin a new story from this chapter? Current progress and key decision history will be replaced.', menu: 'TO MENU', page: 'PAGE', continueSwipe: 'SWIPE THE PAGE TO CONTINUE', pageHint: 'SWIPE THE PAGE TOWARDS A CHOICE', left: 'LEFT / UP', right: 'RIGHT / DOWN', keyboard: 'ARROW KEYS ALSO MAKE THE CHOICE', finish: 'THE ADVENTURES OF ROOTS', ending: 'ALTERNATIVE ENDING', openEnding: 'OPEN ENDING', contentEnd: 'END OF AVAILABLE CONTENT', checkpoint: 'Return to checkpoint', beginAgain: 'Start from the beginning', home: 'Main menu', audioOn: 'Turn music off', audioOff: 'Turn music on', language: 'Переключить на русский', saveError: 'Progress could not be saved. You can keep playing; check browser storage availability.', alt: 'Illustration of the story location', rights: 'A STORY IN WHICH EVERYTHING WENT WRONG', age: '18+', resumeAt: 'Continue from this page', switchHint: 'LANGUAGE AND SOUND', soundError: 'Music could not be enabled in this browser.',
   },
 };
 
@@ -25,6 +26,7 @@ const imageCache = new Map();
 let language = 'ru';
 let view = 'home';
 let selectedCheckpoint = checkpoints[0];
+let selectedGameId = storyCatalog[0]?.gameId || GAME_ID;
 let currentScene = null;
 let pageHistory = [];
 let frontPage = null;
@@ -106,37 +108,100 @@ function renderHome() {
   pointerSession = null;
   pageHistory = [];
   setView('home');
-  const progress = progressNow();
-  const lastNode = progress && story[progress.lastScene];
+  const availableStories = storyCatalog.filter((entry) => entry.status === 'available');
+  const ambientBackground = new URL('../assets/menu-scene.jpg', import.meta.url).href;
   app.innerHTML = `
-    <section class="home-view" aria-labelledby="home-heading">
-      <div class="home-art" aria-hidden="true"></div><div class="home-grade" aria-hidden="true"></div>
-      <div class="home-fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="home-ornament" aria-hidden="true"><span>❧</span><i></i><i></i><i></i><i></i></div>
-      <div class="home-content">
-        <p class="home-eyebrow"><i></i>${L().homeEyebrow}<i></i></p>
-        <h1 id="home-heading"><span>${L().homeTitle}</span><em>${L().homeName}</em></h1>
-        <div class="home-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-        <p class="home-intro">${L().intro}</p>
-        <div class="home-actions">
-          <button class="home-action home-action-primary story-bookmark" id="open-book" type="button" aria-label="${L().openStory}: ${L().homeTitle} ${L().homeName}"><span class="story-bookmark-ribbon">${L().storyBookmark}</span><span class="action-mark" aria-hidden="true">❧</span><span class="action-copy"><strong>${L().homeTitle} ${L().homeName}</strong><small>${L().openStory} · ${checkpoints.length} ${language === 'ru' ? 'глав' : 'chapters'}</small></span><span class="action-arrow" aria-hidden="true">›</span></button>
-          ${progress && lastNode ? `<button class="home-action home-action-resume" id="resume-story" type="button"><span class="action-mark" aria-hidden="true">✦</span><span class="action-copy"><strong>${L().continue}</strong><small>${L().savedAt}: ${local(lastNode.title)}</small></span><span class="action-arrow" aria-hidden="true">›</span></button>` : ''}
-        </div>
-        <p class="home-settings-note">${L().switchHint}</p>
+    <section class="home-view story-catalog" aria-label="${language === 'ru' ? 'Выбор истории' : 'Choose a story'}">
+      <div class="story-world" id="story-world" aria-hidden="true">
+        <div class="story-world-layer is-visible" data-world="ambient"></div>
       </div>
-      <footer class="home-footer"><span>${L().rights}</span><span class="age-mark">${L().age}</span></footer>
+      <div class="catalog-grade" aria-hidden="true"></div>
+      <div class="catalog-candlelight" aria-hidden="true"></div>
+      <div class="catalog-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <nav id="story-bookmarks" class="bookmark-list" aria-label="${language === 'ru' ? 'Выбрать историю' : 'Choose a story'}"></nav>
     </section>`;
 
-  document.querySelector('#open-book').addEventListener('click', () => openChapterBook(checkpoints[0], true));
-  document.querySelector('#resume-story')?.addEventListener('click', () => {
-    const saved = progressNow();
-    if (saved) enterGame(saved.lastScene, { fromMenu: true });
-    else openChapterBook(checkpoints[0], true);
+  const world = document.querySelector('#story-world');
+  world.querySelector('[data-world="ambient"]').style.backgroundImage = `url("${ambientBackground}")`;
+  for (const entry of availableStories) {
+    const layer = document.createElement('div');
+    layer.className = 'story-world-layer';
+    layer.dataset.world = entry.gameId;
+    layer.style.backgroundImage = `url("${new URL(entry.cover, import.meta.url).href}")`;
+    world.append(layer);
+  }
+
+  const bookmarkList = document.querySelector('#story-bookmarks');
+  const restoreAmbient = () => {
+    world.querySelectorAll('.story-world-layer').forEach((layer) => layer.classList.toggle('is-visible', layer.dataset.world === 'ambient'));
+    bookmarkList.querySelectorAll('.story-ribbon').forEach((button) => {
+      button.classList.remove('is-selected');
+      button.setAttribute('aria-pressed', 'false');
+    });
+  };
+  const highlightStory = (entry) => {
+    world.querySelectorAll('.story-world-layer').forEach((layer) => layer.classList.toggle('is-visible', layer.dataset.world === entry.gameId));
+    bookmarkList.querySelectorAll('.story-ribbon').forEach((button) => {
+      const selected = button.dataset.gameId === entry.gameId;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  };
+
+  availableStories.forEach((entry, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'story-ribbon';
+    button.dataset.gameId = entry.gameId;
+    button.setAttribute('aria-label', `${local(entry.title)} — ${local(entry.subtitle)}. ${local(entry.description)}`);
+    button.setAttribute('aria-pressed', 'false');
+
+    const coverArt = document.createElement('span');
+    coverArt.className = 'ribbon-art';
+    coverArt.setAttribute('aria-hidden', 'true');
+    coverArt.style.backgroundImage = `url("${new URL(entry.cover, import.meta.url).href}")`;
+
+    const ornament = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ornament.setAttribute('class', 'ribbon-shape');
+    ornament.setAttribute('viewBox', '0 0 220 360');
+    ornament.setAttribute('preserveAspectRatio', 'none');
+    ornament.setAttribute('aria-hidden', 'true');
+    ornament.innerHTML = '<path class="ribbon-fill" d="M10 9 Q10 3 18 3 H202 Q210 3 210 11 V298 L110 352 L10 298 Z"/><path class="ribbon-border" d="M17 13 H203 V293 L110 343 L17 293 Z"/><path class="ribbon-thread" d="M28 26 H192 V284 L110 326 L28 284 Z"/><path class="ribbon-ornament" d="M91 51 Q110 30 129 51 Q110 72 91 51 Z M110 35 V67 M100 51 H120"/><circle class="ribbon-hole" cx="110" cy="21" r="3"/>';
+
+    const copyBlock = document.createElement('span');
+    copyBlock.className = 'ribbon-copy';
+    const number = document.createElement('span');
+    number.className = 'ribbon-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const title = document.createElement('strong');
+    title.textContent = local(entry.title);
+    const subtitle = document.createElement('span');
+    subtitle.className = 'ribbon-chapter';
+    subtitle.textContent = local(entry.subtitle);
+    const description = document.createElement('span');
+    description.className = 'ribbon-description';
+    description.textContent = local(entry.description);
+    copyBlock.append(number, title, subtitle, description);
+    button.append(coverArt, ornament, copyBlock);
+    button.addEventListener('pointerenter', () => highlightStory(entry));
+    button.addEventListener('pointerleave', () => {
+      if (document.activeElement !== button) restoreAmbient();
+    });
+    button.addEventListener('focus', () => highlightStory(entry));
+    button.addEventListener('blur', () => {
+      if (!button.matches(':hover')) restoreAmbient();
+    });
+    button.addEventListener('click', () => {
+      highlightStory(entry);
+      selectedGameId = entry.gameId;
+      openChapterBook(entry.entryScene, true);
+    });
+    bookmarkList.append(button);
   });
 }
-
 function createBookMarkup() {
   const savedProgress = progressNow();
+  const selectedGame = storyCatalog.find((entry) => entry.gameId === selectedGameId);
   app.innerHTML = `
     <section class="chapter-book-screen is-arriving" aria-labelledby="book-heading">
       <div class="book-dim" aria-hidden="true"></div>
@@ -147,8 +212,8 @@ function createBookMarkup() {
           <article class="book-leaf index-leaf">
             <span class="leaf-corner leaf-corner-a" aria-hidden="true">❧</span>
             <p class="leaf-kicker">${L().finish}</p>
-            <h1 id="book-heading">${L().bookTitle}</h1>
-            <p class="book-intro">${L().bookIntro}</p>
+            <h1 id="book-heading"></h1>
+            <p id="book-intro-copy" class="book-intro"></p>
             <div class="chapter-count"><span>${L().index}</span><i></i><b id="checkpoint-count"></b></div>
             <nav id="checkpoint-tabs" class="checkpoint-tabs" aria-label="${L().index}"></nav>
             <div class="book-leaf-footer"><span>${L().rights}</span>${savedProgress ? `<button id="resume-story" class="leaf-bookmark resume-bookmark" type="button"><span aria-hidden="true">↻</span> ${L().continue}</button>` : ''}<button id="open-ledger" class="leaf-bookmark" type="button"><span aria-hidden="true">✦</span> ${L().ledger} <span aria-hidden="true">→</span></button></div>
@@ -169,6 +234,8 @@ function createBookMarkup() {
       </div>
       <section id="ledger-overlay" class="ledger-overlay" role="dialog" aria-modal="true" aria-labelledby="ledger-heading" hidden></section>
     </section>`;
+  document.querySelector('#book-heading').textContent = local(selectedGame?.title) || L().bookTitle;
+  document.querySelector('#book-intro-copy').textContent = local(selectedGame?.description) || L().bookIntro;
   renderCheckpointTabs();
   selectCheckpoint(selectedCheckpoint, false);
 

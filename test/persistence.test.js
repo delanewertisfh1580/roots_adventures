@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAME_ID, SAVE_VERSION, storageKeys, readProgress, writeProgress, readChoiceHistory, recordKeyChoice, clearChoiceHistory } from '../src/persistence.js';
 import { story, checkpoints } from '../src/story.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { storyCatalog } from '../src/catalog.js';
 
 class MemoryStorage {
   values = new Map();
@@ -20,16 +21,13 @@ test('versioned progress round-trips and isolates game IDs', () => {
   assert.notEqual(storageKeys().progress, storageKeys('another-game').progress);
 });
 
-test('legacy checkpoint migrates safely to the versioned save format', () => {
+test('a new browser session starts without creating a save', () => {
   const storage = new MemoryStorage();
-  storage.setItem('roots-adventures-checkpoint-v1', JSON.stringify({ checkpoint: checkpoints[1] }));
-  assert.deepEqual(readProgress(storage, story, checkpoints), {
-    gameId: GAME_ID, version: SAVE_VERSION, checkpoint: checkpoints[1], lastScene: checkpoints[1],
-  });
-  assert.ok(storage.getItem(storageKeys().progress));
+  assert.equal(readProgress(storage, story, checkpoints), null);
+  assert.equal(storage.getItem(storageKeys().progress), null);
 });
 
-test('corrupt, obsolete, and invalid saves do not become active progress', () => {
+test('corrupt, unsupported-version, and invalid saves do not become active progress', () => {
   const storage = new MemoryStorage();
   storage.setItem(storageKeys().progress, '{broken');
   assert.equal(readProgress(storage, story, checkpoints), null);
@@ -49,6 +47,19 @@ test('only explicitly marked pivotal choices are recorded and localized at displ
   assert.deepEqual(readChoiceHistory(storage), []);
 });
 
+test('the production catalog lists only the playable Roots story', () => {
+  assert.deepEqual(storyCatalog.map(({ gameId, status }) => ({ gameId, status })), [
+    { gameId: 'roots-adventures', status: 'available' },
+  ]);
+  for (const entry of storyCatalog) {
+    assert.ok(entry.title.ru && entry.title.en);
+    assert.ok(entry.subtitle.ru && entry.subtitle.en);
+    assert.ok(entry.description.ru && entry.description.en);
+    assert.ok(entry.entryScene in story);
+  }
+  assert.ok(existsSync(new URL('../assets/tavern-interior.jpg', import.meta.url)));
+});
+
 test('published HTML and app retain the shell selectors and book gameplay contract', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
@@ -66,14 +77,17 @@ test('published HTML and app retain the shell selectors and book gameplay contra
   }
   assert.match(app, /ArrowLeft:[\s\S]*ArrowRight:[\s\S]*ArrowUp:[\s\S]*ArrowDown:/);
   assert.match(app, /recordKeyChoice\(storage, story, currentScene, record, GAME_ID\)/);
-  assert.match(app, /class="home-action home-action-primary story-bookmark" id="open-book"/);
-  assert.match(app, /document\.querySelector\('#open-book'\)\.addEventListener\('click', \(\) => openChapterBook\(checkpoints\[0\], true\)\)/);
+  assert.match(app, /button\.className = 'story-ribbon'/);
+  assert.match(app, /button\.addEventListener\('pointerenter', \(\) => highlightStory\(entry\)\)/);
+  assert.match(app, /button\.addEventListener\('focus', \(\) => highlightStory\(entry\)\)/);
+  assert.match(app, /description\.className = 'ribbon-description'/);
+  assert.match(app, /button\.addEventListener\('click', \(\) => \{[\s\S]*?openChapterBook\(entry\.entryScene, true\)/);
+  assert.match(css, /\.story-ribbon:hover/);
+  assert.match(css, /\.story-world-layer\.is-visible/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(app, /tab\.addEventListener\('click', \(\) => selectCheckpoint\(id\)\)/);
   assert.match(app, /page\.querySelector\('#checkpoint-excerpt'\)\.textContent = local\(node\.text\)/);
   assert.match(app, /setHeader\(\);\s*renderHome\(\);/);
-  assert.doesNotMatch(app, /setHeader\(\);\s*openChapterBook\(/);
-  assert.match(css, /\.story-bookmark/);
-  assert.match(css, /\.chapter-book-screen\.is-arriving \.chapter-turn\{visibility:visible\}/);
   assert.match(app, /id="resume-story"/);
   assert.doesNotMatch(app, /import\s+['"]\.\/style\.css['"]/); // Styles are linked in HTML; browsers do not natively load CSS as a JS module.
 });

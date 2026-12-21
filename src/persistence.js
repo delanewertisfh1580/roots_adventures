@@ -20,17 +20,6 @@ export function readProgress(storage, graph, checkpointIds, gameId = GAME_ID) {
     // Treat corrupt or inaccessible storage as a new session without deleting it.
   }
 
-  // Preserve checkpoints created by the original single-screen release.
-  try {
-    const legacy = JSON.parse(storage.getItem('roots-adventures-checkpoint-v1') || 'null');
-    if (checkpointIds.includes(legacy?.checkpoint) && graph[legacy.checkpoint]) {
-      const migrated = { gameId, version: SAVE_VERSION, checkpoint: legacy.checkpoint, lastScene: legacy.checkpoint };
-      storage.setItem(keys.progress, JSON.stringify(migrated));
-      return migrated;
-    }
-  } catch {
-    // Storage can be disabled in privacy modes; keep the game playable.
-  }
   return null;
 }
 
