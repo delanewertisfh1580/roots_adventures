@@ -311,7 +311,7 @@ function createBookMarkup() {
           <div class="book-cover-underlay" aria-hidden="true"></div>
           <article class="book-leaf index-leaf">
             <span class="leaf-corner leaf-corner-a" aria-hidden="true">❧</span>
-            <p class="leaf-kicker">${L().finish}</p>
+            <p class="leaf-kicker">${L().finish}</p>${game.manifest.ageRating ? `<span class="archive-age">${game.manifest.ageRating}</span>` : ''}
             <h1 id="book-heading"></h1>
             <p id="book-intro-copy" class="book-intro"></p>
             <div class="chapter-count"><span>${L().index}</span><i></i><b id="checkpoint-count"></b></div>
@@ -384,7 +384,10 @@ function renderCheckpointTabs() {
     ornament.className = 'tab-ornament';
     ornament.setAttribute('aria-hidden', 'true');
     ornament.textContent = '✧';
-    tab.append(ornament, number);
+    const label = document.createElement('span');
+    label.className = 'tab-label';
+    label.textContent = local(node.title);
+    tab.append(ornament, number, label);
     tab.addEventListener('click', () => selectCheckpoint(id));
     nav.append(tab);
   });
