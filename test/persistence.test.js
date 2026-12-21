@@ -53,6 +53,8 @@ test('published HTML and app retain the shell selectors and book gameplay contra
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8') + readFileSync(new URL('../src/gameplay.css', import.meta.url), 'utf8');
+  assert.match(html, /href="\.\/src\/style\.css\?v=/);
+  assert.match(html, /script type="module" src="\.\/src\/app\.js\?v=/);
   for (const id of ['app', 'screen-reader-status', 'audio-warning', 'brand-home', 'brand-title', 'brand-tag', 'language-toggle', 'sound-toggle']) {
     assert.match(html, new RegExp(`id="${id}"`), `index.html must provide #${id}`);
   }
