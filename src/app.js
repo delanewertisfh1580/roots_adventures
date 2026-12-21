@@ -24,7 +24,7 @@ function home(){
   ? {edition:'КАРТОЧНОЕ ПРИКЛЮЧЕНИЕ', subtitle:'Говорят, вино развязывает язык. А иногда — целую цепочку неприятностей.', begin:'Новая игра', continue:'Продолжить', save:'ВАША ИСТОРИЯ', noSave:'НОВАЯ ИСТОРИЯ', noSaveDetail:'Бартеймер ждёт', footer:'ИСТОРИЯ, В КОТОРОЙ ВСЁ ПОШЛО НЕ ТАК', sound:'МУЗЫКА И ЯЗЫК — ВВЕРХУ СПРАВА'}
   : {edition:'A CARD-BASED ADVENTURE', subtitle:'They say wine loosens tongues. Sometimes, it unleashes a whole chain of trouble.', begin:'New game', continue:'Continue', save:'YOUR STORY', noSave:'A NEW STORY', noSaveDetail:'Bartheimer awaits', footer:'A STORY IN WHICH EVERYTHING WENT WRONG', sound:'MUSIC AND LANGUAGE — TOP RIGHT'};
  app.innerHTML=`<section class="home game-menu" aria-label="${L().brand}">
-  <div class="hero-art" role="img" aria-label="${L().alt}"></div><div class="hero-shade"></div><div class="menu-ambience" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-art" role="img" aria-label="${L().alt}"></div><div class="hero-shade"></div><div class="menu-ambience" aria-hidden="true"><div class="window-lights"><b></b><b></b><b></b><b></b><b></b></div><i></i><i></i><i></i><i></i><i></i></div>
   <div class="menu-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="menu-content">
    <div class="menu-kicker"><span>✦</span> ${copy.edition} <span>✦</span></div>

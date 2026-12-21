@@ -128,3 +128,15 @@ body.is-home{background:#211d15}
 @keyframes page-wash{to{opacity:1}}
 @media(max-width:700px){.opening-book{width:88vw;height:55vw;max-height:50vh}.menu-ambience:before{left:36%;width:50%}}
 @media(prefers-reduced-motion:reduce){.menu-ambience:before,.menu-ambience i{animation:none}.menu-button:hover,.menu-page:hover{transform:none}}
+
+/* Window glows follow the same cover-sized artwork on desktop and mobile. */
+.window-lights{position:absolute;top:50%;left:50%;width:max(100%,179.167vh);width:max(100%,179.167svh);height:max(100%,55.814vw);transform:translate(-50%,-50%);pointer-events:none}
+.window-lights b{position:absolute;width:6%;height:8%;border-radius:50%;background:radial-gradient(ellipse,#ffca6e9c 0%,#ffbd5b3a 38%,transparent 72%);mix-blend-mode:screen;filter:blur(5px);animation:window-flicker 3.6s ease-in-out infinite alternate}
+.window-lights b:nth-child(1){left:46.5%;top:30%;animation-delay:-1.4s}
+.window-lights b:nth-child(2){left:57%;top:30%;animation-delay:-2.6s;animation-duration:4.7s}
+.window-lights b:nth-child(3){left:54%;top:43%;animation-delay:-.7s;animation-duration:3.1s}
+.window-lights b:nth-child(4){left:59%;top:43%;animation-delay:-3.2s;animation-duration:5s}
+.window-lights b:nth-child(5){left:63%;top:54%;animation-delay:-1.8s;animation-duration:4s}
+@keyframes window-flicker{0%,100%{opacity:.2}24%{opacity:.65}29%{opacity:.4}53%{opacity:.78}57%{opacity:.46}78%{opacity:.68}}
+@media(max-width:700px){.window-lights{left:59%;transform:translate(-59%,-50%)}}
+@media(prefers-reduced-motion:reduce){.window-lights b{animation:none;opacity:.3}}
