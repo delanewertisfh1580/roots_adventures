@@ -1,0 +1,1467 @@
+ER_SCENE_ACT1_CH0_S1_WAKE:
+  chapter:
+    ru: "ГЛАВА 0 · КОМНАТА С БЕЛЫМИ СТЕНАМИ"
+    en: "CHAPTER 0 · THE WHITE ROOM"
+  place:
+    ru: "Симуляция · дом Рен"
+    en: "Simulation · the Ren house"
+  title:
+    ru: "Белая комната"
+    en: "The white room"
+  text:
+    ru: "Она приходит в себя на полу белой комнаты, будто уснула посреди шага. Солнце лежит на стене ровным квадратом, деревья за окном качаются в такт друг другу. Босая девочка в белом платье считает половицы и не помнит, зачем."
+    en: "She comes to on the floor of a white room, as if she fell asleep mid-step. Sunlight lies on the wall in a perfect square; outside, the trees sway in time with each other. A barefoot girl in a white dress counts the floorboards and cannot remember why."
+  next: ER_SCENE_ACT1_CH0_S1_WINDOW
+  objective:
+    ru: "Понять, что это за дом и почему она его не помнит"
+    en: "Work out what this house is and why she cannot remember it"
+  checkpoint: true
+  imageAsset: ER_ENV_WHITE_ROOM
+  musicTheme: white-room
+
+ER_SCENE_ACT1_CH0_S1_WINDOW:
+  chapter:
+    ru: "ГЛАВА 0 · ЛОЖНАЯ ИДИЛЛИЯ"
+    en: "CHAPTER 0 · FALSE IDYLL"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Три предмета"
+    en: "Three objects"
+  text:
+    ru: "Дверь заперта, окно не поддаётся, но стекло тёплое — будто за ним кто-то дышит. На полке грязно-розовый кролик, единственная цветная вещь в комнате, и от него пахнет стиральным порошком из её детства. В коридоре кто-то переступает с ноги на ногу."
+    en: "The door is locked and the window will not budge, but the glass is warm, as if someone were breathing on the other side. On the shelf sits a dirty pink rabbit, the room's only coloured thing, and it smells of the washing powder from her childhood. Out in the corridor, someone shifts their weight."
+  objective:
+    ru: "Найти выход из комнаты"
+    en: "Find a way out of the room"
+  choices:
+    - id: open
+      text:
+        ru: "Открыть окно"
+        en: "Open the window"
+      to: ER_SCENE_ACT1_CH0_S2_BUTTERFLY
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_WINDOW_OPENED
+            value: true
+    - id: rabbit
+      text:
+        ru: "Взять кролика"
+        en: "Take the rabbit"
+      to: ER_SCENE_ACT1_CH0_S2_BUTTERFLY
+      effects:
+        - setFlag:
+            id: ER_FLAG_ITEM_RABBIT_TAKEN
+            value: true
+    - id: listen
+      text:
+        ru: "Прислушаться к коридору"
+        en: "Listen to the corridor"
+      to: ER_SCENE_ACT1_CH0_S2_BUTTERFLY
+  imageAsset: ER_ENV_WHITE_ROOM
+  musicTheme: white-room
+
+ER_SCENE_ACT1_CH0_S2_BUTTERFLY:
+  chapter:
+    ru: "ГЛАВА 0 · ПРОВОДНИК"
+    en: "CHAPTER 0 · THE GUIDE"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Бабочка"
+    en: "The butterfly"
+  text:
+    ru: "Из щели под дверью вылетает голубая бабочка — слишком плавная для этой комнаты. Она садится на книжный шкаф, и книги за её спиной начинают падать сами."
+    en: "A blue butterfly slips out of the gap under the door — too smooth for this room. It settles on the bookcase, and the books behind it start falling on their own."
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_WINDOW_OPENED
+            equals: true
+      text:
+        ru: "Из открытого окна тянет холодом, и бабочка летит не из-под двери, а от стекла. Снаружи деревья качаются чуть быстрее, чем нужно."
+        en: "Cold air comes from the open window, and the butterfly flies from the glass rather than the doorway. Outside, the trees sway a little faster than they should."
+  next: ER_SCENE_ACT1_CH0_S2_BOOK
+  imageAsset: ER_ENV_WHITE_ROOM
+
+ER_SCENE_ACT1_CH0_S2_BOOK:
+  chapter:
+    ru: "ГЛАВА 0 · МИКРОГЛИТЧ"
+    en: "CHAPTER 0 · MICROGLITCH"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Книга без букв"
+    en: "A book without letters"
+  text:
+    ru: "Книга раскрывается сама. Вместо букв — нули и единицы ровными рядами, как строчки. На корешке чужой рукой выведено одно слово: 八百万. Бабочка сидит на странице и не улетает, а последняя строка обрывается на полуслове — так, что пальцы чешутся дочитать."
+    en: "The book opens by itself. Instead of letters: zeroes and ones in even rows, like lines of text. On the spine, in someone else's hand, one word: 八百万. The butterfly sits on the page and does not fly away, and the last line breaks off mid-sentence, in a way that makes her fingers itch to finish it."
+  choices:
+    - id: close
+      text:
+        ru: "Закрыть книгу ногой"
+        en: "Close the book with her foot"
+      to: ER_SCENE_ACT1_CH0_S3_MIRROR
+    - id: read
+      text:
+        ru: "Прочитать строку вслух"
+        en: "Read a line aloud"
+      to: ER_SCENE_ACT1_CH0_S3_MIRROR
+    - id: read_all
+      text:
+        ru: "Читать, пока хватает дыхания"
+        en: "Read until her breath runs out"
+      to: ER_SCENE_ACT1_CH0_S2_END_BOOK
+  imageAsset: ER_ENV_WHITE_ROOM
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH0_S3_MIRROR:
+  chapter:
+    ru: "ГЛАВА 0 · ОТРАЖЕНИЕ"
+    en: "CHAPTER 0 · THE REFLECTION"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Зеркало"
+    en: "The mirror"
+  text:
+    ru: "Бабочка садится на пыльное зеркало и растворяется в стекле. Отражение — девочка-подросток со шрамом на шее: она не повторяет движение, а поднимает руку первой, будто зовёт. За её спиной — коридор, которого в этой комнате нет, и оттуда слышно, как кто-то зовёт по имени."
+    en: "The butterfly lands on a dusty mirror and dissolves into the glass. The reflection is a teenage girl with a scar across her throat: she does not copy the movement — she raises her hand first, as if calling her over. Behind her is a corridor that is not in this room, and from it someone is calling a name."
+  objective:
+    ru: "Понять, кто смотрит из зеркала"
+    en: "Work out who is looking out of the mirror"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_MIRROR_SEEN
+            equals: true
+      text:
+        ru: "Зеркало уже знает, что она подойдёт. Отражение поднимает руку первым и ждёт ответа."
+        en: "The mirror already knows she will come closer. The reflection raises its hand first and waits for an answer."
+    - when:
+        - flag:
+            id: ER_FLAG_ITEM_RABBIT_TAKEN
+            equals: true
+      text:
+        ru: "Кролик в руках тёплый. В отражении его нет — только шрам на шее и чужие глаза, которые смотрят внимательнее, чем следует."
+        en: "The rabbit is warm in her hands. It is absent from the reflection — only the scar and someone else’s eyes, watching more closely than they should."
+  choices:
+    - id: hand
+      text:
+        ru: "Поднять руку"
+        en: "Raise her hand"
+      to: ER_SCENE_ACT1_CH0_S3_TOUCH
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_MIRROR_SEEN
+            value: true
+        - setFlag:
+            id: ER_FLAG_STORY_ILLUSION_BROKEN
+            value: true
+    - id: away
+      text:
+        ru: "Отвернуться"
+        en: "Turn away"
+      to: ER_SCENE_ACT1_CH0_S3_TOUCH
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_MIRROR_SEEN
+            value: true
+        - setFlag:
+            id: ER_FLAG_STORY_ILLUSION_BROKEN
+            value: true
+    - id: father
+      text:
+        ru: "Позвать отца"
+        en: "Call for her father"
+      to: ER_SCENE_ACT1_CH0_END_FATHER
+  checkpoint: true
+  keyChoice: true
+  imageAsset: ER_ENV_MIRROR
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH0_S3_TOUCH:
+  chapter:
+    ru: "ГЛАВА 0 · КОНТАКТ"
+    en: "CHAPTER 0 · CONTACT"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Полсекунды"
+    en: "Half a second"
+  text:
+    ru: "Ладони встречаются на стекле. Отражение отвечает с задержкой в полсекунды, и по стеклу идёт рябь. Комната за спиной начинает трескаться — сначала швами, потом всем сразу."
+    en: "Palms meet on the glass. The reflection answers half a second late, and ripples run across the surface. The room behind her starts to crack — along the seams first, then all at once."
+  next: ER_SCENE_ACT1_CH0_S4_COLLAPSE
+  imageAsset: ER_VFX_MIRROR_CRACK
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH0_S4_COLLAPSE:
+  chapter:
+    ru: "ГЛАВА 0 · РАСПАД"
+    en: "CHAPTER 0 · COLLAPSE"
+  place:
+    ru: "Симуляция · сбой"
+    en: "Simulation · failure"
+  title:
+    ru: "Трещины"
+    en: "Cracks"
+  text:
+    ru: "Стены расходятся по швам, из трещин сыплются зелёные строки. Окно лопается пикселями: за ним чернота и красные лампы серверов. Игрушки сереют, пол уходит вниз."
+    en: "The walls split along their seams, green lines spilling out of the cracks. The window bursts into pixels: behind it, darkness and red server lights. The toys turn grey, and the floor drops away."
+  next: ER_SCENE_ACT1_CH0_S4_FALL
+  imageAsset: ER_ENV_WHITE_ROOM_COLLAPSE
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH0_S4_FALL:
+  chapter:
+    ru: "ГЛАВА 0 · ПАДЕНИЕ"
+    en: "CHAPTER 0 · THE FALL"
+  place:
+    ru: "Между слоями"
+    en: "Between layers"
+  title:
+    ru: "Счёт до трёх"
+    en: "Counting to three"
+  text:
+    ru: "Голос без интонации считает до трёх. Белое, серое, чёрное — и на чёрном красным: ПРОЕКТ «ЭХО» · ФАЗА 2 · НЕСТАБИЛЬНОСТЬ. Падать некуда, но она падает."
+    en: "A voice without intonation counts to three. White, grey, black — and on the black, in red: PROJECT “ECHO” · PHASE 2 · INSTABILITY. There is nowhere to fall, and she falls."
+  next: ER_SCENE_ACT1_CH0_S5_MORGUE
+  imageAsset: ER_ENV_WHITE_ROOM_COLLAPSE
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH0_S5_MORGUE:
+  chapter:
+    ru: "ГЛАВА 0 · ПРОБУЖДЕНИЕ"
+    en: "CHAPTER 0 · WAKING"
+  place:
+    ru: "Панацея-7 · морг"
+    en: "Panacea-7 · morgue"
+  title:
+    ru: "Бирка"
+    en: "The tag"
+  text:
+    ru: "Капля бьёт о металл. Потолок, мигающая лампа, бирка со штрих-кодом на запястье. Она взрослая: руки длиннее, чем помнит. В разбитом зеркале — женщина со шрамом на шее, и это её лицо."
+    en: "A drop strikes metal. A ceiling, a flickering lamp, a barcode tag on her wrist. She is grown: her arms are longer than she remembers. In the shattered mirror, a woman with a scar across her throat — and it is her face."
+  objective:
+    ru: "Понять, где она и чьё это тело"
+    en: "Work out where she is and whose body this is"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_ILLUSION_BROKEN
+            equals: true
+      text:
+        ru: "Капля бьёт о металл. На ладонях — пыль от разбитого стекла, которого здесь нет. Бирка со штрих-кодом. В разбитом зеркале — взрослая женщина со шрамом на шее."
+        en: "A drop strikes metal. Her palms hold dust from broken glass that is not here. A barcode tag. In a shattered mirror, an adult woman with a scar across her throat."
+  next: ER_SCENE_ACT1_CH1_S1_DISSECTION
+  checkpoint: true
+  imageAsset: ER_ENV_MORGUE
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH0_END_FATHER:
+  chapter:
+    ru: "ГЛАВА 0 · ФИНАЛ"
+    en: "CHAPTER 0 · ENDING"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Папа не отвечает"
+    en: "Father does not answer"
+  text:
+    ru: "Она зовёт отца. Дом отвечает детским смехом из-за стены — записанным, слишком ровным. Зеркало гаснет, утро в белой комнате не кончается, и звать больше некого."
+    en: "She calls for her father. The house answers with a child’s laughter from behind the wall — recorded, too even. The mirror goes dark, morning in the white room never ends, and there is no one left to call."
+  endingKind: alternative
+  imageAsset: ER_ENV_WHITE_ROOM
+  musicTheme: white-room
+
+ER_SCENE_ACT1_CH1_S1_DISSECTION:
+  chapter:
+    ru: "ГЛАВА I · ГНИЛАЯ КОЛЫБЕЛЬ"
+    en: "CHAPTER I · THE ROTTEN CRADLE"
+  place:
+    ru: "Панацея-7 · прозекторская"
+    en: "Panacea-7 · dissection room"
+  title:
+    ru: "Не верь зеркалам"
+    en: "Do not trust mirrors"
+  text:
+    ru: "Коридор прозекторской завален стеклом и телами в бирюзовых бирках; на бирках даты — все эта неделя. На стене выцарапано: НЕ ВЕРЬ ЗЕРКАЛАМ. В ухе трещит чужой синтез: «Кобра. Слышишь? За нами идут. Вниз, к воде». Позади остался морг, откуда она вышла."
+    en: "The dissection corridor is choked with glass and bodies in turquoise tags; the tags carry dates, all from this week. Scratched on the wall: DO NOT TRUST MIRRORS. Static in her ear, a stranger's voice: “Kobra. Hear me? They're coming. Down, to the water.” Behind her is the morgue she walked out of."
+  objective:
+    ru: "Найти безопасную комнату, пока не пришли санитары"
+    en: "Find a safe room before the orderlies arrive"
+  choices:
+    - id: listen
+      text:
+        ru: "Слушать Фантома"
+        en: "Listen to Phantom"
+      to: ER_SCENE_ACT1_CH1_S1_SAFE
+    - id: bodies
+      text:
+        ru: "Осмотреть тела"
+        en: "Examine the bodies"
+      to: ER_SCENE_ACT1_CH1_S1_SAFE
+      effects:
+        - setFlag:
+            id: ER_FLAG_TRUST_PHANTOM_DOUBT
+            value: true
+    - id: collector
+      text:
+        ru: "Сразу в коллектор"
+        en: "Straight to the collector"
+      to: ER_SCENE_ACT1_CH1_S2_COLLECTOR
+    - id: back
+      text:
+        ru: "Вернуться в морг"
+        en: "Go back to the morgue"
+      to: ER_SCENE_ACT1_CH1_S1_END_RETURN
+  checkpoint: true
+  imageAsset: ER_ENV_DISSECTION
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH1_S1_SAFE:
+  chapter:
+    ru: "ГЛАВА I · УБЕЖИЩЕ"
+    en: "CHAPTER I · THE SHELTER"
+  place:
+    ru: "Панацея-7 · техническая комната"
+    en: "Panacea-7 · service room"
+  title:
+    ru: "Терминал Фантома"
+    en: "Phantom’s terminal"
+  text:
+    ru: "Техническая комната: терминал с пульсирующей маской и аптечный шкаф с кодовым замком. На полу записка санитара: «код — дата рождения дочери, наоборот». Сквозь стену слышно, как открываются и закрываются двери: санитары идут по этажу, а в шкафу за стеклом что-то тяжёлое."
+    en: "A service room: a terminal with a pulsing mask, and a medicine cabinet with a combination lock. On the floor, an orderly's note: “the code is my daughter's birthday, reversed.” Through the wall come doors opening and closing: orderlies moving along the floor, and something heavy behind the cabinet glass."
+  objective:
+    ru: "Вскрыть шкаф до прихода санитаров"
+    en: "Crack the cabinet before the orderlies arrive"
+  choices:
+    - id: hack
+      text:
+        ru: "Взломать замок по записке"
+        en: "Crack the lock from the note"
+      to: ER_SCENE_ACT1_CH1_S2_COLLECTOR
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_SAFE_HACKED
+            value: true
+    - id: ask
+      text:
+        ru: "Спросить про рентген"
+        en: "Ask about the x-ray"
+      to: ER_SCENE_ACT1_CH1_S1_SAFE_ASK
+    - id: skip
+      text:
+        ru: "Не задерживаться"
+        en: "Not linger"
+      to: ER_SCENE_ACT1_CH1_S2_COLLECTOR
+  imageAsset: ER_ENV_SAFE_ROOM
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH1_S1_SAFE_ASK:
+  chapter:
+    ru: "ГЛАВА I · РЕНТГЕН"
+    en: "CHAPTER I · THE X-RAY"
+  place:
+    ru: "Панацея-7 · техническая комната"
+    en: "Panacea-7 · service room"
+  title:
+    ru: "Пациент Рен А."
+    en: "Patient Ren A."
+  text:
+    ru: "«Не отвлекайся», — обрывает Фантом, но на снимке вместо сердца кибернетическое ядро. Подпись: «Пациент Рен А., проект ЭХО, фаза 1». Синтез молчит две секунды — впервые."
+    en: "“Don’t get distracted,” Phantom cuts in — but where the heart should be, the scan shows a cybernetic core. Caption: “Patient Ren A., project ECHO, phase 1.” The synthesis is silent for two seconds, for the first time."
+  next: ER_SCENE_ACT1_CH1_S2_COLLECTOR
+  imageAsset: ER_ENV_SAFE_ROOM
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH1_S2_COLLECTOR:
+  chapter:
+    ru: "ГЛАВА I · КОЛЛЕКТОР"
+    en: "CHAPTER I · THE COLLECTOR"
+  place:
+    ru: "Коллекторный лабиринт"
+    en: "Collector labyrinth"
+  title:
+    ru: "Тёплая вода"
+    en: "Warm water"
+  text:
+    ru: "Коллектор дышит теплом и мхом. Вода по колено, где-то капает, и в боковом отводе кто-то бормочет имя, которого она не помнит. Фантом в ухе: «Не отвечай. Иди прямо»."
+    en: "The collector breathes warmth and moss. Water to the knee, something dripping, and in a side branch someone mutters a name she does not remember. Phantom in her ear: “Don’t answer. Walk straight.”"
+  objective:
+    ru: "Пройти коллектор и не потерять голос в ухе"
+    en: "Get through the collector without losing the voice in her ear"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_SAFE_HACKED
+            equals: true
+      text:
+        ru: "Коллектор дышит теплом и мхом. В кармане — два шприца из шкафа. Из бокового отвода слышно бормотание, и оно повторяет имя, которого она не помнит."
+        en: "The collector breathes warmth and moss. Two syringes from the cabinet sit in her pocket. From a side branch comes muttering, repeating a name she does not remember."
+  next: ER_SCENE_ACT1_CH1_S2_WHISPERER
+  checkpoint: true
+  imageAsset: ER_ENV_COLLECTOR
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH1_S2_WHISPERER:
+  chapter:
+    ru: "ГЛАВА I · ШЕПЧУЩИЙ"
+    en: "CHAPTER I · THE WHISPERER"
+  place:
+    ru: "Коллектор · боковой отвод"
+    en: "Collector · side branch"
+  title:
+    ru: "«Не убивай»"
+    en: "“Don’t kill me”"
+  text:
+    ru: "Шепчущий сидит в углу, придерживая протез позвоночника, и смотрит на неё так, как смотрят на вернувшихся. «Акира… маленькая госпожа… не убивай». Он знает имя, которого нет на бирке. В ухе: «Ловушка. Добей». За спиной — тёмный отвод с водой."
+    en: "The Whisperer sits in the corner, holding its spinal prosthesis, looking at her the way people look at those who came back. “Akira… little mistress… don't kill me.” It knows a name that is not on the tag. In her ear: “A trap. Finish it.” Behind her is a dark branch of water."
+  objective:
+    ru: "Решить, что делать с тем, кто её узнал"
+    en: "Decide what to do about the one who recognised her"
+  choices:
+    - id: spare
+      text:
+        ru: "Пощадить"
+        en: "Spare it"
+      to: ER_SCENE_ACT1_CH1_S2_AFTER
+      effects:
+        - setFlag:
+            id: ER_FLAG_MORAL_WHISPERER_SPARED
+            value: true
+    - id: finish
+      text:
+        ru: "Добить"
+        en: "Finish it"
+      to: ER_SCENE_ACT1_CH1_S2_AFTER
+      effects:
+        - setFlag:
+            id: ER_FLAG_MORAL_WHISPERER_KILLED
+            value: true
+    - id: retreat
+      text:
+        ru: "Отступить в темноту"
+        en: "Retreat into the dark"
+      to: ER_SCENE_ACT1_CH1_S2_END_RETREAT
+  keyChoice: true
+  imageAsset: ER_ENV_COLLECTOR
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH1_S2_AFTER:
+  chapter:
+    ru: "ГЛАВА I · ПОСЛЕДСТВИЕ"
+    en: "CHAPTER I · CONSEQUENCE"
+  place:
+    ru: "Коллектор"
+    en: "The collector"
+  title:
+    ru: "Шаги за спиной"
+    en: "Steps behind"
+  text:
+    ru: "Она идёт дальше, считая шаги. Фантом молчит — впервые за всё время."
+    en: "She walks on, counting her steps. Phantom is silent — for the first time since she woke."
+  objective:
+    ru: "Выйти из коллектора к нижнему ярусу"
+    en: "Get out of the collector to the lower tier"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_MORAL_WHISPERER_SPARED
+            equals: true
+      text:
+        ru: "За спиной, в темноте, кто-то поднимается на ноги и идёт следом. Фантом: «Я предупреждал»."
+        en: "Behind her, in the dark, someone gets up and follows. Phantom: “I warned you.”"
+    - when:
+        - flag:
+            id: ER_FLAG_MORAL_WHISPERER_KILLED
+            equals: true
+      text:
+        ru: "Кровь на трубе сохнет быстро. В ухе — довольное: «Теперь ты — смерть». На секунду в луже отражается плачущая девочка."
+        en: "Blood dries fast on the pipe. In her ear, pleased: “Now you are death.” For a second the puddle reflects a crying girl."
+  next: ER_SCENE_ACT1_CH1_S3_ZOLA
+  imageAsset: ER_ENV_COLLECTOR
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH1_S2_END_RETREAT:
+  chapter:
+    ru: "ГЛАВА I · ФИНАЛ"
+    en: "CHAPTER I · ENDING"
+  place:
+    ru: "Коллектор · отвод"
+    en: "Collector · side branch"
+  title:
+    ru: "Отступить в темноту"
+    en: "Retreat into the dark"
+  text:
+    ru: "Она уходит вбок, в затопленный отвод, и вода закрывает след. Коллектор глушит и шаги, и голос в ухе. Кто она — остаётся вопросом без ответа, и задать его больше некому."
+    en: "She slips sideways into a flooded branch and the water closes over her track. The collector muffles both her steps and the voice in her ear. Who she is stays a question without an answer, and there is no one left to ask."
+  endingKind: alternative
+  imageAsset: ER_ENV_COLLECTOR
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH1_S3_ZOLA:
+  chapter:
+    ru: "ГЛАВА I · ЗОЛА"
+    en: "CHAPTER I · ZOLA"
+  place:
+    ru: "Трущобный ярус · Зола"
+    en: "Slum tier · Zola"
+  title:
+    ru: "Жестянщик"
+    en: "The tinker"
+  text:
+    ru: "«Зола»: ржавые контейнеры, пар, грязный неон, над головой километры перекрытий. Жестянщик стучит по плате: «Карта за детали. Или работай даром — мне всё равно, ты всё равно не дойдёшь». За ним свалка имплантов, у крематория кто-то поёт, а про призрака здесь говорят все подряд."
+    en: "“Zola”: rusted containers, steam, dirty neon, kilometres of decks overhead. The tinker taps a circuit board: “A map for parts. Or work for nothing — I don't care, you won't make it anyway.” Behind him is a heap of implants, someone is singing by the crematorium, and everyone here talks about the ghost."
+  objective:
+    ru: "Достать карту к Шифровальне"
+    en: "Get a map to the Cipher"
+  choices:
+    - id: trade
+      text:
+        ru: "Отдать детали за карту"
+        en: "Trade parts for the map"
+      to: ER_SCENE_ACT1_CH1_S3_SESSION
+    - id: ghost
+      text:
+        ru: "Спросить про призрака"
+        en: "Ask about the ghost"
+      to: ER_SCENE_ACT1_CH1_S3_SESSION
+      effects:
+        - setFlag:
+            id: ER_FLAG_TRUST_PHANTOM_DOUBT
+            value: true
+    - id: scrap
+      text:
+        ru: "Порыться в свалке имплантов"
+        en: "Dig through the implant heap"
+      to: ER_SCENE_ACT1_CH1_S3_SCRAP
+    - id: crematorium
+      text:
+        ru: "Идти к крематорию"
+        en: "Head for the crematorium"
+      to: ER_SCENE_ACT1_CH1_S3_SESSION
+  checkpoint: true
+  keyChoice: true
+  imageAsset: ER_ENV_ZOLA
+  musicTheme: zola
+
+ER_SCENE_ACT1_CH1_S3_SCRAP:
+  chapter:
+    ru: "ГЛАВА I · СВАЛКА"
+    en: "CHAPTER I · THE HEAP"
+  place:
+    ru: "Зола · свалка имплантов"
+    en: "Zola · implant heap"
+  title:
+    ru: "Кролик"
+    en: "The rabbit"
+  text:
+    ru: "Под платами — игрушечный кролик: грязный, оплавленный по швам, с той же меткой на ухе, что и в белой комнате. При касании по экрану идёт рябь, и чужой шёпот произносит: «потеряла… потеряла…». Забрать его — значит признать, что комната была."
+    en: "Under the boards lies a toy rabbit: dirty, seams half melted, with the same mark on its ear as in the white room. At a touch the screen ripples, and a stranger's whisper says: “lost it… lost it…” Taking it means admitting the room was real."
+  choices:
+    - id: take
+      text:
+        ru: "Забрать кролика"
+        en: "Take the rabbit"
+      to: ER_SCENE_ACT1_CH1_S3_SESSION
+      effects:
+        - setFlag:
+            id: ER_FLAG_ITEM_RABBIT_TAKEN
+            value: true
+    - id: leave
+      text:
+        ru: "Оставить как есть"
+        en: "Leave it as it lies"
+      to: ER_SCENE_ACT1_CH1_S3_SESSION
+  keyChoice: true
+  imageAsset: ER_ITEM_RABBIT
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH1_S3_SESSION:
+  chapter:
+    ru: "ГЛАВА I · СЕАНС №1"
+    en: "CHAPTER I · SESSION 1"
+  place:
+    ru: "Безопасная комната · кабинет"
+    en: "Safe room · office"
+  title:
+    ru: "Диагностика"
+    en: "Diagnostics"
+  text:
+    ru: "Безопасная комната: экран биометрии, два стула, ни одного выхода наружу. «Что видела, когда имплант включился?» — спрашивает Фантом. Снаружи ждёт лифт вниз, в Золу, и от ответа зависит, откроют ли его."
+    en: "A safe room: a biometric screen, two chairs, no way out. “What did you see when the implant came on?” Phantom asks. Outside, a lift waits to take her down to Zola, and her answer decides whether it opens."
+  objective:
+    ru: "Пройти сеанс и получить допуск вниз"
+    en: "Pass the session and get clearance to go down"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_TRUST_PHANTOM_DOUBT
+            equals: true
+      text:
+        ru: "Безопасная комната. Биометрия мигает жёлтым. «Ты мне ещё веришь?» — спрашивает Фантом вместо вопроса о импланте."
+        en: "A safe room. Biometrics blink yellow. “Do you still trust me?” Phantom asks instead of the question about the implant."
+  choices:
+    - id: blood
+      text:
+        ru: "Кровь"
+        en: "Blood"
+      to: ER_SCENE_ACT1_CH2_S1_ADMISSION
+    - id: mirror
+      text:
+        ru: "Зеркало"
+        en: "A mirror"
+      to: ER_SCENE_ACT1_CH2_S1_ADMISSION
+    - id: silence
+      text:
+        ru: "Тишину"
+        en: "Silence"
+      to: ER_SCENE_ACT1_CH2_S1_ADMISSION
+  imageAsset: ER_ENV_SESSION
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH2_S1_ADMISSION:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · приёмный покой"
+    en: "Mercy-3 · admissions"
+  title:
+    ru: "Приёмный покой"
+    en: "Admissions"
+  text:
+    ru: "Из коллектора она выбирается через пролом в стене — вместо входа. Каталки стоят рядами, как очередь, которая уже не двинется; за ними палаты. В ухе: «Раньше здесь чинили бедняков. Потом начали разбирать на запчасти». В конце коридора спят дроны-санитары, а зеркало над стойкой треснуло от угла до угла."
+    en: "She climbs out of the collector through a hole in the wall where a door should be. Gurneys stand in rows like a queue that will never move; the wards are beyond them. In her ear: “They used to patch up the poor here. Then they started taking them apart.” At the end of the corridor, orderly drones sleep, and the mirror above the desk is cracked corner to corner."
+  objective:
+    ru: "Найти стабилизатор нейросети в операционной"
+    en: "Find the neural stabiliser in the operating theatre"
+  choices:
+    - id: mirror
+      text:
+        ru: "Заглянуть в треснувшее зеркало"
+        en: "Look into the cracked mirror"
+      to: ER_SCENE_ACT1_CH2_S1_MIRROR
+    - id: rows
+      text:
+        ru: "Идти вдоль каталок"
+        en: "Follow the row of gurneys"
+      to: ER_SCENE_ACT1_CH2_S2_WARD
+    - id: charge
+      text:
+        ru: "Ринуться на дронов"
+        en: "Charge the drones"
+      to: ER_SCENE_ACT1_CH2_S1_END_DRONES
+  checkpoint: true
+  imageAsset: ER_ENV_ADMISSION
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH2_S1_MIRROR:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · приёмный покой"
+    en: "Mercy-3 · admissions"
+  title:
+    ru: "Отражение без имплантов"
+    en: "A reflection without implants"
+  text:
+    ru: "В треснувшем зеркале Кобра без имплантов, с чистым лицом, а за её спиной стоит тень и ждёт, пока она обернётся. Отражение дышит чаще, чем она. Дроны за стойкой спят, но один мигает жёлтым, и до палат идти мимо них."
+    en: "In the cracked mirror Kobra has no implants and a clean face, and behind her shoulders a shadow waits for her to turn. The reflection breathes faster than she does. The drones behind the desk sleep, but one blinks yellow, and the wards lie past them."
+  objective:
+    ru: "Не задерживаться в приёмном покое"
+    en: "Do not linger in admissions"
+  choices:
+    - id: look
+      text:
+        ru: "Смотреть на отражение"
+        en: "Keep watching the reflection"
+      to: ER_SCENE_ACT1_CH2_S2_WARD
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_MIRROR_SEEN
+            value: true
+    - id: turn
+      text:
+        ru: "Обернуться на тень"
+        en: "Turn to the shadow"
+      to: ER_SCENE_ACT1_CH2_S1_END_SHADOW
+    - id: away
+      text:
+        ru: "Отвернуться и уйти"
+        en: "Turn away and leave"
+      to: ER_SCENE_ACT1_CH2_S2_WARD
+  imageAsset: ER_ENV_MIRROR
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH2_S1_END_DRONES:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · приёмный покой"
+    en: "Mercy-3 · admissions"
+  title:
+    ru: "Пациент принят"
+    en: "Patient admitted"
+  text:
+    ru: "Она бьёт первого дрона, и остальные просыпаются одновременно. Скальпели холодные и точные. Приёмный покой снова принимает пациента, только теперь её."
+    en: "She strikes the first drone and the rest wake at once. The scalpels are cold and precise. Admissions takes a patient again, and this time it is her."
+  endingKind: alternative
+  imageAsset: ER_ENV_ADMISSION
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH2_S1_END_SHADOW:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · приёмный покой"
+    en: "Mercy-3 · admissions"
+  title:
+    ru: "Пусто за спиной"
+    en: "Nothing behind her"
+  text:
+    ru: "Она оборачивается — за спиной пусто. В стекле тень остаётся и поднимает руку. Потом зеркало гаснет, вместе с ним гаснет свет, и выхода больше нет."
+    en: "She turns: nothing behind her. In the glass the shadow stays and raises a hand. Then the mirror goes dark, the light with it, and there is no way out anymore."
+  endingKind: alternative
+  imageAsset: ER_ENV_MIRROR
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH2_S2_WARD:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · палата 404"
+    en: "Mercy-3 · ward 404"
+  title:
+    ru: "Палата 404"
+    en: "Ward 404"
+  text:
+    ru: "Номер на двери нарисован от руки. Внутри — кровать с цепями, старик под капельницей и тумбочка: кролик, зашитый хирургической нитью, фото с оторванным лицом и шкатулка с янтарной бабочкой. Старик не спит: он смотрит на шкатулку и шепчет «не надо»."
+    en: "The number on the door is drawn by hand. Inside: a chained bed, an old man on a drip, and a bedside table with a rabbit sewn up with surgical thread, a photo with its face torn off, and a box holding an amber butterfly. The old man is awake: he watches the box and whispers “don't.”"
+  objective:
+    ru: "Найти в палате 404 то, что ведёт дальше"
+    en: "Find what leads onward inside ward 404"
+  choices:
+    - id: rabbit
+      text:
+        ru: "Взять кролика"
+        en: "Take the rabbit"
+      to: ER_SCENE_ACT1_CH2_S2_LEAVE
+      effects:
+        - setFlag:
+            id: ER_FLAG_ITEM_RABBIT_TAKEN
+            value: true
+    - id: photo
+      text:
+        ru: "Взять фотографию"
+        en: "Take the photograph"
+      to: ER_SCENE_ACT1_CH2_S2_LEAVE
+      effects:
+        - setFlag:
+            id: ER_FLAG_ITEM_PHOTO_TAKEN
+            value: true
+    - id: amber
+      text:
+        ru: "Открыть шкатулку"
+        en: "Open the box"
+      to: ER_SCENE_ACT1_CH2_S2_AMBER
+    - id: leave
+      text:
+        ru: "Ничего не трогать"
+        en: "Touch nothing"
+      to: ER_SCENE_ACT1_CH2_S2_LEAVE
+  keyChoice: true
+  imageAsset: ER_ENV_WARD_404
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH2_S2_AMBER:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · палата 404"
+    en: "Mercy-3 · ward 404"
+  title:
+    ru: "Янтарная бабочка"
+    en: "The amber butterfly"
+  text:
+    ru: "В янтаре — бабочка, та же, что в белой комнате. Старик тянется к шкатулке, но ремень держит. «Не надо», — повторяет он. Шкатулка тёплая, будто внутри что-то ещё живо, а на крышке след от ногтя: её уже пытались открыть."
+    en: "In the amber, a butterfly: the one from the white room. The old man reaches for the box, but the strap holds him. “Don't,” he repeats. The box is warm, as if something inside is still alive, and there is a fingernail scratch on the lid: someone already tried to open it."
+  objective:
+    ru: "Решить судьбу бабочки"
+    en: "Decide what happens to the butterfly"
+  choices:
+    - id: break
+      text:
+        ru: "Разбить янтарь"
+        en: "Break the amber"
+      to: ER_SCENE_ACT1_CH2_S2_LEAVE
+      effects:
+        - setFlag:
+            id: ER_FLAG_ITEM_BUTTERFLY_LOST
+            value: true
+    - id: keep
+      text:
+        ru: "Закрыть шкатулку"
+        en: "Close the box"
+      to: ER_SCENE_ACT1_CH2_S2_LEAVE
+  keyChoice: true
+  imageAsset: ER_ITEM_AMBER
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH2_S2_LEAVE:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · палата 404"
+    en: "Mercy-3 · ward 404"
+  title:
+    ru: "Двойные двери"
+    en: "The double doors"
+  text:
+    ru: "Старик не просыпается, монитор считает что-то своё. Коридор выводит к дверям с надписью «ОПЕРАЦИОННЫЙ БЛОК». За ними ровный гул, как у холодильника, и голос Фантома: «Там. Заходи»."
+    en: "The old man does not wake; the monitor counts something of its own. The corridor ends at double doors marked OPERATING THEATRE. Behind them a steady hum, like a refrigerator, and Phantom’s voice: “There. Go in.”"
+  objective:
+    ru: "Найти стабилизатор в операционной"
+    en: "Find the stabiliser in the operating theatre"
+  next: ER_SCENE_ACT1_CH2_S3_OP
+  imageAsset: ER_ENV_ADMISSION
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH2_S3_OP:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · операционная"
+    en: "Mercy-3 · operating theatre"
+  title:
+    ru: "Диагноз"
+    en: "The diagnosis"
+  text:
+    ru: "Операционная под зеркальным потолком. Голограмма старика в халате собирается из помех: «Пациент: Кобра. Диагноз: душевное разложение. Рекомендация: полная экзентерация. Ложись». Дроны уже подняли манипуляторы, двери за спиной ещё открыты, а на подносе у стены лежит то, за чем она шла."
+    en: "An operating theatre under a mirrored ceiling. A hologram of an old man in scrubs assembles out of interference: “Patient: Kobra. Diagnosis: spiritual decay. Recommendation: full exenteration. Lie down.” The drones have raised their manipulators, the doors behind her are still open, and on a tray by the wall lies what she came for."
+  objective:
+    ru: "Получить стабилизатор нейросети"
+    en: "Get the neural stabiliser"
+  choices:
+    - id: fight
+      text:
+        ru: "Отказаться и драться"
+        en: "Refuse and fight"
+      to: ER_SCENE_ACT1_CH2_S3_OP_END
+    - id: ask
+      text:
+        ru: "Спросить про проект «Эхо»"
+        en: "Ask about project ECHO"
+      to: ER_SCENE_ACT1_CH2_S3_OP_ASK
+    - id: lie
+      text:
+        ru: "Лечь на стол"
+        en: "Lie down on the table"
+      to: ER_SCENE_ACT1_CH2_S3_END_ASCLEPIUS
+    - id: flee
+      text:
+        ru: "Бежать из операционной"
+        en: "Run out of the theatre"
+      to: ER_SCENE_ACT1_CH2_S3_END_FLEE
+  checkpoint: true
+  keyChoice: true
+  imageAsset: ER_ENV_ASCLEPIUS
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH2_S3_OP_ASK:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · операционная"
+    en: "Mercy-3 · operating theatre"
+  title:
+    ru: "Седьмая запись"
+    en: "The seventh record"
+  text:
+    ru: "«Проект „Эхо“ — попытка сохранить человека, у которого больше нет тела. Ты — седьмая запись. Восьмая не понадобилась». Дроны поднимают манипуляторы: разговор окончен."
+    en: "“Project ECHO is an attempt to preserve a person who no longer has a body. You are the seventh record. The eighth was not needed.” The drones raise their manipulators: the conversation is over."
+  next: ER_SCENE_ACT1_CH2_S3_OP_END
+  imageAsset: ER_ENV_ASCLEPIUS
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH2_S3_OP_END:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · операционная"
+    en: "Mercy-3 · operating theatre"
+  title:
+    ru: "Ошибка диагностики"
+    en: "Diagnostic error"
+  text:
+    ru: "Дроны падают один за другим, лазерная решётка гаснет. Асклепий говорит ровно: «Ошибка диагностики. Неизлечима. Оставляю тебя гнить изнутри». На подносе остаётся стабилизатор нейросети — один, и в висках уже начинает звенеть."
+    en: "The drones fall one by one and the laser grid dies. Asclepius says evenly: “Diagnostic error. Incurable. I leave you to rot from inside.” A neural stabiliser is left on the tray — one — and the ringing in her temples is already starting."
+  objective:
+    ru: "Вколоть стабилизатор и дойти до безопасной комнаты"
+    en: "Inject the stabiliser and reach the safe room"
+  choices:
+    - id: inject
+      text:
+        ru: "Вколоть стабилизатор"
+        en: "Inject the stabiliser"
+      to: ER_SCENE_ACT1_CH2_S4_SESSION2
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_STABILIZER
+            value: true
+    - id: keep
+      text:
+        ru: "Сохранить на потом"
+        en: "Keep it for later"
+      to: ER_SCENE_ACT1_CH2_S4_SESSION2
+    - id: leave_it
+      text:
+        ru: "Оставить на подносе"
+        en: "Leave it on the tray"
+      to: ER_SCENE_ACT1_CH2_S4_SESSION2
+  keyChoice: true
+  imageAsset: ER_ITEM_STABILIZER
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH2_S3_END_ASCLEPIUS:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Милосердие-3 · операционная"
+    en: "Mercy-3 · operating theatre"
+  title:
+    ru: "Анестезия не требуется"
+    en: "No anaesthetic required"
+  text:
+    ru: "Она ложится. Ремни затягиваются сами. «Анестезия не требуется», — говорит Асклепий. Последнее, что она видит, — бабочка на мониторе, которая перестаёт бить крыльями."
+    en: "She lies down. The straps tighten themselves. “No anaesthetic required,” says Asclepius. The last thing she sees is a butterfly on the monitor that stops beating its wings."
+  endingKind: alternative
+  imageAsset: ER_ENV_ASCLEPIUS
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH2_S4_SESSION2:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Безопасная комната · ординаторская"
+    en: "Safe room · staff room"
+  title:
+    ru: "Сеанс №2 · помехи"
+    en: "Session 2 · interference"
+  text:
+    ru: "Ординаторская. Плакат «Амальгамы» перечёркнут кровью, на столе чужие бинты. Фантом на связи, но голос рвётся: «Стабилизатор — костыль. Шифровальня рядом. Там всё узнаешь». По коридору уже идут, и у неё есть время на один вопрос."
+    en: "The staff room. An Amalgam poster is crossed out in blood, someone else's bandages on the table. Phantom is on the line, but his voice keeps breaking: “The stabiliser is a crutch. The Cipher is close. You will learn everything there.” Boots are already in the corridor, and she has time for one question."
+  objective:
+    ru: "Узнать, что находится в Шифровальне"
+    en: "Find out what is inside the Cipher"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_ITEM_PHOTO_TAKEN
+            equals: true
+      text:
+        ru: "В ординаторской на столе лежит фотография из палаты 404: старик, женщина и девочка без лица. Фантом говорит тише: «Шифровальня рядом. Там всё узнаешь»."
+        en: "On the staff-room table lies the photograph from ward 404: an old man, a woman, and a girl with no face. Phantom speaks more quietly: “The Cipher is close. You will learn everything there.”"
+    - when:
+        - flag:
+            id: ER_FLAG_TRUST_PHANTOM_DOUBT
+            equals: true
+      text:
+        ru: "Ординаторская. Биометрия мигает жёлтым. «Ты ещё слушаешь меня?» — спрашивает Фантом. Плакат «Амальгамы» на стене перечёркнут кровью."
+        en: "The staff room. Biometrics blink yellow. “Are you still listening to me?” Phantom asks. The Amalgam poster on the wall is crossed out in blood."
+  choices:
+    - id: echo
+      text:
+        ru: "Что такое «Эхо»?"
+        en: "What is ECHO?"
+      to: ER_SCENE_ACT1_CH3_S1_TUNNELS
+    - id: why
+      text:
+        ru: "Почему ты помогаешь?"
+        en: "Why are you helping me?"
+      to: ER_SCENE_ACT1_CH3_S1_TUNNELS
+    - id: silent
+      text:
+        ru: "Промолчать"
+        en: "Say nothing"
+      to: ER_SCENE_ACT1_CH2_S4_END_SILENCE
+  imageAsset: ER_ENV_SESSION
+  musicTheme: phantom
+
+ER_SCENE_ACT1_CH2_S4_END_SILENCE:
+  chapter:
+    ru: "ГЛАВА II · КРОВАВЫЙ ДОК"
+    en: "CHAPTER II · THE BLOODY DOCK"
+  place:
+    ru: "Безопасная комната · ординаторская"
+    en: "Safe room · staff room"
+  title:
+    ru: "На одного больше"
+    en: "One more in the room"
+  text:
+    ru: "Она молчит слишком долго. «Тогда слушай», — говорит кто-то другим голосом. Дверь ординаторской запирается изнутри, и в комнате становится на одного человека больше."
+    en: "She stays silent too long. “Then listen,” says someone in another voice. The staff-room door locks from the inside, and there is one more person in the room."
+  endingKind: alternative
+  imageAsset: ER_ENV_SESSION
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH3_S1_TUNNELS:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Под дамбой · коммуникации"
+    en: "Under the dam · tunnels"
+  title:
+    ru: "Коммуникации"
+    en: "The tunnels"
+  text:
+    ru: "Под дамбой вода стоит по колено, бетон крошится под ногами. На стене граффити RADIO MOTOKO, рядом контейнер с табличкой «Section 9» — из него тянет сухим теплом. Впереди вода уходит вниз, к ядру, а слева темнеет технический колодец. Фантом: «Ядро ниже. Не отвлекайся»."
+    en: "Under the dam the water stands knee-deep and the concrete crumbles underfoot. On the wall: RADIO MOTOKO, and beside it a container marked SECTION 9 that breathes dry warmth. Ahead the water goes down towards the core, and to the left a service well goes dark. Phantom: “The core is lower. Don't get distracted.”"
+  objective:
+    ru: "Добраться до ядра Шифровальни"
+    en: "Reach the core of the Cipher"
+  choices:
+    - id: container
+      text:
+        ru: "Открыть контейнер"
+        en: "Open the container"
+      to: ER_SCENE_ACT1_CH3_S1_SECTION9
+    - id: water
+      text:
+        ru: "Бежать по воде"
+        en: "Run across the water"
+      to: ER_SCENE_ACT1_CH3_S2_HEART
+    - id: deep
+      text:
+        ru: "Уйти глубже"
+        en: "Go deeper"
+      to: ER_SCENE_ACT1_CH3_S1_END_FLOOD
+    - id: well
+      text:
+        ru: "Свернуть в технический колодец"
+        en: "Turn into the service well"
+      to: ER_SCENE_ACT1_CH3_S1_END_GATE
+  checkpoint: true
+  imageAsset: ER_ENV_TUNNELS
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S1_SECTION9:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Под дамбой · коммуникации"
+    en: "Under the dam · tunnels"
+  title:
+    ru: "Section 9"
+    en: "Section 9"
+  text:
+    ru: "В кресле — скелет в наушниках, на коленях разбитый кулон. Журнал передач раскрыт на последней странице: одна запись, сигнал на орбиту. Кто-то очень долго ждал ответа и не дождался, и страница заложена чужим ногтем."
+    en: "A skeleton sits in the chair in headphones, a broken pendant in its lap. The transmission log is open at the last page: one entry, a signal to orbit. Someone waited a very long time for an answer and never got one, and the page is marked with someone else's fingernail."
+  choices:
+    - id: read
+      text:
+        ru: "Прочитать журнал"
+        en: "Read the log"
+      to: ER_SCENE_ACT1_CH3_S2_HEART
+      effects:
+        - setFlag:
+            id: ER_FLAG_STORY_SIGNAL_FOUND
+            value: true
+    - id: leave
+      text:
+        ru: "Закрыть контейнер"
+        en: "Close the container"
+      to: ER_SCENE_ACT1_CH3_S2_HEART
+  keyChoice: true
+  imageAsset: ER_ENV_TUNNELS
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S1_END_FLOOD:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Под дамбой · коммуникации"
+    en: "Under the dam · tunnels"
+  title:
+    ru: "Вода быстрее"
+    en: "The water is faster"
+  text:
+    ru: "Вода поднимается быстрее, чем она идёт. Туннель сужается, фонарь гаснет, и последний звук — собственный вдох, которого не хватает."
+    en: "The water rises faster than she walks. The tunnel narrows, the lamp dies, and the last sound is her own breath, one she cannot finish."
+  endingKind: alternative
+  imageAsset: ER_ENV_TUNNELS
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S2_HEART:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · серверный зал"
+    en: "The Cipher · server hall"
+  title:
+    ru: "Сердце Шифровальни"
+    en: "The heart of the Cipher"
+  text:
+    ru: "Серверный зал уходит в темноту. Стойки мертвы, кроме одной: блок 404 мигает зелёным, и на нём один файл — Echo_01. Терминал ждёт имени, а Фантом говорит быстрее обычного: «Открывай». Впервые за всё время он торопится."
+    en: "The server hall runs into the dark. The racks are dead except one: block 404 blinks green, and it holds a single file — Echo_01. The terminal waits for a name, and Phantom speaks faster than usual: “Open it.” For the first time, he is in a hurry."
+  objective:
+    ru: "Вскрыть ядро и узнать, что такое «Эхо»"
+    en: "Crack the core and learn what ECHO is"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_STABILIZER
+            equals: true
+      text:
+        ru: "В висках тихо: стабилизатор держит. Стойки мертвы, кроме блока 404, и он мигает зелёным. «Файл Echo_01. Открывай», — торопит Фантом."
+        en: "Her temples are quiet: the stabiliser holds. The racks are dead except block 404, blinking green. “File Echo_01. Open it,” Phantom urges."
+  choices:
+    - id: open
+      text:
+        ru: "Открыть файл"
+        en: "Open the file"
+      to: ER_SCENE_ACT1_CH3_S2_ECHO01
+      effects:
+        - setFlag:
+            id: ER_FLAG_TRUST_PHANTOM_BROKEN
+            value: true
+    - id: ask
+      text:
+        ru: "Спросить, что в файле"
+        en: "Ask what is in the file"
+      to: ER_SCENE_ACT1_CH3_S2_ECHO01
+    - id: power
+      text:
+        ru: "Выдернуть питание"
+        en: "Pull the power"
+      to: ER_SCENE_ACT1_CH3_S2_END_LOCK
+  keyChoice: true
+  imageAsset: ER_ENV_SERVER_HALL
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S2_ECHO01:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · серверный зал"
+    en: "The Cipher · server hall"
+  title:
+    ru: "Echo_01"
+    en: "Echo_01"
+  text:
+    ru: "На экране женщина, похожая на неё, без имплантов: «Не верь Фантому. Он — тюремщик. Ты не Кобра. Ты — ошибка, которую нужно стереть. Беги». Запись обрывается сиреной."
+    en: "On screen, a woman who looks like her, without implants: “Do not trust Phantom. He is a jailer. You are not Kobra. You are a mistake that has to be erased. Run.” The recording cuts into a siren."
+  next: ER_SCENE_ACT1_CH3_S3_STERILIZATION
+  imageAsset: ER_ENV_SERVER_HALL
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH3_S2_END_LOCK:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · серверный зал"
+    en: "The Cipher · server hall"
+  title:
+    ru: "Дверь вместе с питанием"
+    en: "The door goes with the power"
+  text:
+    ru: "Питание гаснет, и вместе с ним — дверь. В темноте блок 404 продолжает мигать: он работает от чего-то другого. Ждать здесь можно очень долго."
+    en: "The power dies, and the door with it. In the dark, block 404 keeps blinking: it runs on something else. Here, waiting can take a very long time."
+  endingKind: alternative
+  imageAsset: ER_ENV_SERVER_HALL
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S3_STERILIZATION:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · шахта лифта"
+    en: "The Cipher · lift shaft"
+  title:
+    ru: "Стерилизация"
+    en: "Sterilisation"
+  text:
+    ru: "Протокол «Стерилизация». Пол уходит вниз, стены складываются, сирена бьёт по ушам. Впереди шахта лифта и трап, который короче с каждым шагом; позади серверный зал, где остался поднос, если она его не взяла. Фантом кричит: «Не жди меня»."
+    en: "Protocol Sterilisation. The floor drops away, the walls fold, the siren hits her ears. Ahead: the lift shaft and a ramp that is shorter with every step; behind, the server hall and the tray, if she left it. Phantom shouts: “Don't wait for me.”"
+  objective:
+    ru: "Выбраться из Шифровальни до конца протокола"
+    en: "Get out of the Cipher before the protocol finishes"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_TRUST_PHANTOM_BROKEN
+            equals: true
+      text:
+        ru: "Стены сходятся, сирена бьёт по ушам. Фантом кричит сквозь помехи: «Это не то, что ты думаешь. Выбирайся. Живо». Впереди шахта лифта и трап, который короче с каждым шагом."
+        en: "The walls close in, the siren hits her ears. Phantom shouts through the noise: “It is not what you think. Get out. Now.” Ahead: the lift shaft and a ramp that is shorter with every step."
+  choices:
+    - id: jump
+      text:
+        ru: "Прыгнуть к шахте"
+        en: "Jump for the shaft"
+      to: ER_SCENE_ACT1_CH3_S3_FALL
+    - id: ramp
+      text:
+        ru: "Бежать по трапу"
+        en: "Run the ramp"
+      to: ER_SCENE_ACT1_CH3_S3_FALL
+    - id: wait
+      text:
+        ru: "Дождаться Фантома"
+        en: "Wait for Phantom"
+      to: ER_SCENE_ACT1_CH3_S3_END_STERILIZED
+    - id: back_for_it
+      text:
+        ru: "Вернуться за стабилизатором"
+        en: "Go back for the stabiliser"
+      when:
+        - flag:
+            id: ER_FLAG_STORY_STABILIZER
+            equals: false
+      to: ER_SCENE_ACT1_CH3_S3_END_BACK
+  checkpoint: true
+  imageAsset: ER_ENV_LIFT
+  musicTheme: sterilization
+
+ER_SCENE_ACT1_CH3_S3_FALL:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · шахта лифта"
+    en: "The Cipher · lift shaft"
+  title:
+    ru: "Падение"
+    en: "The fall"
+  text:
+    ru: "Она прыгает. Пальцы срываются с поручня, арматура бьёт по затылку, и мир складывается в белую комнату — только теперь в ней нет стен."
+    en: "She jumps. Her fingers slip from the rail, rebar strikes the back of her head, and the world folds into a white room — only this time it has no walls."
+  next: ER_SCENE_ACT1_CH3_S4_SESSION3
+  imageAsset: ER_ENV_LIFT
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S3_END_STERILIZED:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Шифровальня · шахта лифта"
+    en: "The Cipher · lift shaft"
+  title:
+    ru: "Ровная сирена"
+    en: "A steady siren"
+  text:
+    ru: "Она ждёт голос, который обещал выход. Стены сходятся, и сирена становится ровной, как больничный прибор. Фантом больше не отвечает."
+    en: "She waits for the voice that promised a way out. The walls close, and the siren flattens into the tone of a hospital monitor. Phantom no longer answers."
+  endingKind: alternative
+  imageAsset: ER_ENV_LIFT
+  musicTheme: sterilization
+
+ER_SCENE_ACT1_CH3_S4_SESSION3:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Цифровое пространство · сеанс №3"
+    en: "Digital space · session 3"
+  title:
+    ru: "Загрузка"
+    en: "Upload"
+  text:
+    ru: "Цифровое пространство. Фантом и КАРМА говорят одновременно, голоса накладываются: «Ты не должна была выжить. Ты снова это сделала. Призма. Второй шанс. Последний. Ищи нас». Где-то внизу уже собирается тело, и её тянет туда."
+    en: "Digital space. Phantom and KARMA speak at once, their voices overlapping: “You were not supposed to survive. You did it again. Prism. Second chance. The last one. Find us.” Somewhere below, a body is already being assembled, and she can feel herself pulled towards it."
+  objective:
+    ru: "Узнать, куда её загружают"
+    en: "Find out where she is being uploaded"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_ITEM_BUTTERFLY_LOST
+            equals: true
+      text:
+        ru: "В пустоте нет бабочки. Только два голоса, которые спорят о том, чья она: «Призма. Второй шанс. Последний. Ищи нас»."
+        en: "There is no butterfly in the void. Only two voices arguing over whose she was: “Prism. Second chance. The last one. Find us.”"
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_SIGNAL_FOUND
+            equals: true
+      text:
+        ru: "Где-то далеко отвечает орбита: один короткий сигнал, как согласие. Голоса говорят поверх него: «Призма. Второй шанс. Последний. Ищи нас»."
+        en: "Far away, orbit answers: one short signal, like agreement. The voices speak over it: “Prism. Second chance. The last one. Find us.”"
+  choices:
+    - id: who
+      text:
+        ru: "Кто я?"
+        en: "Who am I?"
+      to: ER_SCENE_ACT1_CH3_END_ACT1
+    - id: where
+      text:
+        ru: "Где Призма?"
+        en: "Where is Prism?"
+      to: ER_SCENE_ACT1_CH3_END_ACT1
+    - id: silent
+      text:
+        ru: "Ничего не отвечать"
+        en: "Answer nothing"
+      to: ER_SCENE_ACT1_CH3_S4_END_SILENCE
+  imageAsset: ER_ENV_PRISM
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH3_S4_END_SILENCE:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Цифровое пространство · сеанс №3"
+    en: "Digital space · session 3"
+  title:
+    ru: "Свой голос"
+    en: "Her own voice"
+  text:
+    ru: "Молчание в цифре длится дольше, чем в жизни. Голоса отступают по одному, и в пустоте остаётся только её собственный — тот, который она не узнаёт."
+    en: "Silence in digital space lasts longer than in life. The voices retreat one by one, and only her own remains in the void — the one she does not recognise."
+  endingKind: alternative
+  imageAsset: ER_ENV_PRISM
+  musicTheme: karma
+
+ER_SCENE_ACT1_CH3_END_ACT1:
+  chapter:
+    ru: "ГЛАВА III · ШИФРОВАЛЬНЯ"
+    en: "CHAPTER III · THE CIPHER"
+  place:
+    ru: "Призма · дешёвый отель"
+    en: "Prism · cheap hotel"
+  title:
+    ru: "Добро пожаловать в игру"
+    en: "Welcome to the game"
+  text:
+    ru: "Она приходит в себя в чужом теле, в дешёвом отеле на среднем ярусе. В голове тишина, Фантом молчит. Перед пробуждением кто-то шепчет: «Добро пожаловать в игру, сестра»."
+    en: "She wakes in someone else’s body, in a cheap hotel on the middle tier. Her head is silent; Phantom says nothing. Before waking, someone whispered: “Welcome to the game, sister.”"
+  objective:
+    ru: "Найти Призму"
+    en: "Find Prism"
+  variants:
+    - when:
+        - flag:
+            id: ER_FLAG_STORY_ILLUSION_BROKEN
+            equals: true
+      text:
+        ru: "Она приходит в себя в чужом теле, в дешёвом отеле на среднем ярусе. В зеркале напротив — взрослая женщина со шрамом. Она кивает и гаснет вместе с экраном. Фантом молчит."
+        en: "She wakes in someone else’s body, in a cheap hotel on the middle tier. In the mirror opposite: an adult woman with a scar. She nods and goes out with the screen. Phantom says nothing."
+  endingKind: open
+  endingLabel:
+    ru: "КОНЕЦ АКТА I · ПРИЗМА"
+    en: "END OF ACT I · PRISM"
+  imageAsset: ER_ENV_PRISM
+  musicTheme: prism
+
+ER_SCENE_ACT1_CH0_S2_END_BOOK:
+  chapter:
+    ru: "ГЛАВА 0 · ФИНАЛ"
+    en: "CHAPTER 0 · ENDING"
+  place:
+    ru: "Белая комната"
+    en: "The white room"
+  title:
+    ru: "Вся строка"
+    en: "The whole line"
+  text:
+    ru: "Она читает до конца строки, и стены читают вместе с ней. Нули и единицы выравниваются в лицо. Утро не кончается: теперь оно знает, что она заметила."
+    en: "She reads to the end of the line and the walls read with her. Zeroes and ones line up into a face. Morning does not end: now it knows she noticed."
+  endingKind: alternative
+  imageAsset: ER_ENV_WHITE_ROOM
+  musicTheme: white-room
+
+ER_SCENE_ACT1_CH1_S1_END_RETURN:
+  chapter:
+    ru: "ГЛАВА I · ФИНАЛ"
+    en: "CHAPTER I · ENDING"
+  place:
+    ru: "Панацея-7 · морг"
+    en: "Panacea-7 · morgue"
+  title:
+    ru: "Обратно в морг"
+    en: "Back to the morgue"
+  text:
+    ru: "Она возвращается к столу, с которого начала. Дверь за спиной закрывается без звука. Свет выключается сам, и в темноте кто-то аккуратно поправляет бирку у неё на ноге."
+    en: "She returns to the table she started from. The door closes behind her without a sound. The light goes out by itself, and in the dark someone carefully straightens the tag on her ankle."
+  endingKind: alternative
+  imageAsset: ER_ENV_MORGUE
+  musicTheme: white-room
+
+ER_SCENE_ACT1_CH2_S3_END_FLEE:
+  chapter:
+    ru: "ГЛАВА II · ФИНАЛ"
+    en: "CHAPTER II · ENDING"
+  place:
+    ru: "Милосердие-3 · коридор"
+    en: "Mercy-3 · corridor"
+  title:
+    ru: "Двери за спиной"
+    en: "Doors behind her"
+  text:
+    ru: "Она добегает до приёмного покоя, но двери уже заварены с той стороны. Асклепий не преследует: ему достаточно подождать. «Пациент: Кобра. Статус: ожидание»."
+    en: "She reaches admissions, but the doors have been welded shut from the other side. Asclepius does not pursue: waiting is enough. “Patient: Kobra. Status: pending.”"
+  endingKind: alternative
+  imageAsset: ER_ENV_ADMISSION
+  musicTheme: asclepius
+
+ER_SCENE_ACT1_CH3_S1_END_GATE:
+  chapter:
+    ru: "ГЛАВА III · ФИНАЛ"
+    en: "CHAPTER III · ENDING"
+  place:
+    ru: "Под дамбой · колодец"
+    en: "Under the dam · service well"
+  title:
+    ru: "Заперто с той стороны"
+    en: "Locked from the other side"
+  text:
+    ru: "Колодец выводит к гермодвери. Изнутри слышно, как работает вентиляция, — значит, там кто-то есть. Она стучит. Вентиляция замолкает и больше не включается."
+    en: "The well ends at a pressure door. From inside comes the sound of ventilation at work, so someone is there. She knocks. The ventilation falls silent and does not start again."
+  endingKind: alternative
+  imageAsset: ER_ENV_TUNNELS
+  musicTheme: cipher
+
+ER_SCENE_ACT1_CH3_S3_END_BACK:
+  chapter:
+    ru: "ГЛАВА III · ФИНАЛ"
+    en: "CHAPTER III · ENDING"
+  place:
+    ru: "Шифровальня · серверный зал"
+    en: "The Cipher · server hall"
+  title:
+    ru: "Стабилизатор в кармане"
+    en: "The stabiliser in her pocket"
+  text:
+    ru: "Она возвращается за подносом, и стены сходятся ровно там, где стоит она. Стабилизатор остаётся в кармане, целехонький, никому не нужный. Сирена становится ровной, как больничный прибор."
+    en: "She goes back for the tray, and the walls close exactly where she stands. The stabiliser stays in her pocket, intact and needed by no one. The siren flattens into the tone of a hospital monitor."
+  endingKind: alternative
+  imageAsset: ER_ENV_LIFT
+  musicTheme: sterilization

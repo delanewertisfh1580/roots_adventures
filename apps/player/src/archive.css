@@ -1,0 +1,1208 @@
+/* Echo Requiem skin: "memory archive / terminal".
+   The book skin stays untouched: every rule below is scoped to body[data-skin="archive"]. */
+
+body[data-skin="archive"] {
+  /* Sentinel read by the player: proves this stylesheet actually loaded. */
+  --skin-archive: 1;
+  --night: #05070a;
+  --paper: #0d1218;
+  --gold: #7fe3d4;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --archive-ink: #cfe9ea;
+  --archive-dim: #7f9aa2;
+  --archive-line: #2c424a;
+  --archive-glow: #6fe0cf;
+  background: #05070a;
+}
+
+body[data-skin="archive"] .app-shell,
+body[data-skin="archive"] .gameplay,
+body[data-skin="archive"] .chapter-book-screen {
+  background: radial-gradient(ellipse at 50% 30%, #0d1b21 0, #070b0f 55%, #04060a 100);
+}
+
+body[data-skin="archive"] .global-header {
+  background: linear-gradient(180deg, #04070ac9, transparent);
+  color: #bfe6e4;
+}
+
+body[data-skin="archive"] .brand-copy strong,
+body[data-skin="archive"] .brand-copy small {
+  color: #a8d8d4;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+body[data-skin="archive"] .brand-mark {
+  border-color: #3f7d7c;
+  color: #bff6ee;
+}
+
+body[data-skin="archive"] .utility-action {
+  border-color: #2b4d55;
+  background: #08131acc;
+  color: #bfe9e4;
+}
+
+/* Story page becomes a terminal panel */
+body[data-skin="archive"] .story-paper {
+  background:
+    linear-gradient(180deg, #0c141b 0%, #0a1117 62%, #070d12 100%);
+  border: 1px solid #26454d;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #12262c, inset 0 40px 80px #06121799, 0 18px 45px #000000b8;
+}
+
+body[data-skin="archive"] .story-paper::before {
+  border-color: #1d3a42;
+}
+
+body[data-skin="archive"] .story-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, #ffffff05 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+  opacity: .5;
+}
+
+body[data-skin="archive"] .page-illustration {
+  border: 1px solid #2b4b54;
+  outline: none;
+  background-color: #0a1218;
+  filter: saturate(.72) contrast(1.08) hue-rotate(-8deg);
+  box-shadow: 0 0 24px #04262d66, inset 0 -40px 50px #02070a99;
+}
+
+body[data-skin="archive"] .page-illustration::after {
+  background: linear-gradient(transparent, #03070bcc);
+}
+
+body[data-skin="archive"] .illustration-caption,
+body[data-skin="archive"] .story-chapter,
+body[data-skin="archive"] .page-folio,
+body[data-skin="archive"] .page-corner,
+body[data-skin="archive"] .page-top-ornament {
+  color: var(--archive-dim);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .page-top-ornament i,
+body[data-skin="archive"] .page-rule i {
+  background: #2f545c;
+}
+
+body[data-skin="archive"] .page-rule span,
+body[data-skin="archive"] .page-top-ornament span,
+body[data-skin="archive"] .page-corner {
+  color: var(--archive-glow);
+  font-size: 11px;
+}
+
+body[data-skin="archive"] .story-title {
+  color: #e4f6f4;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: clamp(21px, 2.6vw, 30px);
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+
+body[data-skin="archive"] .story-text {
+  color: var(--archive-ink);
+  font: 400 clamp(14px, 1.22vw, 17px)/1.55 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-align: left;
+  max-width: 46ch;
+  scrollbar-color: #2d525a transparent;
+}
+
+body[data-skin="archive"] .page-body {
+  gap: 2px;
+}
+
+body[data-skin="archive"] .book-cover-shadow {
+  background: linear-gradient(135deg, #0f1a20, #060b0f 60%, #04070a);
+  border: 1px solid #24464e;
+  box-shadow: inset 0 0 0 1px #0d2026, 0 18px 35px #000000cc, 0 0 42px #0b3a4266;
+}
+
+body[data-skin="archive"] .book-cover-shadow::after {
+  border-color: #1c3a42;
+}
+
+body[data-skin="archive"] .book-spine {
+  background: linear-gradient(90deg, #061116, #0d2027 50%, #061116);
+}
+
+/* Option rail: up to four actions for multi-choice scenes */
+
+body[data-skin="archive"] .decision-note {
+  color: #a9d8d2;
+}
+
+body[data-skin="archive"] .decision-gesture {
+  color: var(--archive-glow);
+}
+
+body[data-skin="archive"] .decision-note strong {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-style: normal;
+  font-size: clamp(13px, 1.3vw, 17px);
+}
+
+body[data-skin="archive"] .decision-left::after,
+body[data-skin="archive"] .decision-right::after {
+  background: linear-gradient(90deg, transparent, #3d6f78);
+}
+
+body[data-skin="archive"] .swipe-note,
+body[data-skin="archive"] .keyboard-note {
+  color: #6d939b99;
+}
+
+/* Glitch layer: only when the story enables it and the player has not opted out */
+body[data-skin="archive"][data-glitch="on"] .story-paper {
+  animation: archive-jitter 7.5s steps(1, end) infinite;
+}
+
+body[data-skin="archive"][data-glitch="on"] .page-illustration {
+  animation: archive-chroma 5.2s ease-in-out infinite;
+}
+
+body[data-skin="archive"][data-glitch="on"] .scene-grade {
+  background:
+    repeating-linear-gradient(180deg, #b9fff50a 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 40%, transparent 45%, #02060a99 100%);
+  mix-blend-mode: screen;
+}
+
+body[data-skin="archive"][data-glitch="on"] .story-title::after {
+  content: '';
+  display: inline-block;
+  width: .5em;
+  height: 1em;
+  margin-left: .35em;
+  background: var(--archive-glow);
+  opacity: .55;
+  animation: archive-caret 1.4s steps(1, end) infinite;
+  vertical-align: -.12em;
+}
+
+@keyframes archive-caret {
+  0%, 49% { opacity: .55; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes archive-jitter {
+  0%, 96%, 100% { transform: translate3d(0, 0, 0); }
+  96.4% { transform: translate3d(-1px, 0, 0) skewX(.2deg); }
+  97% { transform: translate3d(2px, 0, 0); }
+  97.6% { transform: translate3d(-2px, 0, 0); }
+}
+
+@keyframes archive-chroma {
+  0%, 100% { filter: saturate(.72) contrast(1.08) hue-rotate(-8deg); }
+  50% { filter: saturate(.9) contrast(1.12) hue-rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-skin="archive"][data-glitch="on"] .story-paper,
+  body[data-skin="archive"][data-glitch="on"] .page-illustration,
+  body[data-skin="archive"][data-glitch="on"] .story-title::after {
+    animation: none !important;
+  }
+}
+
+/* Archive-style consequences screen and catalog badges */
+body[data-skin="archive"] .ledger-page,
+body[data-skin="archive"] .ending-leaf {
+  background: linear-gradient(180deg, #0b1319, #070d12);
+  color: var(--archive-ink);
+  border: 1px solid #26454d;
+}
+
+body[data-skin="archive"] .ledger-kicker,
+body[data-skin="archive"] .ledger-chapter,
+body[data-skin="archive"] .ledger-folio {
+  color: var(--archive-glow);
+  font-family: ui-monospace, monospace;
+}
+
+body[data-skin="archive"] .ledger-entries strong,
+body[data-skin="archive"] .ledger-entries p,
+body[data-skin="archive"] .ending-copy,
+body[data-skin="archive"] #ending-title {
+  color: var(--archive-ink);
+}
+
+body[data-skin="archive"] .ending-art {
+  filter: saturate(.6) contrast(1.1) hue-rotate(-10deg);
+}
+
+.ribbon-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ribbon-genre {
+  padding: 2px 7px;
+  border: 1px solid #d8bd8b5c;
+  color: #ecd6ac;
+  font: 7px ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ribbon-age {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  padding: 2px 5px;
+  border: 1px solid #e4c18ba3;
+  background: #271d17a8;
+  color: #f0d7a4;
+  font: 8px ui-monospace, monospace;
+}
+
+@media (max-width: 600px) {
+  body[data-skin="archive"] .story-text { font-size: 13px; }
+}
+
+/* ============================================================
+   Archive skin, checkpoint screen.
+   The book markup is shared, so the paper props (leaves, spine,
+   ribbons, ornaments, page turn) are replaced by a terminal dossier:
+   blue structure, green status, red recording/alerts.
+   ============================================================ */
+body[data-skin="archive"] .book-dim {
+  background:
+    radial-gradient(ellipse at 50% 12%, #0c2233 0, #050b12 46%, #03060a 100%);
+}
+
+body[data-skin="archive"] .chapter-book-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, #ffffff07 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+}
+
+body[data-skin="archive"] .chapter-book {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 0;
+  border: 1px solid #1d4a63;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #071019, #04080d);
+  box-shadow:
+    0 0 0 1px #0a1b26,
+    0 0 46px #0d3d5a4d,
+    0 30px 80px #000000cc;
+  transform: none;
+}
+
+body[data-skin="archive"] .book-cover-underlay,
+body[data-skin="archive"] .book-spine,
+body[data-skin="archive"] .chapter-turn,
+body[data-skin="archive"] .leaf-corner,
+body[data-skin="archive"] .leaf-rule {
+  display: none;
+}
+
+body[data-skin="archive"] .book-leaf {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3.4vh, 38px) clamp(18px, 2.6vw, 32px) clamp(16px, 2.6vh, 26px);
+  color: #b9cfdd;
+  background:
+    linear-gradient(180deg, #8fd6ff12, transparent 12%),
+    linear-gradient(180deg, #08131d, #050a10 62%, #04070b);
+  border: 1px solid #123143;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 #2f7ea33d, inset 0 0 44px #04141d;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .book-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border-top: 1px solid #5aa9ff26;
+  border-left: 1px solid #5aa9ff26;
+  clip-path: polygon(0 0, 34px 0, 34px 1px, 1px 1px, 1px 34px, 0 34px);
+}
+
+body[data-skin="archive"] .book-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  border-bottom: 1px solid #8bffcf26;
+  border-right: 1px solid #8bffcf26;
+  clip-path: polygon(100% 100%, calc(100% - 34px) 100%, calc(100% - 34px) calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) calc(100% - 34px), 100% calc(100% - 34px));
+}
+
+body[data-skin="archive"] .leaf-kicker {
+  color: #5aa9ff;
+  text-align: left;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .leaf-kicker::before {
+  content: "●";
+  margin-right: 7px;
+  color: #ff4d5e;
+  animation: archive-rec 2.6s steps(2, end) infinite;
+}
+
+@keyframes archive-rec { 50% { opacity: .25; } }
+
+body[data-skin="archive"] #book-heading,
+body[data-skin="archive"] #checkpoint-title {
+  margin: 12px 0 6px;
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(20px, 2.4vw, 28px)/1.18 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px #5aa9ff40;
+}
+
+body[data-skin="archive"] #checkpoint-title {
+  font-size: clamp(17px, 1.9vw, 22px);
+}
+
+body[data-skin="archive"] .book-intro,
+body[data-skin="archive"] .checkpoint-excerpt {
+  max-width: none;
+  margin: 8px 0 12px;
+  color: #9fb8c7;
+  text-align: left;
+  font: 400 13px/1.6 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .book-intro { margin: 8px 0 14px; }
+
+body[data-skin="archive"] .chapter-count {
+  margin: 0 0 8px;
+  color: #6f93a6;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+body[data-skin="archive"] .chapter-count i { height: 1px; background: #1d4a63; }
+body[data-skin="archive"] .chapter-count b { color: #8bffcf; }
+
+body[data-skin="archive"] .archive-age {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 3px 7px;
+  border: 1px solid #ff4d5e80;
+  color: #ff97a1;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px #ff4d5e2e, inset 0 0 10px #ff4d5e1a;
+}
+
+/* Checkpoints become archive records, not bookmark ribbons. */
+body[data-skin="archive"] .checkpoint-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 42%;
+  margin: 8px 0 0;
+  padding: 0 2px 2px 0;
+  scrollbar-color: #1d4a63 transparent;
+}
+
+body[data-skin="archive"] .page-tab {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 12px;
+  place-items: center stretch;
+  justify-items: stretch;
+  align-items: center;
+  gap: 10px;
+  border-radius: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #16384b;
+  background: #071119;
+  color: #9db4c2;
+  text-align: left;
+  transition: border-color .18s, box-shadow .18s, background .18s, transform .18s;
+}
+
+body[data-skin="archive"] .page-tab::after {
+  content: "";
+  grid-column: 3;
+  justify-self: end;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2b5a49;
+  box-shadow: 0 0 0 1px #8bffcf33;
+}
+
+body[data-skin="archive"] .page-tab .tab-ornament { display: none; }
+/* The book-skin ribbon on each tab belongs to the paper launcher, not the terminal. */
+body[data-skin="archive"] .page-tab::before { content: none; display: none; }
+
+body[data-skin="archive"] .page-tab .tab-number {
+  color: #5aa9ff;
+  font: 700 10px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .1em;
+}
+
+body[data-skin="archive"] .page-tab .tab-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: #a9c2d0;
+  font: 500 10px/1.3 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-skin="archive"] .page-tab:hover,
+body[data-skin="archive"] .page-tab:focus-visible {
+  border-color: #5aa9ff;
+  background: #0a1b27;
+  transform: translateX(2px);
+}
+
+body[data-skin="archive"] .page-tab[aria-pressed="true"] {
+  border-color: #8bffcf;
+  background: #07181a;
+  color: #eafff6;
+  box-shadow: 0 0 0 1px #8bffcf3d, 0 0 22px #2bffb02e, inset 0 0 18px #8bffcf14;
+}
+
+body[data-skin="archive"] .page-tab[aria-pressed="true"] .tab-number { color: #8bffcf; }
+body[data-skin="archive"] .page-tab[aria-pressed="true"] .tab-label { color: #eafff6; }
+
+body[data-skin="archive"] .page-tab[aria-pressed="true"]::after {
+  background: #8bffcf;
+  box-shadow: 0 0 10px #8bffcf, 0 0 0 1px #8bffcf80;
+}
+
+body[data-skin="archive"] .checkpoint-art {
+  height: 34%;
+  min-height: 118px;
+  margin: 0 0 14px;
+  border: 1px solid #1d4a63;
+  outline: 1px solid #08131d;
+  background-color: #04101a;
+  box-shadow: 0 0 24px #0c3a5240, inset 0 0 40px #02080d;
+  filter: saturate(.92) contrast(1.04);
+}
+
+body[data-skin="archive"] .checkpoint-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, #bff4ff0a 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #5aa9ff14, transparent 40%);
+}
+
+body[data-skin="archive"] .checkpoint-art span {
+  display: inline-block;
+  margin: 8px;
+  padding: 3px 6px;
+  background: #030a10d9;
+  color: #8bffcf;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .checkpoint-folio {
+  color: #6f93a6;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .2em;
+}
+
+body[data-skin="archive"] .leaf-bookmark,
+body[data-skin="archive"] #open-ledger,
+body[data-skin="archive"] #resume-story {
+  padding: 7px 10px;
+  border: 1px solid #1d4a63;
+  background: #071019;
+  color: #b6cfdd;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .leaf-bookmark:hover,
+body[data-skin="archive"] #open-ledger:hover,
+body[data-skin="archive"] #resume-story:hover,
+body[data-skin="archive"] .leaf-bookmark:focus-visible,
+body[data-skin="archive"] #open-ledger:focus-visible,
+body[data-skin="archive"] #resume-story:focus-visible {
+  border-color: #8bffcf;
+  color: #eafff6;
+  box-shadow: 0 0 16px #2bffb02e;
+}
+
+body[data-skin="archive"] .index-leaf { padding-bottom: 62px; }
+body[data-skin="archive"] .checkpoint-leaf { padding-bottom: 74px; }
+
+body[data-skin="archive"] .book-leaf-footer {
+  left: clamp(18px, 2.6vw, 32px);
+  right: clamp(18px, 2.6vw, 32px);
+  bottom: 16px;
+  gap: 6px;
+  border-top: 1px solid #143243;
+  padding-top: 8px;
+  color: #7f9aa8;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .12em;
+}
+
+body[data-skin="archive"] .book-leaf-footer > span:first-child {
+  color: #5f7f90;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .2em;
+}
+
+body[data-skin="archive"] .save-warning {
+  color: #ff97a1;
+  border-left: 2px solid #ff4d5e;
+  background: #2a0f14;
+  padding-left: 8px;
+}
+
+body[data-skin="archive"] .launch-chapter {
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #5aa9ff;
+  background: linear-gradient(180deg, #0d2a3d, #071620);
+  color: #dff4ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #2f8fff33, inset 0 0 14px #5aa9ff14;
+}
+
+body[data-skin="archive"] .launch-chapter:hover,
+body[data-skin="archive"] .launch-chapter:focus-visible {
+  border-color: #8bffcf;
+  color: #ffffff;
+  box-shadow: 0 0 26px #5aa9ff5c, 0 0 0 1px #8bffcf4d;
+}
+
+body[data-skin="archive"] .launch-chapter svg path {
+  fill: #8bffcf;
+  stroke: none;
+}
+
+body[data-skin="archive"] .book-back {
+  color: #8fb6c8;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .book-back:hover,
+body[data-skin="archive"] .book-back:focus-visible { color: #8bffcf; }
+
+body[data-skin="archive"] #ledger-overlay {
+  border: 1px solid #1d4a63;
+  background: linear-gradient(180deg, #07131d, #04080d) !important;
+  color: #b9cfdd;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  box-shadow: 0 0 60px #000000cc, inset 0 0 50px #04141d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-skin="archive"] .leaf-kicker::before { animation: none; }
+  body[data-skin="archive"] .page-tab:hover,
+  body[data-skin="archive"] .page-tab:focus-visible { transform: none; }
+}
+
+/* Archive ledger ("Архив"): the same dossier, not a paper notebook. */
+body[data-skin="archive"] .ledger-book {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 10px;
+  filter: drop-shadow(0 24px 50px #000000b8);
+}
+
+body[data-skin="archive"] .ledger-page {
+  padding: clamp(20px, 3vh, 34px) clamp(18px, 3vw, 30px);
+  color: #b9cfdd;
+  background: linear-gradient(180deg, #08131d, #050a10 70%, #04070b);
+  border: 1px solid #143243;
+  box-shadow: inset 0 0 44px #04141d;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ledger-preface { border-right: 0; }
+body[data-skin="archive"] .ledger-flourish { display: none; }
+
+body[data-skin="archive"] .ledger-kicker {
+  color: #5aa9ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .2em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .ledger-page h2 {
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(17px, 2vw, 24px)/1.2 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px #5aa9ff3d;
+}
+
+body[data-skin="archive"] #ledger-description {
+  color: #9fb8c7;
+  text-align: left;
+  font: 400 12px/1.6 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ledger-entries { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+
+body[data-skin="archive"] .ledger-entries li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid #16384b;
+  border-left: 2px solid #5aa9ff;
+  background: #071119;
+}
+
+body[data-skin="archive"] .ledger-number {
+  color: #8bffcf;
+  font: 700 10px/1.3 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ledger-chapter {
+  display: block;
+  color: #6f93a6;
+  font: 700 8px/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .ledger-entries strong {
+  display: block;
+  margin: 2px 0 3px;
+  color: #e8f7ff;
+  font: 600 12px/1.35 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .ledger-entries p {
+  margin: 0;
+  color: #9fb8c7;
+  font: 400 11px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ledger-empty {
+  color: #7f9aa8;
+  font: 400 11px/1.6 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-align: left;
+}
+
+body[data-skin="archive"] .ledger-close {
+  border: 1px solid #ff4d5e66;
+  background: #1b0b10;
+  color: #ff97a1;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  box-shadow: 0 0 14px #ff4d5e26;
+}
+
+body[data-skin="archive"] .ledger-close:hover,
+body[data-skin="archive"] .ledger-close:focus-visible {
+  border-color: #ff4d5e;
+  color: #ffd7db;
+  box-shadow: 0 0 20px #ff4d5e59;
+}
+
+body[data-skin="archive"] .ledger-folio { color: #6f93a6; }
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .book-leaf-footer {
+    left: 8px;
+    right: 8px;
+    justify-content: center;
+    gap: 4px;
+    font-size: 7px;
+  }
+  body[data-skin="archive"] .book-leaf-footer > span { display: none; }
+  body[data-skin="archive"] .page-tab { grid-template-columns: 22px minmax(0, 1fr) 10px; padding: 6px 8px; }
+  body[data-skin="archive"] .index-leaf { padding-bottom: 70px; }
+  body[data-skin="archive"] .checkpoint-leaf { padding-bottom: 82px; }
+  body[data-skin="archive"] .launch-chapter { right: 12px; bottom: 12px; padding: 8px 10px; }
+  body[data-skin="archive"] .ledger-book { grid-template-columns: 1fr; }
+  body[data-skin="archive"] .ledger-preface { display: none; }
+}
+
+/* ============================================================
+   Archive skin, reading screen and ending.
+   `!important` is used only on paper surfaces that the legacy
+   stylesheet sets with shorthand gradients; the skin must win
+   regardless of stylesheet order.
+   ============================================================ */
+body[data-skin="archive"] .gameplay {
+  background: #05080d;
+}
+
+body[data-skin="archive"] .scene-grade,
+body[data-skin="archive"] .scene-grain {
+  opacity: .5;
+}
+
+body[data-skin="archive"] .book-cover-shadow,
+body[data-skin="archive"] .book-spine,
+body[data-skin="archive"] .page-corner {
+  display: none;
+}
+
+body[data-skin="archive"] .story-paper {
+  background: linear-gradient(180deg, #08131d, #050a10 58%, #04070b) !important;
+  border: 1px solid #1d4a63 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 30px #0d3d5a47, inset 0 0 46px #04141d !important;
+  color: #c7dbe6;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .story-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, #bff4ff08 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #5aa9ff0f, transparent 45%);
+}
+
+body[data-skin="archive"] .page-top-ornament {
+  height: 10px;
+  margin: clamp(12px, 2vh, 20px) 0 10px;
+  color: #2f6d86;
+}
+
+body[data-skin="archive"] .page-top-ornament span { color: #5aa9ff; }
+body[data-skin="archive"] .page-top-ornament i { background: #1d4a63; }
+
+body[data-skin="archive"] .page-illustration {
+  border: 1px solid #1d4a63 !important;
+  outline: 1px solid #08131d !important;
+  box-shadow: 0 0 26px #0c3a5240, inset 0 0 44px #02080d !important;
+  filter: saturate(.9) contrast(1.05);
+}
+
+body[data-skin="archive"] .illustration-caption {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 6px;
+  background: #030a10d9;
+  color: #8bffcf;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .story-chapter {
+  color: #5aa9ff;
+  text-align: left;
+  font: 700 9px/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .2em;
+}
+
+body[data-skin="archive"] .story-chapter::before {
+  content: "▚ ";
+  color: #8bffcf;
+}
+
+body[data-skin="archive"] .story-title {
+  margin: 10px 0 0;
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(21px, 2.6vw, 30px)/1.2 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px #5aa9ff3d;
+}
+
+body[data-skin="archive"] .page-rule { display: none; }
+
+body[data-skin="archive"] .story-text {
+  max-height: 58%;
+  margin: 12px 0 0;
+  color: #b9cfdd;
+  text-align: left;
+  font: 400 clamp(13px, 1.15vw, 15px)/1.62 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  scrollbar-color: #1d4a63 transparent;
+}
+
+body[data-skin="archive"] .page-folio {
+  color: #6f93a6;
+  font: 700 8px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+body[data-skin="archive"] .book-cover-shadow { display: none; }
+
+body[data-skin="archive"] .scene-heading,
+body[data-skin="archive"] .scene-heading-kicker,
+body[data-skin="archive"] .scene-number,
+body[data-skin="archive"] .back-menu,
+body[data-skin="archive"] .swipe-note,
+body[data-skin="archive"] .keyboard-note {
+  color: #7f9aa8;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .scene-heading strong { color: #b6cfdd; }
+body[data-skin="archive"] .scene-heading i { background: #1d4a63; }
+
+body[data-skin="archive"] .back-menu:hover,
+body[data-skin="archive"] .back-menu:focus-visible { color: #8bffcf; }
+
+body[data-skin="archive"] .decision-note {
+  max-width: 210px;
+  color: #9fb8c7;
+  text-shadow: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .decision-note strong {
+  color: #cfe4ef;
+  font: 600 11px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+body[data-skin="archive"] .decision-gesture {
+  color: #5aa9ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .18em;
+}
+
+/* Ending screen: a sealed record rather than a closing page. */
+body[data-skin="archive"] .ending-view {
+  background: radial-gradient(ellipse at 50% 30%, #0c2233 0, #050b12 52%, #03060a 100%);
+}
+
+body[data-skin="archive"] .ending-wash {
+  background: linear-gradient(180deg, #03070b70, #03070be6 62%, #03070b);
+}
+
+body[data-skin="archive"] .ending-art { filter: saturate(.7) brightness(.85); }
+
+body[data-skin="archive"] .ending-leaf {
+  border: 1px solid #1d4a63;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #08131d, #050a10 62%, #04070b);
+  box-shadow: 0 0 0 1px #0a1b26, 0 0 44px #0d3d5a4d, 0 26px 70px #000000cc;
+  color: #b9cfdd;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ending-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, #bff4ff08 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ff4d5e14, transparent 30%);
+}
+
+body[data-skin="archive"] .ending-mark { display: none; }
+
+body[data-skin="archive"] .ending-kicker {
+  color: #ff97a1;
+  text-align: left;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .22em;
+}
+
+body[data-skin="archive"] .ending-kicker::before {
+  content: "● ";
+  color: #ff4d5e;
+}
+
+body[data-skin="archive"] #ending-title {
+  color: #e8f7ff;
+  text-align: left;
+  font: 600 clamp(22px, 2.8vw, 34px)/1.18 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px #5aa9ff3d;
+}
+
+body[data-skin="archive"] .ending-leaf .leaf-rule { display: none; }
+
+body[data-skin="archive"] #ending-copy {
+  color: #b9cfdd;
+  text-align: left;
+  font: 400 13px/1.65 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+body[data-skin="archive"] .ending-button {
+  border: 1px solid #5aa9ff;
+  border-radius: 0;
+  background: linear-gradient(180deg, #0d2a3d, #071620);
+  color: #dff4ff;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #2f8fff33;
+}
+
+body[data-skin="archive"] .ending-button:hover,
+body[data-skin="archive"] .ending-button:focus-visible {
+  border-color: #8bffcf;
+  color: #ffffff;
+  box-shadow: 0 0 24px #5aa9ff5c;
+}
+
+body[data-skin="archive"] .ending-link {
+  color: #8fb6c8;
+  font: 700 9px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body[data-skin="archive"] .ending-link:hover,
+body[data-skin="archive"] .ending-link:focus-visible { color: #8bffcf; }
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .story-text { font-size: clamp(12px, 3.2vw, 14px); line-height: 1.55; }
+  body[data-skin="archive"] .story-title { font-size: clamp(19px, 5.4vw, 25px); }
+  body[data-skin="archive"] .decision-note { max-width: 46%; }
+}
+
+/* Goal line in the scene header: answers "why am I here". */
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .scene-heading {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    justify-content: center;
+  }
+  body[data-skin="archive"] .scene-objective {
+    order: 6;
+    flex-basis: 100%;
+    justify-self: center;
+    margin-top: 2px;
+    text-align: center;
+  }
+}
+
+/* Choices in the archive skin: notes on the four sides of the dossier. */
+body[data-skin="archive"] .choice-note {
+  border: 1px solid #1d4a63;
+  border-radius: 0;
+  background: #071019;
+  color: #cfe4ef;
+  box-shadow: 0 0 18px #0c3a5240;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  text-transform: none;
+}
+
+body[data-skin="archive"] .choice-note strong {
+  font: 700 12px/1.35 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #eaf9ff;
+}
+
+body[data-skin="archive"] .choice-note:hover,
+body[data-skin="archive"] .choice-note:focus-visible {
+  border-color: #8bffcf;
+  background: #07181a;
+  color: #eafff6;
+  box-shadow: 0 0 22px #2bffb02e, inset 0 0 16px #8bffcf14;
+}
+
+body[data-skin="archive"] .choice-note.is-unavailable { color: #6c8592; border-style: dashed; }
+
+body[data-skin="archive"] .page-objective {
+  border-top: 1px solid #143243;
+  color: #8bffcf;
+  opacity: .9;
+  font: 700 9px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .choice-note strong { font-size: 11px; letter-spacing: .04em; }
+  body[data-skin="archive"] .choice-note { padding: 6px 7px; }
+  body[data-skin="archive"] .choice-left,
+  body[data-skin="archive"] .choice-right { max-height: 100%; max-width: 28px; }
+  body[data-skin="archive"] .page-objective { font-size: 8px; letter-spacing: .1em; }
+}
+
+/* The dossier is the page: a caption strip above it would only repeat the card. */
+body[data-skin="archive"] .scene-heading { display: none; }
+
+/* Card first: a wide sheet with the choice notes hugging its edges. */
+@media (min-width: 761px) {
+  body[data-skin="archive"] .book-composition {
+    grid-template-columns: clamp(52px, 8vw, 120px) minmax(0, 1fr) clamp(52px, 8vw, 120px);
+    gap: clamp(10px, 1.4vw, 20px);
+    width: min(1240px, calc(100vw - 18px));
+    height: min(800px, calc(100svh - 96px));
+  }
+  body[data-skin="archive"] .book-stage { width: 100%; max-width: none; justify-self: center; }
+  /* The notes live in the same columns as the sheet, so they always sit at its edge. */
+  body[data-skin="archive"] .choice-ring {
+    grid-template-columns: clamp(52px, 8vw, 120px) minmax(0, 1fr) clamp(52px, 8vw, 120px);
+    column-gap: clamp(10px, 1.4vw, 20px);
+  }
+  body[data-skin="archive"] .page-illustration { flex-basis: 30%; min-height: 150px; }
+  body[data-skin="archive"] .story-title { font-size: clamp(28px, 2.4vw, 40px); }
+}
+
+/* The prose takes every free line of the sheet instead of a fixed slice of it. */
+body[data-skin="archive"] .keyboard-note { display: none; }
+
+body[data-skin="archive"] .story-text {
+  flex: 1 1 auto;
+  max-width: none;
+  max-height: none;
+  overflow-y: auto;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.62;
+}
+
+body[data-skin="archive"] .choice-left strong,
+body[data-skin="archive"] .choice-right strong { font-size: 14px; letter-spacing: .08em; }
+
+@media (max-width: 760px) {
+  body[data-skin="archive"] .book-composition {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: min(600px, calc(100vw - 10px));
+    height: calc(100svh - 92px);
+    margin: 0 auto;
+    padding: 24px 30px;
+  }
+  body[data-skin="archive"] .book-stage {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    justify-self: center;
+  }
+  body[data-skin="archive"] .choice-ring { grid-template-columns: 30px minmax(0, 1fr) 30px; column-gap: 0; }
+  body[data-skin="archive"] .choice-left,
+  body[data-skin="archive"] .choice-right { max-width: 30px; padding: 6px 4px; }
+  body[data-skin="archive"] .choice-left strong,
+  body[data-skin="archive"] .choice-right strong { font-size: 11px; line-height: 1.2; }
+  body[data-skin="archive"] .page-illustration { flex-basis: 32%; min-height: 124px; }
+  body[data-skin="archive"] .story-text { font-size: 15px; line-height: 1.55; }
+  body[data-skin="archive"] .page-objective { margin-top: 10px; }
+}
+
+/* Never leave a blank screen when a scene cannot be built. */
+.recovery{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100dvh;padding:24px;text-align:center}
+.recovery-text{max-width:38ch;margin:0;color:#cfe8ff;font:500 13px/1.6 var(--sans);letter-spacing:.02em}
+.recovery-button{padding:10px 18px;border:1px solid #1d4a63;background:#071019;color:#8bffcf;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.recovery-button:hover,.recovery-button:focus-visible{border-color:#2bffb0;color:#e8fff6}
+body[data-skin="archive"] .recovery-text{font-family:ui-monospace,"SFMono-Regular",monospace;color:#a9d8ff}
+body[data-skin="archive"] .recovery-button{font-family:ui-monospace,"SFMono-Regular",monospace}
+
+/* Terminal screens need no gesture captions: the notes ARE the controls. */
+body[data-skin="archive"] .swipe-note,
+body[data-skin="archive"] .keyboard-note { display: none; }
+
+/* A story told in the terminal keeps the terminal look on the shelf too. */
+.story-ribbon[data-skin="archive"] {
+  overflow: hidden;
+  padding: 14px 18px 14px 62px;
+  border: 1px solid #1d4a63;
+  border-left: 4px solid #2b6b82;
+  border-radius: 0;
+  background: linear-gradient(105deg, #071019f2, #040a10fa 72%, #071a24f2);
+  box-shadow: 0 10px 28px #02070c, inset 0 0 34px #04141d, 0 0 18px #0b2a3c4d;
+  color: #cfe4ef;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  transform: none;
+}
+.story-ribbon[data-skin="archive"] .ribbon-shape { display: none; }
+.story-ribbon[data-skin="archive"] .ribbon-art {
+  opacity: .62;
+  filter: saturate(.95) brightness(.92) contrast(1.02);
+  background-position: center 45%;
+  mask-image: linear-gradient(90deg, transparent 28%, #000 76%);
+}
+.story-ribbon[data-skin="archive"]:hover .ribbon-art,
+.story-ribbon[data-skin="archive"].is-selected .ribbon-art { opacity: .8; }
+.story-ribbon[data-skin="archive"] .ribbon-number {
+  color: #8bffcf;
+  font: 700 11px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: .1em;
+}
+.story-ribbon[data-skin="archive"] strong {
+  color: #eafff6;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.story-ribbon[data-skin="archive"] .ribbon-chapter {
+  color: #5aa9ff;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.story-ribbon[data-skin="archive"] .ribbon-description { color: #a9c2d0; }
+.story-ribbon[data-skin="archive"] .ribbon-genre { color: #5aa9ff; }
+.story-ribbon[data-skin="archive"] .ribbon-age {
+  border: 1px solid #ff4d5e;
+  color: #ff97a1;
+  padding: 1px 4px;
+}
+.story-ribbon[data-skin="archive"]:hover,
+.story-ribbon[data-skin="archive"]:focus-visible {
+  border-color: #5aa9ff;
+  box-shadow: 0 10px 30px #02070c, 0 0 22px #1d4a6380, inset 0 0 34px #04141d;
+}
+.story-ribbon[data-skin="archive"].is-selected {
+  border-color: #8bffcf;
+  box-shadow: 0 0 0 1px #8bffcf4d, 0 0 30px #2bffb02e, inset 0 0 34px #062220;
+}
+
+body[data-skin="archive"] .page-illustration {
+  background-image: var(--page-art);
+  background-repeat: no-repeat;
+  background-position: center 45%;
+  background-size: cover;
+  filter: saturate(.88) contrast(1.04) brightness(.94);
+}
+body[data-skin="archive"] .page-illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #04141d33 0%, transparent 38%, #04141dcc 100%);
+  pointer-events: none;
+}

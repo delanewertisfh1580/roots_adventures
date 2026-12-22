@@ -3,61 +3,415 @@
   "$id": "https://roots-adventures.invalid/schemas/scenes.schema.json",
   "type": "object",
   "minProperties": 1,
-  "additionalProperties": { "$ref": "#/$defs/scene" },
+  "additionalProperties": {
+    "$ref": "#/$defs/scene"
+  },
   "$defs": {
-    "localized": { "$ref": "localized-text.schema.json" },
+    "localized": {
+      "$ref": "localized-text.schema.json"
+    },
     "choice": {
       "type": "object",
-      "required": ["text", "to"],
+      "required": [
+        "text",
+        "to"
+      ],
       "properties": {
-        "text": { "$ref": "#/$defs/localized" },
-        "to": { "type": "string", "minLength": 1 },
-        "when": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
-        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "hint": {
+          "$ref": "#/$defs/localized"
+        }
       },
       "additionalProperties": false
     },
     "condition": {
       "oneOf": [
-        { "type": "object", "required": ["flag"], "properties": { "flag": { "type": "object", "required": ["id", "equals"], "properties": { "id": { "type": "string" }, "equals": { "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }] } }, "additionalProperties": false } }, "additionalProperties": false },
-        { "type": "object", "required": ["hasItem"], "properties": { "hasItem": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
-        { "type": "object", "required": ["stat"], "properties": { "stat": { "type": "object", "required": ["id", "op", "value"], "properties": { "id": { "type": "string" }, "op": { "enum": ["eq", "gte", "lte"] }, "value": { "type": "number" } }, "additionalProperties": false } }, "additionalProperties": false },
-        { "type": "object", "required": ["visited"], "properties": { "visited": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+        {
+          "type": "object",
+          "required": [
+            "flag"
+          ],
+          "properties": {
+            "flag": {
+              "type": "object",
+              "required": [
+                "id",
+                "equals"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "equals": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "hasItem"
+          ],
+          "properties": {
+            "hasItem": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "stat"
+          ],
+          "properties": {
+            "stat": {
+              "type": "object",
+              "required": [
+                "id",
+                "op",
+                "value"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "op": {
+                  "enum": [
+                    "eq",
+                    "gte",
+                    "lte"
+                  ]
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "visited"
+          ],
+          "properties": {
+            "visited": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
       ]
     },
     "effect": {
       "oneOf": [
-        { "type": "object", "required": ["setFlag"], "properties": { "setFlag": { "type": "object", "required": ["id", "value"], "properties": { "id": { "type": "string" }, "value": { "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }] } }, "additionalProperties": false } }, "additionalProperties": false },
-        { "type": "object", "required": ["adjustStat"], "properties": { "adjustStat": { "type": "object", "required": ["id", "by"], "properties": { "id": { "type": "string" }, "by": { "type": "number" } }, "additionalProperties": false } }, "additionalProperties": false },
-        { "type": "object", "required": ["addItem"], "properties": { "addItem": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
-        { "type": "object", "required": ["removeItem"], "properties": { "removeItem": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+        {
+          "type": "object",
+          "required": [
+            "setFlag"
+          ],
+          "properties": {
+            "setFlag": {
+              "type": "object",
+              "required": [
+                "id",
+                "value"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "adjustStat"
+          ],
+          "properties": {
+            "adjustStat": {
+              "type": "object",
+              "required": [
+                "id",
+                "by"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "by": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "addItem"
+          ],
+          "properties": {
+            "addItem": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "removeItem"
+          ],
+          "properties": {
+            "removeItem": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
       ]
     },
     "scene": {
       "type": "object",
-      "required": ["title", "text"],
+      "required": [
+        "title",
+        "text"
+      ],
       "properties": {
-        "title": { "$ref": "#/$defs/localized" },
-        "text": { "$ref": "#/$defs/localized" },
-        "place": { "$ref": "#/$defs/localized" },
-        "chapter": { "$ref": "#/$defs/localized" },
-        "imageAsset": { "type": "string", "minLength": 1 },
-        "checkpoint": { "type": "boolean" },
-        "keyChoice": { "type": "boolean" },
-        "left": { "$ref": "#/$defs/choice" },
-        "right": { "$ref": "#/$defs/choice" },
-        "next": { "type": "string", "minLength": 1 },
-        "endingKind": { "enum": ["open", "alternative", "main"] }
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "place": {
+          "$ref": "#/$defs/localized"
+        },
+        "chapter": {
+          "$ref": "#/$defs/localized"
+        },
+        "imageAsset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "type": "boolean"
+        },
+        "keyChoice": {
+          "type": "boolean"
+        },
+        "left": {
+          "$ref": "#/$defs/choice"
+        },
+        "right": {
+          "$ref": "#/$defs/choice"
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endingKind": {
+          "enum": [
+            "open",
+            "alternative",
+            "main"
+          ]
+        },
+        "endingLabel": {
+          "$ref": "#/$defs/localized"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/choiceWithId"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        },
+        "musicTheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective": {
+          "$ref": "#/$defs/localized"
+        }
       },
       "allOf": [
         {
-          "if": { "required": ["keyChoice"], "properties": { "keyChoice": { "const": true } } },
+          "if": {
+            "required": [
+              "keyChoice"
+            ],
+            "properties": {
+              "keyChoice": {
+                "const": true
+              }
+            }
+          },
           "then": {
-            "properties": { "left": true, "right": true },
-            "required": ["left", "right"]
+            "anyOf": [
+              {
+                "properties": {
+                  "left": true,
+                  "right": true
+                },
+                "required": [
+                  "left",
+                  "right"
+                ]
+              },
+              {
+                "properties": {
+                  "choices": true
+                },
+                "required": [
+                  "choices"
+                ]
+              }
+            ]
           }
         }
       ],
+      "additionalProperties": false
+    },
+    "choiceWithId": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "to"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "hint": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "additionalProperties": false
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "when"
+      ],
+      "properties": {
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "text": {
+          "$ref": "#/$defs/localized"
+        },
+        "place": {
+          "$ref": "#/$defs/localized"
+        },
+        "imageAsset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "musicTheme": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
       "additionalProperties": false
     }
   }

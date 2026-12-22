@@ -55,3 +55,150 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
 @media(prefers-reduced-motion:reduce){.story-leaf{animation-duration:.01ms!important}.scene-heading,.story-paper{transition:none!important}}
 .back-menu{position:absolute;z-index:8;top:calc(clamp(17px,3.3vh,38px) + 40px);left:clamp(21px,5vw,74px);display:flex;align-items:center;gap:5px;color:rgba(240,221,188,.76);text-decoration:none;text-shadow:0 2px 8px #100905;font:7px ui-monospace,monospace;letter-spacing:.13em;transition:color .2s}.back-menu span{color:#e0be82;font:12px Georgia,serif}.back-menu:hover,.back-menu:focus-visible{color:#fff0d0;outline:none}.gameplay.is-entering{animation:gameplay-arrive .55s ease-out both}.gameplay.is-entering .story-leaf.is-front{animation:slide-in-up .72s cubic-bezier(.2,.68,.25,1) both}.gameplay.is-entering .scene-heading{animation:ink-appears .5s ease-out .22s both}@keyframes gameplay-arrive{from{opacity:.2}to{opacity:1}}@media(max-width:600px){.back-menu{top:47px;left:13px;font-size:6px}.back-menu span{font-size:11px}}
 @media(min-width:601px) and (max-width:900px){.book-composition{grid-template-columns:minmax(90px,1fr) minmax(360px,52vw) minmax(90px,1fr);gap:10px;width:calc(100vw - 22px)}.book-stage{grid-column:2;grid-row:1}.page-illustration{flex-basis:36%;min-height:155px}}
+
+/* Card first: wider stage, tighter frame, choices placed on the swipe sides. */
+.book-composition{
+  grid-template-columns:minmax(145px,1fr) minmax(500px,640px) minmax(145px,1fr);
+  gap:clamp(19px,3vw,44px);
+  width:min(1210px,calc(100vw - 52px));
+}
+.page-objective{
+  margin:auto 0 0;
+  padding-top:9px;
+  border-top:1px solid currentColor;
+  border-color:#8e683b3d;
+  color:inherit;
+  opacity:.78;
+  text-align:center;
+  font:italic clamp(11px,1vw,13px)/1.45 Georgia,serif;
+}
+/* The ring is a grid overlay on the card: the note for a swipe direction sits on that side.
+   Grid placement keeps the notes honest even when a box is sized by its content. */
+.choice-ring{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  grid-template-rows:auto 1fr auto;
+  grid-template-areas:"top top top" "left middle right" "bottom bottom bottom";
+  gap:6px;
+  pointer-events:none;
+}
+.choice-ring[hidden]{display:none}
+.choice-note{
+  z-index:1;
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:min(58%,560px);
+  padding:9px 12px;
+  border:1px solid #8b65398c;
+  background:#1a120c;
+  color:#f0dcb8;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:0 3px 14px #00000059;
+}
+.choice-note strong{font:600 13px/1.35 var(--sans);letter-spacing:.04em}
+.choice-note:hover,.choice-note:focus-visible{border-color:#d9b87b;color:#fff8e9;background:#241910}
+.choice-note.is-unavailable{opacity:.55;cursor:default;border-style:dashed}
+.choice-note::before{
+  content:"";
+  width:6px;height:6px;
+  border-top:1px solid currentColor;border-left:1px solid currentColor;
+  transform:rotate(45deg);
+  opacity:.6;
+  flex:0 0 auto;
+}
+.choice-left,.choice-right{
+  writing-mode:vertical-rl;
+  align-self:center;
+  max-height:100%;
+  max-width:40px;
+}
+.choice-left{grid-area:left;justify-self:end;transform:rotate(180deg);border-left:0}
+.choice-right{grid-area:right;justify-self:start;border-right:0}
+.choice-left::before,.choice-right::before{display:none}
+.choice-up{grid-area:top;justify-self:center;align-self:start}
+.choice-down{grid-area:bottom;justify-self:center;align-self:end}
+.choice-up::before{transform:rotate(-45deg)}
+.choice-down::before{transform:rotate(225deg)}
+
+@media(max-width:760px){
+  .book-composition{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    width:calc(100vw - 16px);
+    gap:6px 10px;
+  }
+  .choice-note{max-width:min(74%,320px);padding:7px 9px}
+  .choice-note strong{font-size:11px}
+  .choice-left,.choice-right{max-height:100%;max-width:26px}
+  .page-objective{font-size:10px;margin-top:6px}
+}
+
+/* Room for the notes above and below the card; the card itself stays the focus. */
+.book-composition.has-options{padding:16px 0}
+.book-composition.has-options .book-stage{height:calc(100% - 96px);align-self:center}
+@media(max-width:760px){
+  .book-composition.has-options{padding:26px 24px}
+  .book-composition.has-options .book-stage{height:calc(100% - 64px)}
+  .choice-note{max-width:min(80%,300px)}
+  .choice-left,.choice-right{max-height:100%;padding:7px 6px}
+  .choice-left strong,.choice-right strong{font-size:10px}
+  .choice-up,.choice-down{padding:5px 8px}
+  .choice-up strong,.choice-down strong{font-size:10px}
+  .keyboard-note{display:none}
+  .swipe-note{font-size:5px;bottom:-14px}
+}
+
+/* The frame carries the scene art: the compiler exposes it as --page-art. */
+.page-illustration{background-image:var(--page-art);background-repeat:no-repeat}
+
+/* Small screens keep the choices beside the page, never on top of it. */
+@media(min-width:601px) and (max-width:760px){
+  body:not([data-skin="archive"]) .book-composition{
+    grid-template-columns:minmax(84px,132px) minmax(0,1fr) minmax(84px,132px);
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;
+    gap:8px 10px;
+    width:calc(100vw - 16px);
+    height:calc(100svh - 104px);
+    min-height:0;
+  }
+  body:not([data-skin="archive"]) .book-stage{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0}
+  body:not([data-skin="archive"]) .decision-left{grid-column:1;grid-row:1;justify-self:stretch;align-items:flex-start;padding:0 2px;text-align:left}
+  body:not([data-skin="archive"]) .decision-right{grid-column:3;grid-row:1;justify-self:stretch;align-items:flex-end;padding:0 2px;text-align:right}
+  body:not([data-skin="archive"]) .decision-left::after,.decision-right::after{display:none}
+  body:not([data-skin="archive"]) .decision-note{gap:6px;max-width:100%}
+  body:not([data-skin="archive"]) .decision-note strong{font-size:clamp(11px,1.9vw,15px);line-height:1.25}
+  body:not([data-skin="archive"]) .decision-gesture{font-size:6px;letter-spacing:.08em}
+}
+
+@media(max-width:600px){
+  body:not([data-skin="archive"]) .book-composition{
+    grid-template-columns:30px minmax(0,1fr) 30px;
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;
+    gap:6px;
+    width:calc(100vw - 12px);
+    height:calc(100svh - 96px);
+    min-height:0;
+  }
+  body:not([data-skin="archive"]) .book-stage{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0}
+  body:not([data-skin="archive"]) .decision-left{grid-column:1;grid-row:1;justify-self:stretch;align-items:center;padding:0;text-align:center}
+  body:not([data-skin="archive"]) .decision-right{grid-column:3;grid-row:1;justify-self:stretch;align-items:center;padding:0;text-align:center}
+  body:not([data-skin="archive"]) .decision-note{gap:4px;max-width:100%;align-items:center}
+  body:not([data-skin="archive"]) .decision-note strong{writing-mode:vertical-rl;font-size:11px;line-height:1.2}
+  body:not([data-skin="archive"]) .decision-left strong{transform:rotate(180deg)}
+  body:not([data-skin="archive"]) .decision-gesture{font-size:6px;writing-mode:vertical-rl;letter-spacing:.06em}
+  body:not([data-skin="archive"]) .decision-left::after,.decision-right::after{display:none}
+}
+
+/* Narrow launchers: the book title has to fit between the leather edges. */
+@media(max-width:760px){
+  body:not([data-skin="archive"]) .index-leaf h1{font-size:clamp(20px,3.6vw,27px);line-height:1.08}
+  body:not([data-skin="archive"]) .book-intro{font-size:clamp(11px,2.6vw,14px)}
+}

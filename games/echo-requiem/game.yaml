@@ -1,0 +1,128 @@
+id: echo-requiem
+specVersion: 1
+contentVersion: 1
+title:
+  ru: Echo Requiem
+  en: Echo Requiem
+summary:
+  ru: Она просыпается в морге с чужой памятью и голосом в голове, который знает о ней больше, чем она сама.
+  en: She wakes in a morgue with someone else's memory and a voice in her head that knows her better than she does.
+subtitle:
+  ru: Акт I · Пепел
+  en: Act I · Ash
+cover: ER_ENV_WHITE_ROOM
+musicTheme: echo-requiem
+skin: archive
+glitch: true
+ledgerLabel:
+  ru: Архив
+  en: Archive
+genre:
+  ru: Интерактивная история · киберпанк
+  en: Interactive story · cyberpunk
+ageRating: 18+
+draft: false
+locales:
+  - ru
+  - en
+fallbackLocale: ru
+entryPoint: ER_SCENE_ACT1_CH0_S1_WAKE
+checkpoints:
+  - ER_SCENE_ACT1_CH0_S1_WAKE
+  - ER_SCENE_ACT1_CH0_S3_MIRROR
+  - ER_SCENE_ACT1_CH0_S5_MORGUE
+  - ER_SCENE_ACT1_CH1_S1_DISSECTION
+  - ER_SCENE_ACT1_CH1_S2_COLLECTOR
+  - ER_SCENE_ACT1_CH1_S3_ZOLA
+  - ER_SCENE_ACT1_CH2_S1_ADMISSION
+  - ER_SCENE_ACT1_CH2_S3_OP
+  - ER_SCENE_ACT1_CH3_S1_TUNNELS
+  - ER_SCENE_ACT1_CH3_S3_STERILIZATION
+capabilities:
+  - narrative.branching
+  - narrative.checkpoints
+  - narrative.key-choice-history
+  - narrative.endings
+  - narrative.multi-choice
+  - narrative.state-variants
+  - localization
+  - puzzle.exploration
+  - presentation.skins
+initialState:
+  flags:
+    ER_FLAG_STORY_WINDOW_OPENED: false
+    ER_FLAG_ITEM_RABBIT_TAKEN: false
+    ER_FLAG_STORY_MIRROR_SEEN: false
+    ER_FLAG_STORY_ILLUSION_BROKEN: false
+    ER_FLAG_TRUST_PHANTOM_DOUBT: false
+    ER_FLAG_STORY_SAFE_HACKED: false
+    ER_FLAG_MORAL_WHISPERER_SPARED: false
+    ER_FLAG_MORAL_WHISPERER_KILLED: false
+    ER_FLAG_ITEM_BUTTERFLY_LOST: false
+    ER_FLAG_ITEM_PHOTO_TAKEN: false
+    ER_FLAG_STORY_STABILIZER: false
+    ER_FLAG_STORY_SIGNAL_FOUND: false
+    ER_FLAG_TRUST_PHANTOM_BROKEN: false
+content:
+  - content/scenes.yaml
+assets:
+  - id: ER_ENV_WHITE_ROOM
+    path: assets/ER_ENV_WHITE_ROOM.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_WHITE_ROOM_COLLAPSE
+    path: assets/ER_ENV_WHITE_ROOM_COLLAPSE.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_MIRROR
+    path: assets/ER_ENV_MIRROR.jpg
+    mediaType: image/jpeg
+  - id: ER_VFX_MIRROR_CRACK
+    path: assets/ER_VFX_MIRROR_CRACK.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_MORGUE
+    path: assets/ER_ENV_MORGUE.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_DISSECTION
+    path: assets/ER_ENV_DISSECTION.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_SAFE_ROOM
+    path: assets/ER_ENV_SAFE_ROOM.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_COLLECTOR
+    path: assets/ER_ENV_COLLECTOR.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_ZOLA
+    path: assets/ER_ENV_ZOLA.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_SESSION
+    path: assets/ER_ENV_SESSION.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_PRISM
+    path: assets/ER_ENV_PRISM.jpg
+    mediaType: image/jpeg
+  - id: ER_ITEM_RABBIT
+    path: assets/ER_ITEM_RABBIT.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_ADMISSION
+    path: assets/ER_ENV_ADMISSION.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_WARD_404
+    path: assets/ER_ENV_WARD_404.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_ASCLEPIUS
+    path: assets/ER_ENV_ASCLEPIUS.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_TUNNELS
+    path: assets/ER_ENV_TUNNELS.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_SERVER_HALL
+    path: assets/ER_ENV_SERVER_HALL.jpg
+    mediaType: image/jpeg
+  - id: ER_ENV_LIFT
+    path: assets/ER_ENV_LIFT.jpg
+    mediaType: image/jpeg
+  - id: ER_ITEM_AMBER
+    path: assets/ER_ITEM_AMBER.jpg
+    mediaType: image/jpeg
+  - id: ER_ITEM_STABILIZER
+    path: assets/ER_ITEM_STABILIZER.jpg
+    mediaType: image/jpeg

@@ -1,4 +1,4 @@
-import type { ChoiceDirection, GameDefinition, GameSession, KeyChoice, Progress, StoryScene } from '@roots/contracts';
+import type { ChoiceId, GameDefinition, GameSession, KeyChoice, LocalizedText, Progress } from '@roots/contracts';
 import { appendKeyChoice, buildSceneView, chooseNextScene, continueScene as continueDomain, createProgress, createSession, selectChoice as selectDomain } from '@roots/runtime-domain';
 
 export interface GameRepository {
@@ -21,14 +21,15 @@ export class PlayGame {
   getSaveStatus(gameId: string): SaveStatus { return this.progressStore.readStatus?.(gameId) ?? (this.progressStore.read(gameId) ? 'valid' : 'none'); }
   async listStories() {
     const games = await this.games.listGames?.() ?? [];
-    return games.map(({ manifest }) => ({ gameId: manifest.id, title: manifest.title, summary: manifest.summary, subtitle: manifest.subtitle, cover: manifest.cover, musicTheme: manifest.musicTheme, locales: manifest.locales, entryPoint: manifest.entryPoint, status: 'available' as const }));
+    return games.filter(({ manifest }) => !manifest.draft).map(({ manifest }) => ({ gameId: manifest.id, title: manifest.title, summary: manifest.summary, subtitle: manifest.subtitle, cover: manifest.cover, musicTheme: manifest.musicTheme, locales: manifest.locales, entryPoint: manifest.entryPoint, status: 'available' as const, ageRating: manifest.ageRating, genre: manifest.genre, skin: manifest.skin ?? 'book', glitch: Boolean(manifest.glitch) }));
   }
   async getStoryDetails(gameId: string, locale: string) {
     const game = await this.games.getGame(gameId);
     if (!game) return null;
     const { manifest } = game;
     const text = (value: Record<string, string>) => value[locale] || value[manifest.fallbackLocale] || '';
-    return { gameId, title: text(manifest.title), summary: text(manifest.summary), subtitle: text(manifest.subtitle), cover: manifest.cover, musicTheme: manifest.musicTheme, locales: manifest.locales, entryPoint: manifest.entryPoint, status: 'available' as const };
+    const optional = (value?: LocalizedText) => value === undefined ? undefined : typeof value === 'string' ? value : text(value);
+    return { gameId, title: text(manifest.title), summary: text(manifest.summary), subtitle: text(manifest.subtitle), cover: manifest.cover, musicTheme: manifest.musicTheme, locales: manifest.locales, entryPoint: manifest.entryPoint, status: 'available' as const, ageRating: manifest.ageRating, genre: optional(manifest.genre), skin: manifest.skin ?? 'book', glitch: Boolean(manifest.glitch) };
   }
   startSession(game: GameDefinition, sessionId = game.manifest.id, entryScene = game.manifest.entryPoint) { return createSession(game, sessionId, entryScene); }
   resumeSession(game: GameDefinition, sessionId = game.manifest.id): GameSession | null {
@@ -36,7 +37,7 @@ export class PlayGame {
     if (!stored) return null;
     return { sessionId, gameId: stored.gameId, specVersion: stored.specVersion, contentVersion: stored.contentVersion, sceneId: stored.lastScene, checkpoint: stored.checkpoint, state: stored.state, history: stored.history, status: game.scenes[stored.lastScene]?.endingKind ? 'completed' : 'active' };
   }
-  selectChoice(game: GameDefinition, session: GameSession, direction: ChoiceDirection) { return selectDomain(game, session, direction); }
+  selectChoice(game: GameDefinition, session: GameSession, choiceId: ChoiceId) { return selectDomain(game, session, choiceId); }
   continueSession(game: GameDefinition, session: GameSession) { return continueDomain(game, session); }
   restartSession(game: GameDefinition, sessionId = game.manifest.id) {
     this.progressStore.clearChoices(game.manifest.id);
@@ -65,15 +66,15 @@ export class PlayGame {
     const progress = createProgress(manifest.id, manifest.specVersion, manifest.contentVersion, activeCheckpoint, sceneId, state, prior?.history);
     return this.progressStore.write(progress);
   }
-  advance(game: GameDefinition, sceneId: string, direction?: ChoiceDirection): string | null {
+  advance(game: GameDefinition, sceneId: string, choiceId?: ChoiceId): string | null {
     const scene = game.scenes[sceneId];
-    return scene ? chooseNextScene(scene, direction) : null;
+    return scene ? chooseNextScene(scene, choiceId) : null;
   }
-  recordChoice(game: GameDefinition, sceneId: string, direction: ChoiceDirection): boolean {
+  recordChoice(game: GameDefinition, sceneId: string, choiceId: ChoiceId): boolean {
     const scene = game.scenes[sceneId];
     if (!scene) return false;
     const history = this.progressStore.readChoices(game.manifest.id);
-    const next = appendKeyChoice(history, sceneId, direction, scene);
+    const next = appendKeyChoice(history, sceneId, choiceId, scene);
     return next.length === history.length || this.progressStore.writeChoices(game.manifest.id, next);
   }
   clearHistory(game: GameDefinition): boolean { return this.progressStore.clearChoices(game.manifest.id); }

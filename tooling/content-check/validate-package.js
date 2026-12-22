@@ -32,7 +32,12 @@ export async function validateData({ gameId, gameRoot, manifest, scenes }) {
   }
   if (!assetIds.has(manifest.cover)) errors.push(`game.yaml/cover: undeclared asset ${manifest.cover}`);
   for (const contentPath of manifest.content) if (!safePath(contentPath)) errors.push(`game.yaml/content: unsafe path ${contentPath}`);
-  for (const [id, scene] of Object.entries(scenes)) if (scene.imageAsset && !assetIds.has(scene.imageAsset)) errors.push(`content/scenes.yaml/${id}/imageAsset: undeclared asset ${scene.imageAsset}`);
+  for (const [id, scene] of Object.entries(scenes)) {
+    if (scene.imageAsset && !assetIds.has(scene.imageAsset)) errors.push(`content/scenes.yaml/${id}/imageAsset: undeclared asset ${scene.imageAsset}`);
+    for (const [index, variant] of (scene.variants ?? []).entries()) {
+      if (variant.imageAsset && !assetIds.has(variant.imageAsset)) errors.push(`content/scenes.yaml/${id}/variants[${index}]/imageAsset: undeclared asset ${variant.imageAsset}`);
+    }
+  }
   errors.push(...validateGame({ manifest, scenes }).map((error) => `content/scenes.yaml: ${error}`));
 
   const reached = new Set([manifest.entryPoint]);
@@ -40,7 +45,8 @@ export async function validateData({ gameId, gameRoot, manifest, scenes }) {
   while (pending.length) {
     const scene = scenes[pending.pop()];
     if (!scene) continue;
-    for (const id of [scene.next, scene.left?.to, scene.right?.to].filter(Boolean)) if (!reached.has(id)) { reached.add(id); pending.push(id); }
+    const targets = [scene.next, scene.left?.to, scene.right?.to, ...(scene.choices ?? []).map((choice) => choice.to)].filter(Boolean);
+    for (const id of targets) if (!reached.has(id)) { reached.add(id); pending.push(id); }
   }
   for (const id of Object.keys(scenes)) if (!reached.has(id)) errors.push(`content/scenes.yaml/${id}: unreachable scene`);
   return [...new Set(errors)];

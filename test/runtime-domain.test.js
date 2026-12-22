@@ -6,7 +6,7 @@ import { parse } from 'yaml';
 import { validateData } from '../tooling/content-check/validate-package.js';
 import { buildSceneView, continueScene, createSession, selectChoice, validateGame } from '../packages/runtime-domain/src/index.ts';
 
-const root = resolve(import.meta.dirname, '../games/puzzle-inventory-fixture');
+const root = resolve(import.meta.dirname, 'fixtures/puzzle-inventory-fixture');
 const manifest = parse(await readFile(resolve(root, 'game.yaml'), 'utf8'));
 const scenes = parse(await readFile(resolve(root, 'content/scenes.yaml'), 'utf8'));
 const game = { manifest, scenes };

@@ -24,8 +24,28 @@ assert.equal(rels.some((path) => /(^|\/)(authoring|docs|spikes)(\/|$)/i.test(pat
 assert.equal(rels.some((path) => /\.(ya?ml|ts|map)$/.test(path)), false, 'authoring sources or source maps leaked into the Pages artifact');
 
 const html = await readFile(resolve(output, 'index.html'), 'utf8');
+const cssFiles = files.filter((file) => file.endsWith('.css'));
+assert.ok(cssFiles.length > 0, 'player stylesheet is missing from the release bundle');
+const cssBundle = (await Promise.all(cssFiles.map((file) => readFile(file, 'utf8')))).join('\n');
+assert.equal(
+  /@import\s*["']?\.\//.test(cssBundle),
+  false,
+  'stylesheet keeps an unresolved relative @import (use a plain import so the bundler inlines it)',
+);
+assert.match(cssBundle, /data-skin=archive/, 'archive skin rules were dropped from the release bundle');
+for (const surface of ['book-leaf', 'chapter-book', 'story-paper', 'story-text', 'ending-leaf', 'page-tab']) {
+  assert.match(
+    cssBundle,
+    new RegExp(`body\\[data-skin=archive\\][^{]*\\.${surface}`),
+    `archive skin does not restyle .${surface} (the paper look would leak through)`,
+  );
+}
+assert.match(cssBundle, /choice-note/, 'multi-choice note styles were dropped from the release bundle');
+assert.match(cssBundle, /--skin-archive:\s*1/, 'archive stylesheet sentinel is missing, so the runtime cannot detect a lost skin');
 const jsBundle = await readFile(files.find((file) => file.endsWith('.js')), 'utf8');
-assert.match(jsBundle, /puzzle-inventory-fixture/, 'fixture game is not statically registered in the player release');
+assert.match(jsBundle, /roots-adventures/, 'the Ruts package is missing from the player release');
+assert.match(jsBundle, /echo-requiem/, 'the Echo Requiem package is missing from the player release');
+assert.doesNotMatch(jsBundle, /puzzle-inventory-fixture/, 'a test fixture leaked into the shipped player');
 assert.match(jsBundle, /roots-adventures/, 'Roots is not statically registered in the player release');
 if (process.env.GITHUB_ACTIONS) {
   assert.match(html, /\/roots_adventures\/assets\//, 'Pages asset URLs must include the repository subpath');

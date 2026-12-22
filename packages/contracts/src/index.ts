@@ -1,6 +1,8 @@
 export type Locale = string;
 export type LocalizedText = string | Record<Locale, string>;
 export type ChoiceDirection = 'left' | 'right';
+/** Stable identifier of one option inside a scene: `left`/`right` for legacy scenes, arbitrary slug for `choices`. */
+export type ChoiceId = string;
 
 export type StateValue = string | number | boolean;
 export type ChoiceCondition =
@@ -14,10 +16,24 @@ export type StateEffect =
   | { addItem: string }
   | { removeItem: string };
 export interface SceneChoice {
+  /** Required for scenes that use `choices`; legacy `left`/`right` derive it from the direction. */
+  id?: ChoiceId;
   text: LocalizedText;
   to: string;
   when?: ChoiceCondition[];
   effects?: StateEffect[];
+  /** Short player-facing explanation of what this option does or risks. */
+  hint?: LocalizedText;
+}
+
+/** Overrides the base scene text/art when every condition holds. First matching variant wins. */
+export interface SceneVariant {
+  when: ChoiceCondition[];
+  title?: LocalizedText;
+  text?: LocalizedText;
+  place?: LocalizedText;
+  imageAsset?: string;
+  musicTheme?: string;
 }
 
 export interface InitialState {
@@ -54,8 +70,17 @@ export interface StoryScene {
   keyChoice?: boolean;
   left?: SceneChoice;
   right?: SceneChoice;
+  /** Two to four options; mutually exclusive with `left`/`right`. */
+  choices?: SceneChoice[];
+  /** State-dependent overrides for the same card. */
+  variants?: SceneVariant[];
+  musicTheme?: string;
   next?: string;
   endingKind?: 'open' | 'alternative' | 'main' | string;
+  /** Localized kicker for the ending screen; defaults to the shell copy. */
+  endingLabel?: LocalizedText;
+  /** What she is trying to do right now; the player keeps the last value until it changes. */
+  objective?: LocalizedText;
 }
 
 export interface GameManifest {
@@ -68,6 +93,15 @@ export interface GameManifest {
   cover: string;
   musicTheme?: string;
   ageRating: string;
+  /** Presentation skin id: `book` (default, Roots) or `archive` (Echo Requiem). */
+  skin?: string;
+  /** Draft packages stay buildable but never appear in the public catalog. */
+  draft?: boolean;
+  /** Enables the in-game glitch toggle when true. */
+  glitch?: boolean;
+  /** Localized title of the consequences screen; defaults to the shell copy. */
+  ledgerLabel?: LocalizedText;
+  genre?: LocalizedText;
   locales: Locale[];
   fallbackLocale: Locale;
   entryPoint: string;
@@ -97,5 +131,5 @@ export interface Progress {
 
 export interface KeyChoice {
   sceneId: string;
-  choiceId: ChoiceDirection;
+  choiceId: ChoiceId;
 }

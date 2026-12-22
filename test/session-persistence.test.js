@@ -7,7 +7,7 @@ import { PlayGame } from '../packages/runtime-application/src/index.ts';
 import { LocalStorageProgressStore } from '../packages/browser-adapters/src/index.ts';
 
 class MemoryStorage { values = new Map(); getItem(key) { return this.values.get(key) ?? null; } setItem(key, value) { this.values.set(key, String(value)); } removeItem(key) { this.values.delete(key); } }
-const fixtureRoot = resolve(import.meta.dirname, '../games/puzzle-inventory-fixture');
+const fixtureRoot = resolve(import.meta.dirname, 'fixtures/puzzle-inventory-fixture');
 const game = {
   manifest: parse(await readFile(resolve(fixtureRoot, 'game.yaml'), 'utf8')),
   scenes: parse(await readFile(resolve(fixtureRoot, 'content/scenes.yaml'), 'utf8')),
