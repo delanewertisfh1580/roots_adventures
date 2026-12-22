@@ -43,7 +43,9 @@ for (const surface of ['book-leaf', 'chapter-book', 'story-paper', 'story-text',
 assert.match(cssBundle, /choice-note/, 'multi-choice note styles were dropped from the release bundle');
 assert.match(cssBundle, /--skin-archive:\s*1/, 'archive stylesheet sentinel is missing, so the runtime cannot detect a lost skin');
 const jsBundle = await readFile(files.find((file) => file.endsWith('.js')), 'utf8');
-assert.match(jsBundle, /puzzle-inventory-fixture/, 'fixture game is not statically registered in the player release');
+assert.match(jsBundle, /roots-adventures/, 'the Ruts package is missing from the player release');
+assert.match(jsBundle, /echo-requiem/, 'the Echo Requiem package is missing from the player release');
+assert.doesNotMatch(jsBundle, /puzzle-inventory-fixture/, 'a test fixture leaked into the shipped player');
 assert.match(jsBundle, /roots-adventures/, 'Roots is not statically registered in the player release');
 if (process.env.GITHUB_ACTIONS) {
   assert.match(html, /\/roots_adventures\/assets\//, 'Pages asset URLs must include the repository subpath');

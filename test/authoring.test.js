@@ -9,7 +9,7 @@ import { validateData } from '../tooling/content-check/validate-package.js';
 
 const root = resolve(import.meta.dirname, '..');
 const gameRoot = resolve(root, 'games/roots-adventures');
-const fixtureRoot = resolve(root, 'games/puzzle-inventory-fixture');
+const fixtureRoot = resolve(root, 'test/fixtures/puzzle-inventory-fixture');
 
 test('shared package validator reports precise bad entry-point paths', async () => {
   const manifest = parse(await readFile(resolve(gameRoot, 'game.yaml'), 'utf8'));

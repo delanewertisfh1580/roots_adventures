@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { StaticGameRegistry } from '../packages/game-registry/src/catalog.ts';
 
-const fixtureRoot = resolve(import.meta.dirname, '../games/puzzle-inventory-fixture');
+const fixtureRoot = resolve(import.meta.dirname, 'fixtures/puzzle-inventory-fixture');
 const fixture = {
   manifest: parse(await readFile(resolve(fixtureRoot, 'game.yaml'), 'utf8')),
   scenes: parse(await readFile(resolve(fixtureRoot, 'content/scenes.yaml'), 'utf8')),

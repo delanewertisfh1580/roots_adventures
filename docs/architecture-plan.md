@@ -313,7 +313,7 @@ Workflow `.github/workflows/pages.yml` заменяет старый copy-based 
 
 ### Состояние реализации на 2026-12-21
 
-- Созданы общие workspace/contracts/runtime/application/browser adapter/registry/content validator и статически собранный Player Shell; пакеты Roots и `puzzle-inventory-fixture` входят в один каталог и production bundle.
+- Созданы общие workspace/contracts/runtime/application/browser adapter/registry/content validator и статически собранный Player Shell; пакеты Roots и Echo Requiem входят в один каталог и production bundle, а движковый fixture живёт отдельно в `test/fixtures` и в поставку не попадает.
 - Создан локальный graph/text authoring workbench с Node file service, общей package validation, YAML round-trip tests и Player Runtime iframe preview. Отдельная сборка authoring не включается в `dist/`.
 - CI workflow настроен на typecheck, unit/content checks, Playwright Chromium e2e, сборку, production artifact smoke и authoring build; Pages deploy ограничен push/manual workflow. Сам CI workflow и реальный Pages deploy этой сессией не запускались/не подтверждены.
 - Playwright e2e покрывает два игровых модуля, resume/isolation, reset несовместимого save, keyboard/modal focus, мобильный viewport и editor preview. Chromium отсутствует в локальной среде; поэтому browser/e2e/mobile smoke не считается пройденным до CI или ручного прогона.

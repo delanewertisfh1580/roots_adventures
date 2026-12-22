@@ -4,34 +4,31 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('fixture story runs its puzzle, persists progress, resumes and stays isolated from Roots', async ({ page }) => {
+test('a story runs, keeps its own save, resumes, and the demo stub is gone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  const fixture = page.getByRole('button', { name: /Демонстрация головоломки и инвентаря/ });
-  await expect(fixture).toBeVisible();
-  await fixture.click();
+  await expect(page.getByRole('button', { name: /Демонстрация головоломки и инвентаря/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Echo Requiem/ })).toBeVisible();
+
+  await page.getByRole('button', { name: /Приключения Рутса/ }).click();
   await page.getByRole('button', { name: 'НАЧАТЬ ГЛАВУ' }).click();
-  await expect(page.getByRole('heading', { name: 'Запертая комната' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'В город налегке' })).toBeVisible();
   await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('heading', { name: 'Коридор' })).toBeVisible();
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('heading', { name: 'Запечатанные ворота' })).toBeVisible();
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('heading', { name: 'Тайный архив' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Услуга за монету' })).toBeVisible();
 
   const widths = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
   expect(widths.document).toBeLessThanOrEqual(widths.viewport);
-  expect(await page.evaluate(() => localStorage.getItem('roots:session:v1:puzzle-inventory-fixture:snapshot'))).not.toBeNull();
-  expect(await page.evaluate(() => localStorage.getItem('roots:session:v1:roots-adventures:snapshot'))).toBeNull();
-
-  await page.getByRole('link', { name: 'В МЕНЮ' }).click();
-  await page.getByRole('button', { name: /Демонстрация головоломки и инвентаря/ }).click();
-  await page.getByRole('button', { name: 'Продолжить' }).click();
-  await expect(page.getByRole('heading', { name: 'Тайный архив' })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('roots:session:v1:roots-adventures:snapshot'))).not.toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('roots:session:v1:echo-requiem:snapshot'))).toBeNull();
 
   await page.getByRole('link', { name: 'В МЕНЮ' }).click();
   await page.getByRole('button', { name: /Приключения Рутса/ }).click();
+  await page.getByRole('button', { name: 'Продолжить' }).click();
+  await expect(page.getByRole('heading', { name: 'Услуга за монету' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'В МЕНЮ' }).click();
+  await page.getByRole('button', { name: /Echo Requiem/ }).click();
   await expect(page.getByRole('button', { name: 'Продолжить' })).toHaveCount(0);
 });
 
