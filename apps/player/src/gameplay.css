@@ -156,3 +156,49 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
 
 /* The frame carries the scene art: the compiler exposes it as --page-art. */
 .page-illustration{background-image:var(--page-art);background-repeat:no-repeat}
+
+/* Small screens keep the choices beside the page, never on top of it. */
+@media(min-width:601px) and (max-width:760px){
+  body:not([data-skin="archive"]) .book-composition{
+    grid-template-columns:minmax(84px,132px) minmax(0,1fr) minmax(84px,132px);
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;
+    gap:8px 10px;
+    width:calc(100vw - 16px);
+    height:calc(100svh - 104px);
+    min-height:0;
+  }
+  body:not([data-skin="archive"]) .book-stage{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0}
+  body:not([data-skin="archive"]) .decision-left{grid-column:1;grid-row:1;justify-self:stretch;align-items:flex-start;padding:0 2px;text-align:left}
+  body:not([data-skin="archive"]) .decision-right{grid-column:3;grid-row:1;justify-self:stretch;align-items:flex-end;padding:0 2px;text-align:right}
+  body:not([data-skin="archive"]) .decision-left::after,.decision-right::after{display:none}
+  body:not([data-skin="archive"]) .decision-note{gap:6px;max-width:100%}
+  body:not([data-skin="archive"]) .decision-note strong{font-size:clamp(11px,1.9vw,15px);line-height:1.25}
+  body:not([data-skin="archive"]) .decision-gesture{font-size:6px;letter-spacing:.08em}
+}
+
+@media(max-width:600px){
+  body:not([data-skin="archive"]) .book-composition{
+    grid-template-columns:30px minmax(0,1fr) 30px;
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;
+    gap:6px;
+    width:calc(100vw - 12px);
+    height:calc(100svh - 96px);
+    min-height:0;
+  }
+  body:not([data-skin="archive"]) .book-stage{grid-column:2;grid-row:1;width:100%;height:100%;min-height:0}
+  body:not([data-skin="archive"]) .decision-left{grid-column:1;grid-row:1;justify-self:stretch;align-items:center;padding:0;text-align:center}
+  body:not([data-skin="archive"]) .decision-right{grid-column:3;grid-row:1;justify-self:stretch;align-items:center;padding:0;text-align:center}
+  body:not([data-skin="archive"]) .decision-note{gap:4px;max-width:100%;align-items:center}
+  body:not([data-skin="archive"]) .decision-note strong{writing-mode:vertical-rl;font-size:11px;line-height:1.2}
+  body:not([data-skin="archive"]) .decision-left strong{transform:rotate(180deg)}
+  body:not([data-skin="archive"]) .decision-gesture{font-size:6px;writing-mode:vertical-rl;letter-spacing:.06em}
+  body:not([data-skin="archive"]) .decision-left::after,.decision-right::after{display:none}
+}
+
+/* Narrow launchers: the book title has to fit between the leather edges. */
+@media(max-width:760px){
+  body:not([data-skin="archive"]) .index-leaf h1{font-size:clamp(20px,3.6vw,27px);line-height:1.08}
+  body:not([data-skin="archive"]) .book-intro{font-size:clamp(11px,2.6vw,14px)}
+}
