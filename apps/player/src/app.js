@@ -272,6 +272,7 @@ function renderHome() {
     button.type = 'button';
     button.className = 'story-ribbon';
     button.dataset.gameId = entry.gameId;
+    button.dataset.skin = entry.skin || 'book';
     button.setAttribute('aria-label', `${local(entry.title)} — ${local(entry.subtitle)}. ${local(entry.summary)}`);
     button.setAttribute('aria-pressed', 'false');
 
@@ -1188,7 +1189,8 @@ openDeepLink() || renderHome();
 function openDeepLink() {
   const match = /story=([a-z0-9-]+)/.exec(window.location.hash);
   if (!match) return false;
-  const target = storyCatalog.find((entry) => entry.gameId === match[1]) || gameRegistry.allGames().find((entry) => entry.manifest.id === match[1]);
+  // The registry keeps every package, published or not, so a link always finds its manifest.
+  const target = gameRegistry.allGames().find((entry) => entry.manifest.id === match[1]);
   if (!target) return false;
   activateGame(target.manifest.id);
   selectedGameId = target.manifest.id;

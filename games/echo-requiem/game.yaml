@@ -21,7 +21,7 @@ genre:
   ru: Интерактивная история · киберпанк
   en: Interactive story · cyberpunk
 ageRating: 18+
-draft: true
+draft: false
 locales:
   - ru
   - en
@@ -67,35 +67,35 @@ content:
   - content/scenes.yaml
 assets:
   - id: ER_ENV_WHITE_ROOM
-    path: assets/ER_ENV_WHITE_ROOM.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_WHITE_ROOM.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_WHITE_ROOM_COLLAPSE
-    path: assets/ER_ENV_WHITE_ROOM_COLLAPSE.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_WHITE_ROOM_COLLAPSE.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_MIRROR
-    path: assets/ER_ENV_MIRROR.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_MIRROR.jpg
+    mediaType: image/jpeg
   - id: ER_VFX_MIRROR_CRACK
     path: assets/ER_VFX_MIRROR_CRACK.svg
     mediaType: image/svg+xml
   - id: ER_ENV_MORGUE
-    path: assets/ER_ENV_MORGUE.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_MORGUE.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_DISSECTION
-    path: assets/ER_ENV_DISSECTION.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_DISSECTION.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_SAFE_ROOM
     path: assets/ER_ENV_SAFE_ROOM.svg
     mediaType: image/svg+xml
   - id: ER_ENV_COLLECTOR
-    path: assets/ER_ENV_COLLECTOR.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_COLLECTOR.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_ZOLA
     path: assets/ER_ENV_ZOLA.svg
     mediaType: image/svg+xml
   - id: ER_ENV_SESSION
-    path: assets/ER_ENV_SESSION.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_SESSION.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_PRISM
     path: assets/ER_ENV_PRISM.svg
     mediaType: image/svg+xml
@@ -103,11 +103,11 @@ assets:
     path: assets/ER_ITEM_RABBIT.svg
     mediaType: image/svg+xml
   - id: ER_ENV_ADMISSION
-    path: assets/ER_ENV_ADMISSION.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_ADMISSION.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_WARD_404
-    path: assets/ER_ENV_WARD_404.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_WARD_404.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_ASCLEPIUS
     path: assets/ER_ENV_ASCLEPIUS.svg
     mediaType: image/svg+xml
@@ -115,8 +115,8 @@ assets:
     path: assets/ER_ENV_TUNNELS.svg
     mediaType: image/svg+xml
   - id: ER_ENV_SERVER_HALL
-    path: assets/ER_ENV_SERVER_HALL.svg
-    mediaType: image/svg+xml
+    path: assets/ER_ENV_SERVER_HALL.jpg
+    mediaType: image/jpeg
   - id: ER_ENV_LIFT
     path: assets/ER_ENV_LIFT.svg
     mediaType: image/svg+xml

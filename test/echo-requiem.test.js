@@ -22,7 +22,7 @@ function targets(scene) {
 
 test('the echo-requiem package passes schema, graph, localization and asset checks', async () => {
   assert.deepEqual(await validateData({ gameId: manifest.id, gameRoot: root, manifest, scenes }), []);
-  assert.equal(manifest.draft, true, 'the story stays a draft until release');
+  assert.equal(manifest.draft, false, 'act I is public: it sits on the main screen next to Roots');
   assert.equal(manifest.skin, 'archive');
   assert.equal(manifest.glitch, true);
   assert.deepEqual(manifest.locales, ['ru', 'en']);
@@ -162,12 +162,17 @@ test('the open ending is reachable from the session and the presentation fields 
   assert.equal(view.endingLabel, undefined, 'the label belongs to the ending scene, not to every card');
 });
 
-test('drafts stay out of the public catalog while the package stays loadable', () => {
+test('the main screen lists both stories with their own skins', () => {
   const registry = new StaticGameRegistry([game, rootsGame]);
   const cards = registry.listStoryCards();
-  assert.deepEqual(cards.map((card) => card.gameId), ['roots-adventures']);
-  assert.equal(cards[0].skin, 'book');
-  assert.equal(cards[0].ageRating, '18+');
+  assert.deepEqual(cards.map((card) => card.gameId).sort(), ['echo-requiem', 'roots-adventures']);
+  const echo = cards.find((card) => card.gameId === 'echo-requiem');
+  const roots = cards.find((card) => card.gameId === 'roots-adventures');
+  assert.equal(echo.skin, 'archive');
+  assert.equal(echo.ageRating, '18+');
+  assert.equal(echo.cover, 'ER_ENV_WHITE_ROOM');
+  assert.equal(roots.skin, 'book');
+  assert.equal(roots.ageRating, '18+');
 });
 
 test('act I keeps its promised breadth: every chapter, enough refusals, one act ending', () => {

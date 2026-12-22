@@ -153,3 +153,6 @@ body.gameplay-body{background:#17100b;color:#4c3823;font-family:Georgia,'Times N
   .keyboard-note{display:none}
   .swipe-note{font-size:5px;bottom:-14px}
 }
+
+/* The frame carries the scene art: the compiler exposes it as --page-art. */
+.page-illustration{background-image:var(--page-art);background-repeat:no-repeat}
